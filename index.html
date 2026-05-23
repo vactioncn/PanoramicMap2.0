@@ -1321,6 +1321,12 @@
     align-items: end;
     font-family: "Inter", "Noto Sans SC", sans-serif;
   }
+  .insight-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+  }
   .insight-meta .cell {
     display: flex;
     flex-direction: column;
@@ -1488,8 +1494,8 @@
     font-weight: 900;
     letter-spacing: 0.08em;
   }
-  .status-lane-head span,
-  .owner-panel-head span {
+  .status-lane-head .summary-count,
+  .owner-panel-head .summary-count {
     flex: 0 0 auto;
     min-width: 28px;
     height: 24px;
@@ -1502,6 +1508,40 @@
     font-family: "JetBrains Mono", monospace;
     font-size: 11px;
     line-height: 1;
+  }
+  .summary-add-task {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px dashed var(--hair-2);
+    border-radius: 6px;
+    background: rgba(255,249,236,0.42);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font: 800 12px/1 "Noto Sans SC", "Inter", sans-serif;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+  }
+  .summary-add-task span {
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    display: inline-grid;
+    place-items: center;
+    background: var(--accent);
+    color: #FFF6EF;
+    font: 900 14px/1 "Inter", sans-serif;
+  }
+  .summary-add-task:hover,
+  .summary-add-task:focus-visible {
+    transform: translateY(-1px);
+    border-color: var(--accent);
+    background: #FFF9EC;
+    outline: none;
   }
   .summary-stack {
     display: flex;
@@ -2600,14 +2640,23 @@
           selectItem(card.dataset.section, card.dataset.summaryItem);
         });
       });
+      root.querySelectorAll('[data-add-task-status], [data-add-task-owner]').forEach(function (button) {
+        button.addEventListener('click', function (event) {
+          event.stopPropagation();
+          addTaskFromInsight({
+            status: button.dataset.addTaskStatus,
+            owner: button.dataset.addTaskOwner
+          });
+        });
+      });
     }
     function renderInsightHeader(title, lightTitle, subtitle, total, progress) {
       return '<header class="insight-header">' +
         '<div class="insight-title"><div class="insight-kicker">Business Landscape · Smart Studio</div>' +
         '<h2>' + escapeHtml(title) + '<span>' + escapeHtml(lightTitle) + '</span></h2>' +
         '<p>' + escapeHtml(subtitle) + '</p></div>' +
-        '<div class="insight-meta"><div class="cell"><span class="lab">Tasks</span><span class="val">' + total + '</span></div>' +
-        '<div class="cell"><span class="lab">Progress</span><span class="val">' + progress + '%</span></div></div>' +
+        '<div class="insight-side"><div class="insight-meta"><div class="cell"><span class="lab">Tasks</span><span class="val">' + total + '</span></div>' +
+        '<div class="cell"><span class="lab">Progress</span><span class="val">' + progress + '%</span></div></div></div>' +
       '</header>';
     }
     function renderStatusView(tasks) {
@@ -2629,9 +2678,10 @@
       const lanes = STATUS_TAGS.map(function (status) {
         const list = tasks.filter(function (task) { return task.status === status; }).sort(compareTasksByMapOrder);
         const cards = list.length ? list.map(function (task) { return renderTaskCard(task, ranks[task.key]); }).join('') : '<div class="empty-lane">暂无任务</div>';
+        const addButton = '<button type="button" class="summary-add-task" data-add-task-status="' + escapeHtml(status) + '" title="新增此状态任务" aria-label="新增' + escapeHtml(status) + '任务"><span>+</span>新增任务</button>';
         return '<div class="status-lane" style="' + statusVars(status) + '">' +
-          '<div class="status-lane-head"><strong>' + escapeHtml(status) + '</strong><span>' + list.length + '</span></div>' +
-          '<div class="summary-stack">' + cards + '</div>' +
+          '<div class="status-lane-head"><strong>' + escapeHtml(status) + '</strong><span class="summary-count">' + list.length + '</span></div>' +
+          '<div class="summary-stack">' + cards + addButton + '</div>' +
         '</div>';
       }).join('');
       insightViews.status.innerHTML =
@@ -2659,15 +2709,16 @@
           return count ? '<span style="' + statusVars(status) + '">' + escapeHtml(status) + ' ' + count + '</span>' : '';
         }).join('');
         const cards = list.length ? list.map(function (task, index) { return renderTaskCard(task, index + 1); }).join('') : '<div class="empty-lane">暂无任务</div>';
+        const addButton = '<button type="button" class="summary-add-task" data-add-task-owner="' + escapeHtml(owner) + '" title="新增此负责人任务" aria-label="新增' + escapeHtml(owner) + '任务"><span>+</span>新增任务</button>';
         return '<section class="owner-panel" style="' + ownerVars(owner) + '">' +
-          '<div class="owner-panel-head"><strong>' + escapeHtml(owner) + '</strong><span>' + list.length + '</span></div>' +
+          '<div class="owner-panel-head"><strong>' + escapeHtml(owner) + '</strong><span class="summary-count">' + list.length + '</span></div>' +
           '<div class="owner-panel-metrics">' +
             '<div class="owner-mini-metric"><span>任务</span><strong>' + list.length + '</strong></div>' +
             '<div class="owner-mini-metric"><span>推进</span><strong>' + avg + '%</strong></div>' +
             '<div class="owner-mini-metric"><span>完成</span><strong>' + done + '</strong></div>' +
           '</div>' +
           '<div class="owner-status-mix">' + (mix || '<span>暂无状态</span>') + '</div>' +
-          '<div class="summary-stack">' + cards + '</div>' +
+          '<div class="summary-stack">' + cards + addButton + '</div>' +
         '</section>';
       }).join('');
       const mostLoaded = OWNER_OPTIONS.map(function (owner) {
@@ -3729,6 +3780,29 @@
         row = Math.min(8, row + 1);
       }
       return Object.assign({}, base, { column, row });
+    }
+    function addTaskFromInsight(options) {
+      const status = STATUS_TAGS.includes(options && options.status) ? options.status : DEFAULTS.tools.tag;
+      const owner = OWNER_OPTIONS.includes(options && options.owner) ? options.owner : DEFAULTS.tools.owner;
+      const item = normalizeItem('tools', Object.assign({}, nextPosition('tools'), {
+        id: uid(),
+        title: '新任务',
+        meta: 'Task',
+        desc: '补充任务目标、负责人动作与交付物。',
+        tag: status,
+        owner,
+        variant: 'std'
+      }));
+      state.items.tools.push(item);
+      selected = { section: 'tools', id: item.id };
+      persist('已新增任务');
+      render();
+      requestAnimationFrame(function () {
+        if (editInputs.title) {
+          editInputs.title.focus();
+          editInputs.title.select();
+        }
+      });
     }
     function addItem(section, afterId) {
       if (section === 'journey') {
