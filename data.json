@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-05-23T09:45:28.702Z",
+  "updatedAt": "2026-05-23T09:55:36.393Z",
   "items": {
     "journey": [
       {
@@ -791,17 +791,17 @@
         "meta": "",
         "desc": "",
         "owner": "图灵精修",
-        "tag": "萌芽想法",
+        "tag": "即将完成",
         "variant": "standard",
-        "scheme": "statusIdea",
+        "scheme": "statusAlmost",
         "column": 1,
         "row": 1,
         "span": 1,
-        "bg": "#FBF8F1",
-        "fg": "#918779",
-        "border": "#E3D8C8",
-        "tagBg": "#EFE7DA",
-        "tagFg": "#766B5C"
+        "bg": "#DFEECF",
+        "fg": "#3F5F34",
+        "border": "#6FA052",
+        "tagBg": "#5E8F45",
+        "tagFg": "#F8FFF1"
       },
       {
         "id": "7498a408-257b-4c8c-ac1d-7d08b6c3e72b",
@@ -896,5 +896,5 @@
     ]
   },
   "schema": "smart-studio-landscape-data",
-  "exportedAt": "2026-05-23T09:45:28.718Z"
+  "exportedAt": "2026-05-23T09:55:36.395Z"
 }
