@@ -1,10 +1,10 @@
 {
   "version": 2,
-  "updatedAt": "2026-05-23T09:31:53.792Z",
+  "updatedAt": "2026-05-23T09:45:28.702Z",
   "items": {
     "journey": [
       {
-        "id": "dd916a51-43c3-498f-a68c-35298d27f1ca",
+        "id": "e40eb2ac-2bc6-40e1-8d59-8f9d6d0bf62e",
         "title": "采集",
         "meta": "Acquire",
         "desc": "全渠道捕获潜客线索，统一录入并打标。",
@@ -22,7 +22,7 @@
         "tagFg": "#F6F1E5"
       },
       {
-        "id": "c0c73a0f-480c-4a5f-bc16-7c57b395aab7",
+        "id": "0d35eeee-9a6a-4c71-9f7e-f8c3478b96e2",
         "title": "客资池",
         "meta": "Lead Pool",
         "desc": "客资集中沉淀，实时分层并按价值流转。",
@@ -40,7 +40,7 @@
         "tagFg": "#F6F1E5"
       },
       {
-        "id": "5c97168c-0582-4235-803b-ec6a54f3952d",
+        "id": "63003475-1513-4e46-add6-af4bd91a59fd",
         "title": "网销",
         "meta": "Online Sales",
         "desc": "线上沟通、内容种草，推动客户成交意向。",
@@ -58,7 +58,7 @@
         "tagFg": "#F6F1E5"
       },
       {
-        "id": "35bbb5c4-e7e1-48fb-b54c-216693f5b3a6",
+        "id": "ed303e7f-f6bd-4b03-b34b-3bfd9a5c91e5",
         "title": "邀约",
         "meta": "Invite",
         "desc": "客资邀约到店，确认拍摄需求与档期。",
@@ -76,7 +76,7 @@
         "tagFg": "#F6F1E5"
       },
       {
-        "id": "b2d3d76a-12bc-4c7d-9b30-32a2e43e12a8",
+        "id": "c6805aca-3676-4859-a2c3-149ce667f0dd",
         "title": "调度 / 排档",
         "meta": "Scheduling",
         "desc": "统筹摄影师、场地、设备的档期与排程。",
@@ -94,7 +94,7 @@
         "tagFg": "#F6F1E5"
       },
       {
-        "id": "4b0ce3ae-69b1-48a4-bf52-62de400a5888",
+        "id": "75a30161-a3f2-4274-bdaa-db740757b0f8",
         "title": "拍摄",
         "meta": "Shoot · 上门 / 到店",
         "desc": "上门或到店完成专业拍摄，实时把控质量。",
@@ -112,7 +112,7 @@
         "tagFg": "#F6F1E5"
       },
       {
-        "id": "94421e07-0c63-4501-b12b-c92074980a32",
+        "id": "acec91e0-4393-4706-91ae-0bfecd46f9ef",
         "title": "后期制作",
         "meta": "Post-production",
         "desc": "汰片、精修、调色与多形态素材（AIGC、幻灯片、MV、微电影）一站式产出。",
@@ -130,10 +130,10 @@
         "tagFg": "#E6C7BD"
       },
       {
-        "id": "0fc92cc6-00b9-4bdb-bf11-29f5b5ca237f",
-        "title": "选片 / 销售",
-        "meta": "Select & Sell",
-        "desc": "陪同客户选片，预案推荐并完成二次升单。",
+        "id": "c6ec62a6-65c2-4ede-ac97-1ccd7c240f5a",
+        "title": "新流程",
+        "meta": "New Stage",
+        "desc": "补充该流程的客户动作与业务目标。",
         "owner": "",
         "tag": "08",
         "variant": "standard",
@@ -148,10 +148,10 @@
         "tagFg": "#F6F1E5"
       },
       {
-        "id": "964a6d61-453f-4180-95b8-f457ff5cdc6a",
-        "title": "制作 & 交付",
-        "meta": "Produce & Deliver",
-        "desc": "成片制作、品控验收，按约交付到客户手中。",
+        "id": "59f8cf6a-389c-4cba-a7d7-140c115c4908",
+        "title": "选片 / 销售",
+        "meta": "Select & Sell",
+        "desc": "陪同客户选片，预案推荐并完成二次升单。",
         "owner": "",
         "tag": "09",
         "variant": "standard",
@@ -166,10 +166,10 @@
         "tagFg": "#F6F1E5"
       },
       {
-        "id": "c2d24867-83fa-4014-9c9b-f6eac411377b",
-        "title": "传播和复购",
-        "meta": "Share / Rebuy",
-        "desc": "晒图传播形成转介绍，新需求回流邀约完成复购。",
+        "id": "47f78323-7f0c-4933-8905-988fff2c78b3",
+        "title": "制作 & 交付",
+        "meta": "Produce & Deliver",
+        "desc": "成片制作、品控验收，按约交付到客户手中。",
         "owner": "",
         "tag": "10",
         "variant": "standard",
@@ -182,11 +182,29 @@
         "border": "#1B1714",
         "tagBg": "#1B1714",
         "tagFg": "#F6F1E5"
+      },
+      {
+        "id": "fe6c15d9-3501-40db-a829-4eec7908b0dc",
+        "title": "传播和复购",
+        "meta": "Share / Rebuy",
+        "desc": "晒图传播形成转介绍，新需求回流邀约完成复购。",
+        "owner": "",
+        "tag": "11",
+        "variant": "standard",
+        "scheme": "paper",
+        "column": 12,
+        "row": 1,
+        "span": 1,
+        "bg": "#F6F1E5",
+        "fg": "#1B1714",
+        "border": "#1B1714",
+        "tagBg": "#1B1714",
+        "tagFg": "#F6F1E5"
       }
     ],
     "roles": [
       {
-        "id": "6761b150-1dd1-400a-8a93-c4de9b44f2ec",
+        "id": "a67cc09e-c17f-4e51-8d53-451486a6f2a6",
         "title": "采集员",
         "meta": "",
         "desc": "",
@@ -204,7 +222,7 @@
         "tagFg": "#F6F1E5"
       },
       {
-        "id": "074097d1-2f1a-4c0a-8971-3763fe88dc7a",
+        "id": "4238582b-d5cb-4953-aa40-1947c4be1387",
         "title": "采集员",
         "meta": "",
         "desc": "",
@@ -222,7 +240,7 @@
         "tagFg": "#F6F1E5"
       },
       {
-        "id": "367dfcd1-6986-438a-acb7-2e29c9d1d027",
+        "id": "9043111b-6f16-4143-90bd-dbe111c7faa7",
         "title": "网销员",
         "meta": "",
         "desc": "",
@@ -240,7 +258,7 @@
         "tagFg": "#F6F1E5"
       },
       {
-        "id": "05f21da9-b311-4096-86fd-ca6cdfedbf21",
+        "id": "822cd7b4-4ed6-47fd-ac0f-f97cacccc5bf",
         "title": "客服人员",
         "meta": "",
         "desc": "",
@@ -258,7 +276,7 @@
         "tagFg": "#F6F1E5"
       },
       {
-        "id": "a2a88ef9-0711-4057-bd48-02687b33ddb6",
+        "id": "3d98dc9e-67ef-4f95-a3a9-79db2329e89a",
         "title": "调度师",
         "meta": "",
         "desc": "",
@@ -276,7 +294,7 @@
         "tagFg": "#F6F1E5"
       },
       {
-        "id": "77136be5-8d36-4645-b78d-dbd5b119c8a2",
+        "id": "e3f3d2c3-7d9b-4fc9-8cc1-d0ff2161b222",
         "title": "摄影师",
         "meta": "",
         "desc": "",
@@ -294,7 +312,7 @@
         "tagFg": "#F6F1E5"
       },
       {
-        "id": "948fd59f-00ba-41f7-a4d8-797da2922c2a",
+        "id": "c0c19d4a-dc61-4467-b860-5ff7cadeeb7a",
         "title": "数码师",
         "meta": "",
         "desc": "",
@@ -312,26 +330,8 @@
         "tagFg": "#F6F1E5"
       },
       {
-        "id": "e4fbeece-040a-40ac-9194-fdf837335f6e",
+        "id": "831e10e2-4f19-48d5-a850-fb4629386894",
         "title": "销售顾问",
-        "meta": "",
-        "desc": "",
-        "owner": "",
-        "tag": "",
-        "variant": "standard",
-        "scheme": "paper",
-        "column": 9,
-        "row": 1,
-        "span": 1,
-        "bg": "#F6F1E5",
-        "fg": "#1B1714",
-        "border": "#1B1714",
-        "tagBg": "#1B1714",
-        "tagFg": "#F6F1E5"
-      },
-      {
-        "id": "09e42bae-2970-4ba2-bb55-367d5a0e2cdc",
-        "title": "后期工厂",
         "meta": "",
         "desc": "",
         "owner": "",
@@ -348,8 +348,8 @@
         "tagFg": "#F6F1E5"
       },
       {
-        "id": "77b37595-ad7d-4a23-976e-39b993998a4b",
-        "title": "客户",
+        "id": "10495787-f7c1-432e-ac52-2358bf21d08c",
+        "title": "后期工厂",
         "meta": "",
         "desc": "",
         "owner": "",
@@ -364,11 +364,29 @@
         "border": "#1B1714",
         "tagBg": "#1B1714",
         "tagFg": "#F6F1E5"
+      },
+      {
+        "id": "268fbc14-2855-4f5a-a06f-5ac202ee3f8a",
+        "title": "客户",
+        "meta": "",
+        "desc": "",
+        "owner": "",
+        "tag": "",
+        "variant": "standard",
+        "scheme": "paper",
+        "column": 12,
+        "row": 1,
+        "span": 1,
+        "bg": "#F6F1E5",
+        "fg": "#1B1714",
+        "border": "#1B1714",
+        "tagBg": "#1B1714",
+        "tagFg": "#F6F1E5"
       }
     ],
     "tools": [
       {
-        "id": "45caff73-0751-43af-bb39-dd6679a4258d",
+        "id": "f29b83fd-dec6-4af1-9f2e-2751450f658a",
         "title": "智能采集",
         "meta": "",
         "desc": "",
@@ -386,7 +404,7 @@
         "tagFg": "#FFF7E8"
       },
       {
-        "id": "babfc8c4-6411-45a8-a098-3183ae31a8a2",
+        "id": "2e451d3f-0cca-4b9e-a6a7-23bf0bef80d2",
         "title": "客资实时分层",
         "meta": "",
         "desc": "",
@@ -404,7 +422,7 @@
         "tagFg": "#FFF7E8"
       },
       {
-        "id": "798d3830-fb26-4c3f-9619-3b1f5a044678",
+        "id": "d2842e07-c3af-4495-aa8d-c42aaa2b9be8",
         "title": "企微辅聊",
         "meta": "",
         "desc": "",
@@ -422,7 +440,7 @@
         "tagFg": "#FFF7E8"
       },
       {
-        "id": "cf199e89-fb21-46ec-b3e2-f00a723591a7",
+        "id": "b258fac0-1d93-4466-bcc3-601b797286d7",
         "title": "智能客服",
         "meta": "",
         "desc": "",
@@ -440,7 +458,7 @@
         "tagFg": "#FFF7E8"
       },
       {
-        "id": "0606a4d9-b4f9-44b8-881c-0f45aec2fa7d",
+        "id": "e4c6addd-3ec8-44e0-aff0-57ba665d1443",
         "title": "智能调度排档",
         "meta": "",
         "desc": "",
@@ -458,7 +476,7 @@
         "tagFg": "#FFF7E8"
       },
       {
-        "id": "8a49ef33-42ca-499d-9bff-197c910e106f",
+        "id": "4d2778bd-7959-4f6e-af24-a433b52e3c92",
         "title": "图灵闪传",
         "meta": "",
         "desc": "",
@@ -476,7 +494,7 @@
         "tagFg": "#FFF7E8"
       },
       {
-        "id": "568cc412-517f-4cae-bdb8-9793d4a27e78",
+        "id": "cd14c7b9-18e3-43a1-8145-c4a714789664",
         "title": "图灵精修",
         "meta": "",
         "desc": "",
@@ -494,7 +512,7 @@
         "tagFg": "#FFF7E8"
       },
       {
-        "id": "c422b71b-bcf9-45ef-b60c-2ac993e9b7c4",
+        "id": "5fa2483c-f6a7-4d59-b5bf-836955a25804",
         "title": "自动预设",
         "meta": "",
         "desc": "",
@@ -512,26 +530,8 @@
         "tagFg": "#FFF7E8"
       },
       {
-        "id": "74a9e98e-c68c-4e5c-9a6c-ac8b1457a580",
+        "id": "83aadb55-8d51-4a52-b874-994fbde5941a",
         "title": "选片预案",
-        "meta": "",
-        "desc": "",
-        "owner": "图灵精修",
-        "tag": "进行中",
-        "variant": "std",
-        "scheme": "statusActive",
-        "column": 9,
-        "row": 1,
-        "span": 1,
-        "bg": "#FFE0A6",
-        "fg": "#5E3200",
-        "border": "#E1881D",
-        "tagBg": "#D9730D",
-        "tagFg": "#FFF7E8"
-      },
-      {
-        "id": "9dc30a0d-0b12-4a03-8a33-94a8bc5b36c8",
-        "title": "智能交付",
         "meta": "",
         "desc": "",
         "owner": "图灵精修",
@@ -548,7 +548,25 @@
         "tagFg": "#FFF7E8"
       },
       {
-        "id": "fa5dff90-5a73-4404-bf1c-5d7515a73943",
+        "id": "e352dea3-3930-48a2-a340-0041a59c2613",
+        "title": "智能交付",
+        "meta": "",
+        "desc": "",
+        "owner": "图灵精修",
+        "tag": "进行中",
+        "variant": "std",
+        "scheme": "statusActive",
+        "column": 11,
+        "row": 1,
+        "span": 1,
+        "bg": "#FFE0A6",
+        "fg": "#5E3200",
+        "border": "#E1881D",
+        "tagBg": "#D9730D",
+        "tagFg": "#FFF7E8"
+      },
+      {
+        "id": "46642eb2-6d57-45e2-9900-e3f3090a1c6c",
         "title": "待规划",
         "meta": "",
         "desc": "",
@@ -556,7 +574,7 @@
         "tag": "待启动",
         "variant": "tbd",
         "scheme": "statusPending",
-        "column": 11,
+        "column": 12,
         "row": 1,
         "span": 1,
         "bg": "#F8F1DD",
@@ -566,7 +584,7 @@
         "tagFg": "#4E3B19"
       },
       {
-        "id": "17cf737f-e8e0-45a8-8f3c-78bfc3f0e58b",
+        "id": "3dd21c6f-b4ee-44e4-a6b2-ca41f91f79c5",
         "title": "图灵汰片",
         "meta": "",
         "desc": "",
@@ -584,7 +602,7 @@
         "tagFg": "#FFFFFF"
       },
       {
-        "id": "b465211a-6e28-4cca-b2c1-236617d9dc39",
+        "id": "4466831b-4655-45f0-ad18-346a098f6f60",
         "title": "自动 AIGC",
         "meta": "",
         "desc": "",
@@ -602,7 +620,7 @@
         "tagFg": "#FFFFFF"
       },
       {
-        "id": "f4132a8d-342f-4461-aa39-e166f32a9929",
+        "id": "c26c8689-6b38-4212-90f5-38bb1b61fc5d",
         "title": "自动幻灯片",
         "meta": "",
         "desc": "",
@@ -620,7 +638,7 @@
         "tagFg": "#FFFFFF"
       },
       {
-        "id": "3d13d36a-543d-4b5c-8715-8c98c6933984",
+        "id": "cbb97c45-5f03-4026-bbb6-ea705897372c",
         "title": "复盘教练",
         "meta": "",
         "desc": "",
@@ -628,7 +646,7 @@
         "tag": "刚开始",
         "variant": "std",
         "scheme": "statusStarted",
-        "column": 9,
+        "column": 10,
         "row": 2,
         "span": 1,
         "bg": "#EAF2F6",
@@ -638,7 +656,7 @@
         "tagFg": "#FFFFFF"
       },
       {
-        "id": "8ed45099-0054-4b1e-b60c-424d9a92e120",
+        "id": "0a27ee5f-41b4-4d95-974a-773557c88cac",
         "title": "图灵品控",
         "meta": "客样一体化",
         "desc": "",
@@ -656,7 +674,7 @@
         "tagFg": "#4E3B19"
       },
       {
-        "id": "a273777e-c03b-4565-bd32-3c66dfb2a796",
+        "id": "fec9be24-bdf2-4798-aab7-6a0c9e1afc15",
         "title": "自动照片 MV",
         "meta": "",
         "desc": "",
@@ -674,7 +692,7 @@
         "tagFg": "#4E3B19"
       },
       {
-        "id": "6a974a4a-bdc5-4f47-9b22-285d7a83dce5",
+        "id": "0a8e0c95-60c5-4208-8fe6-dbf6f9d72f63",
         "title": "自动微电影",
         "meta": "",
         "desc": "",
@@ -694,7 +712,7 @@
     ],
     "services": [
       {
-        "id": "1ede3a71-b87a-4c81-b6ae-db58f826bf65",
+        "id": "9fd6d162-17d0-4246-aba4-bcebb15588b6",
         "title": "智能营销 · 品牌企划",
         "meta": "Marketing & Branding",
         "desc": "",
@@ -712,7 +730,7 @@
         "tagFg": "#FFF7E8"
       },
       {
-        "id": "c099586a-f1d4-47f9-99cb-ee4551a548ff",
+        "id": "3ae3a0c5-9efd-46c0-af44-8e6713d09910",
         "title": "智能财务管理",
         "meta": "Finance Intelligence",
         "desc": "",
@@ -730,7 +748,7 @@
         "tagFg": "#FFF7E8"
       },
       {
-        "id": "d175f32d-d5b0-4b34-8719-a10a6e7a6954",
+        "id": "875ad2fe-35fa-42b7-94bc-d53a9f73fdc2",
         "title": "智能人资管理",
         "meta": "HR Intelligence",
         "desc": "",
@@ -748,7 +766,7 @@
         "tagFg": "#FFF7E8"
       },
       {
-        "id": "7e71a98e-fac4-40f0-90e3-cfc1d019937a",
+        "id": "0ceab6b0-681b-429f-8920-151dd2c81bad",
         "title": "智能会议",
         "meta": "Conference",
         "desc": "",
@@ -768,7 +786,7 @@
     ],
     "foundation": [
       {
-        "id": "693dc355-ade7-4187-897b-2a1773440135",
+        "id": "b59daca6-8c2b-4165-876a-ce8b3e137e48",
         "title": "客户数据",
         "meta": "",
         "desc": "",
@@ -786,7 +804,7 @@
         "tagFg": "#766B5C"
       },
       {
-        "id": "f2fcfe0d-7ca7-4607-a747-533b59408f75",
+        "id": "7498a408-257b-4c8c-ac1d-7d08b6c3e72b",
         "title": "影像资产",
         "meta": "",
         "desc": "",
@@ -804,7 +822,7 @@
         "tagFg": "#766B5C"
       },
       {
-        "id": "968e0812-c612-4c8f-8a6c-ae35dda8deed",
+        "id": "042ff251-bd46-4ccc-bb92-819ae7da8ead",
         "title": "订单与销售",
         "meta": "",
         "desc": "",
@@ -822,7 +840,7 @@
         "tagFg": "#766B5C"
       },
       {
-        "id": "a992cd0d-3e46-43b5-ab53-525dda2f66e3",
+        "id": "3446d41f-b070-4df6-b330-aad09a3d6cd1",
         "title": "生产排产",
         "meta": "",
         "desc": "",
@@ -840,7 +858,7 @@
         "tagFg": "#766B5C"
       },
       {
-        "id": "861d021f-7666-47d5-943c-e5123a72e573",
+        "id": "a185f884-8cb1-448e-a113-808a18d66c8d",
         "title": "员工与绩效",
         "meta": "",
         "desc": "",
@@ -858,7 +876,7 @@
         "tagFg": "#766B5C"
       },
       {
-        "id": "b77e9064-0eb6-4dc3-a3fb-6861890dc5c4",
+        "id": "46cdb233-2296-4d75-ad24-06259461356e",
         "title": "AI 模型仓",
         "meta": "",
         "desc": "",
@@ -878,5 +896,5 @@
     ]
   },
   "schema": "smart-studio-landscape-data",
-  "exportedAt": "2026-05-23T09:32:08.433Z"
+  "exportedAt": "2026-05-23T09:45:28.718Z"
 }
