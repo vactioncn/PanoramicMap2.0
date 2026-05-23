@@ -1106,6 +1106,10 @@
   .export-dock button:hover {
     background: rgba(246,241,229,0.18);
   }
+  .export-dock button:disabled {
+    cursor: wait;
+    opacity: 0.58;
+  }
   .view-dock {
     position: fixed;
     left: 18px;
@@ -1568,6 +1572,7 @@
   <button type="button" id="globalExportPngBtn">PNG</button>
   <button type="button" id="globalExportJsonBtn" title="导出当前数据 JSON">JSON</button>
   <button type="button" id="globalImportJsonBtn" title="导入 JSON 数据">导入</button>
+  <button type="button" id="globalSaveCloudBtn" title="保存当前数据到云端 data.json">云保存</button>
 </div>
 <input type="file" id="jsonImportInput" accept="application/json,.json" hidden>
 <form class="edit-popover" id="editPopover" hidden aria-label="编辑当前项目">
@@ -2141,7 +2146,8 @@
         window.STUDIO_LANDSCAPE_STATE || null
       ]);
     }
-    let state = normalizeState(readStoredState() || originalState);
+    const startupState = readStoredState();
+    let state = normalizeState(startupState || originalState);
     normalizeJourneyLayout();
 
     function showToast(text) {
@@ -2171,6 +2177,65 @@
     }
     function persistSilent() {
       storeState();
+    }
+    function statePayload() {
+      return Object.assign({}, normalizeState(state), {
+        schema: 'smart-studio-landscape-data',
+        exportedAt: new Date().toISOString()
+      });
+    }
+    function applyLoadedState(imported, text) {
+      state = normalizeState(imported);
+      normalizeJourneyLayout();
+      selected = null;
+      persistSilent();
+      render();
+      if (text) showToast(text);
+    }
+    async function loadCloudData() {
+      if (location.protocol === 'file:') return;
+      try {
+        const response = await fetch('data.json?ts=' + Date.now(), { cache: 'no-store' });
+        if (!response.ok) return;
+        const imported = resolveImportedState(await response.json());
+        if (!imported) return;
+        const cloudState = normalizeState(imported);
+        if (!startupState || stateTimestamp(cloudState) >= stateTimestamp(state)) {
+          applyLoadedState(cloudState, '已读取云端数据');
+        }
+      } catch (error) {
+        console.warn('Cloud data load failed', error);
+      }
+    }
+    async function saveCloudData() {
+      if (location.protocol === 'file:') {
+        showToast('云保存需在 Netlify 页面使用');
+        return;
+      }
+      if (selected) saveEditorDraft();
+      const secret = window.prompt('输入云端保存口令');
+      if (!secret) {
+        showToast('已取消');
+        return;
+      }
+      const button = document.getElementById('globalSaveCloudBtn');
+      if (button) button.disabled = true;
+      showToast('正在保存云端');
+      try {
+        const response = await fetch('/.netlify/functions/save-data', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ secret, state: statePayload() })
+        });
+        const result = await response.json().catch(function () { return {}; });
+        if (!response.ok) throw new Error(result.error || 'Cloud save failed');
+        showToast('已保存到云端');
+      } catch (error) {
+        console.warn('Cloud save failed', error);
+        showToast('云保存失败');
+      } finally {
+        if (button) button.disabled = false;
+      }
     }
     function findItem(section, id) {
       return state.items[section].find(function (item) { return item.id === id; });
@@ -2885,10 +2950,7 @@
       }) || null;
     }
     async function exportJson() {
-      const payload = Object.assign({}, normalizeState(state), {
-        schema: 'smart-studio-landscape-data',
-        exportedAt: new Date().toISOString()
-      });
+      const payload = statePayload();
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
       await saveBlob(blob, '智慧影楼业务全景图_数据.json', { 'application/json': ['.json'] }, '已导出 JSON');
     }
@@ -2898,11 +2960,7 @@
         const raw = JSON.parse(await file.text());
         const imported = resolveImportedState(raw);
         if (!imported) throw new Error('Invalid landscape JSON');
-        state = normalizeState(imported);
-        normalizeJourneyLayout();
-        selected = null;
-        persist('已导入 JSON');
-        render();
+        applyLoadedState(imported, '已导入 JSON');
       } catch (error) {
         console.warn('JSON import failed', error);
         showToast('JSON 导入失败');
@@ -3064,6 +3122,7 @@
     document.getElementById('globalExportHtmlBtn').addEventListener('click', exportHtml);
     document.getElementById('globalExportPngBtn').addEventListener('click', exportPng);
     document.getElementById('globalExportJsonBtn').addEventListener('click', exportJson);
+    document.getElementById('globalSaveCloudBtn').addEventListener('click', saveCloudData);
     document.getElementById('globalImportJsonBtn').addEventListener('click', function () {
       document.getElementById('jsonImportInput').click();
     });
@@ -3114,8 +3173,10 @@
       requestAnimationFrame(updateJourneyGuides);
     });
     window.addEventListener('scroll', positionPopover, true);
+    window.__getLandscapeState = statePayload;
 
     render();
+    loadCloudData();
   })();
 </script>
 </body>
