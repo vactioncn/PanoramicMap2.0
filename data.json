@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "updatedAt": "2026-05-25T07:37:21.150Z",
+  "updatedAt": "2026-05-25T07:40:21.620Z",
   "items": {
     "journey": [
       {
@@ -683,8 +683,8 @@
       {
         "id": "0a27ee5f-41b4-4d95-974a-773557c88cac",
         "title": "图灵品控",
-        "meta": "客样一体化",
-        "desc": "",
+        "meta": "",
+        "desc": "把控摄影质量，确保成片水平稳定在标准线以上。",
         "owner": "图灵精修",
         "tag": "待启动",
         "variant": "ai",
@@ -703,7 +703,7 @@
         "id": "fec9be24-bdf2-4798-aab7-6a0c9e1afc15",
         "title": "自动照片 MV",
         "meta": "",
-        "desc": "",
+        "desc": "通过客户拍摄的照片，自动制作精美的音乐卡点照片 MV 短视频",
         "owner": "图灵精修",
         "tag": "待启动",
         "variant": "auto",
@@ -716,13 +716,20 @@
         "border": "#DEC896",
         "tagBg": "#D8BE7A",
         "tagFg": "#4E3B19",
-        "plans": []
+        "plans": [
+          {
+            "version": "1.0",
+            "startDate": "2026-05",
+            "launchDate": "2026-06",
+            "updateSummary": "1. 完成 1.0 的发布\n2. 确保照片和短视频能够与自动化系统连接\n3. 完成连接工作"
+          }
+        ]
       },
       {
         "id": "0a8e0c95-60c5-4208-8fe6-dbf6f9d72f63",
         "title": "自动微电影",
         "meta": "",
-        "desc": "",
+        "desc": "自动将客户拍摄的短视频结合模板，生成高质量的微电影。",
         "owner": "图灵精修",
         "tag": "待启动",
         "variant": "auto",
@@ -735,7 +742,14 @@
         "border": "#DEC896",
         "tagBg": "#D8BE7A",
         "tagFg": "#4E3B19",
-        "plans": []
+        "plans": [
+          {
+            "version": "1.0",
+            "startDate": "2026-06",
+            "launchDate": "2026-07",
+            "updateSummary": "1.0 正式发布，能够生成模板化的微电影"
+          }
+        ]
       }
     ],
     "services": [
@@ -960,5 +974,5 @@
     ]
   },
   "schema": "smart-studio-landscape-data",
-  "exportedAt": "2026-05-25T07:37:21.169Z"
+  "exportedAt": "2026-05-25T07:40:21.620Z"
 }
