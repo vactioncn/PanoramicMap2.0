@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "updatedAt": "2026-05-25T07:25:19.153Z",
+  "updatedAt": "2026-05-25T07:30:42.921Z",
   "items": {
     "journey": [
       {
@@ -364,70 +364,34 @@
         "border": "#1B1714",
         "tagBg": "#1B1714",
         "tagFg": "#F6F1E5"
-      },
-      {
-        "id": "e3f6da8c-a2e8-400a-bd8b-2fddd5457dbc",
-        "title": "新角色",
-        "meta": "",
-        "desc": "",
-        "owner": "",
-        "tag": "",
-        "variant": "standard",
-        "scheme": "paper",
-        "column": 1,
-        "row": 2,
-        "span": 1,
-        "bg": "#F6F1E5",
-        "fg": "#1B1714",
-        "border": "#1B1714",
-        "tagBg": "#1B1714",
-        "tagFg": "#F6F1E5"
-      },
-      {
-        "id": "d5536dc9-bde9-4eca-ae54-3e4f423261e9",
-        "title": "新角色",
-        "meta": "",
-        "desc": "",
-        "owner": "",
-        "tag": "",
-        "variant": "standard",
-        "scheme": "paper",
-        "column": 4,
-        "row": 2,
-        "span": 1,
-        "bg": "#F6F1E5",
-        "fg": "#1B1714",
-        "border": "#1B1714",
-        "tagBg": "#1B1714",
-        "tagFg": "#F6F1E5"
       }
     ],
     "tools": [
       {
         "id": "f29b83fd-dec6-4af1-9f2e-2751450f658a",
         "title": "智能采集",
-        "meta": "",
-        "desc": "",
-        "owner": "图灵精修",
-        "tag": "进行中",
+        "meta": "Collect",
+        "desc": "主要针对医院、会所，通过采集工具快速获取到客户的电话和相关信息",
+        "owner": "新公司",
+        "tag": "萌芽想法",
         "variant": "std",
-        "scheme": "statusActive",
+        "scheme": "statusIdea",
         "column": 1,
         "row": 1,
         "span": 1,
-        "bg": "#FFE0A6",
-        "fg": "#5E3200",
-        "border": "#E1881D",
-        "tagBg": "#D9730D",
-        "tagFg": "#FFF7E8",
+        "bg": "#FBF8F1",
+        "fg": "#918779",
+        "border": "#E3D8C8",
+        "tagBg": "#EFE7DA",
+        "tagFg": "#766B5C",
         "plans": []
       },
       {
         "id": "2e451d3f-0cca-4b9e-a6a7-23bf0bef80d2",
         "title": "客资实时分层",
-        "meta": "",
-        "desc": "",
-        "owner": "新公司",
+        "meta": "It is the customer's commission share.",
+        "desc": "实时对客户进行分层，确保高客资的客户能够被有效地服务。",
+        "owner": "图灵精修",
         "tag": "萌芽想法",
         "variant": "std",
         "scheme": "statusIdea",
@@ -463,9 +427,9 @@
       {
         "id": "b258fac0-1d93-4466-bcc3-601b797286d7",
         "title": "智能客服",
-        "meta": "",
-        "desc": "",
-        "owner": "图灵精修",
+        "meta": "Customer service",
+        "desc": "通过智能网络电话 AI 电话对客户进行初次邀约过滤，以提升邀约服务的有效率和提高人效",
+        "owner": "海南人像",
         "tag": "进行中",
         "variant": "std",
         "scheme": "statusActive",
@@ -477,25 +441,32 @@
         "border": "#E1881D",
         "tagBg": "#D9730D",
         "tagFg": "#FFF7E8",
-        "plans": []
+        "plans": [
+          {
+            "version": "1.0",
+            "startDate": "2026-04",
+            "launchDate": "2026-06",
+            "updateSummary": "完成对“新服务商”的对接与测试。"
+          }
+        ]
       },
       {
         "id": "e4c6addd-3ec8-44e0-aff0-57ba665d1443",
         "title": "智能调度排档",
-        "meta": "",
-        "desc": "",
+        "meta": "Intelligent scheduling and management",
+        "desc": "主要是对于我们上门组的小组成员，智能地根据目的地和当天要服务的客户，进行最优路线的规划和时间安排。",
         "owner": "图灵精修",
-        "tag": "进行中",
+        "tag": "萌芽想法",
         "variant": "std",
-        "scheme": "statusActive",
+        "scheme": "statusIdea",
         "column": 5,
         "row": 1,
         "span": 1,
-        "bg": "#FFE0A6",
-        "fg": "#5E3200",
-        "border": "#E1881D",
-        "tagBg": "#D9730D",
-        "tagFg": "#FFF7E8",
+        "bg": "#FBF8F1",
+        "fg": "#918779",
+        "border": "#E3D8C8",
+        "tagBg": "#EFE7DA",
+        "tagFg": "#766B5C",
         "plans": []
       },
       {
@@ -942,5 +913,5 @@
     ]
   },
   "schema": "smart-studio-landscape-data",
-  "exportedAt": "2026-05-25T07:25:19.170Z"
+  "exportedAt": "2026-05-25T07:30:42.921Z"
 }
