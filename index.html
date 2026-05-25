@@ -391,6 +391,12 @@
   .row-tools .r-content {
     position: relative;
   }
+  .row-roles .r-content {
+    min-height: 58px;
+  }
+  .row-tools .r-content {
+    min-height: 124px;
+  }
 
   /* ───────── journey row ───────── */
   .row-journey .r-content {
@@ -4408,7 +4414,7 @@
         const firstRect = first.getBoundingClientRect();
         return clampTop(firstRect.top - containerRect.top + firstRect.height / 2);
       }
-      return clampTop(section === 'tools' ? 52 : 22);
+      return clampTop(section === 'tools' ? 62 : 29);
     }
     function positionColumnAddButton(section, container, button, column) {
       const rect = container.getBoundingClientRect();
