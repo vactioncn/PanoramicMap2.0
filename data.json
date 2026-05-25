@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "updatedAt": "2026-05-25T07:30:42.921Z",
+  "updatedAt": "2026-05-25T07:37:21.150Z",
   "items": {
     "journey": [
       {
@@ -473,57 +473,57 @@
         "id": "4d2778bd-7959-4f6e-af24-a433b52e3c92",
         "title": "图灵闪传",
         "meta": "",
-        "desc": "",
+        "desc": "通过无线网络实现照片的高速传输，从而减少导片环节，提升导片效率",
         "owner": "图灵精修",
-        "tag": "进行中",
+        "tag": "已完成",
         "variant": "ai",
-        "scheme": "statusActive",
+        "scheme": "statusDone",
         "column": 6,
         "row": 1,
         "span": 1,
-        "bg": "#FFE0A6",
-        "fg": "#5E3200",
-        "border": "#E1881D",
-        "tagBg": "#D9730D",
-        "tagFg": "#FFF7E8",
+        "bg": "#0B6F4A",
+        "fg": "#F3FFF8",
+        "border": "#074832",
+        "tagBg": "#19A974",
+        "tagFg": "#F3FFF8",
         "plans": []
       },
       {
         "id": "cd14c7b9-18e3-43a1-8145-c4a714789664",
         "title": "图灵精修",
         "meta": "",
-        "desc": "",
+        "desc": "照片后期 AI 修图生产力工具",
         "owner": "图灵精修",
-        "tag": "进行中",
+        "tag": "已完成",
         "variant": "ai",
-        "scheme": "statusActive",
+        "scheme": "statusDone",
         "column": 7,
         "row": 1,
         "span": 1,
-        "bg": "#FFE0A6",
-        "fg": "#5E3200",
-        "border": "#E1881D",
-        "tagBg": "#D9730D",
-        "tagFg": "#FFF7E8",
+        "bg": "#0B6F4A",
+        "fg": "#F3FFF8",
+        "border": "#074832",
+        "tagBg": "#19A974",
+        "tagFg": "#F3FFF8",
         "plans": []
       },
       {
         "id": "5fa2483c-f6a7-4d59-b5bf-836955a25804",
         "title": "自动预设",
         "meta": "",
-        "desc": "",
+        "desc": "自动地为客户匹配最合适的照片后期预设，实现无人工化修图",
         "owner": "图灵精修",
-        "tag": "进行中",
+        "tag": "已完成",
         "variant": "auto",
-        "scheme": "statusActive",
+        "scheme": "statusDone",
         "column": 8,
         "row": 1,
         "span": 1,
-        "bg": "#FFE0A6",
-        "fg": "#5E3200",
-        "border": "#E1881D",
-        "tagBg": "#D9730D",
-        "tagFg": "#FFF7E8",
+        "bg": "#0B6F4A",
+        "fg": "#F3FFF8",
+        "border": "#074832",
+        "tagBg": "#19A974",
+        "tagFg": "#F3FFF8",
         "plans": []
       },
       {
@@ -587,58 +587,79 @@
         "id": "3dd21c6f-b4ee-44e4-a6b2-ca41f91f79c5",
         "title": "图灵汰片",
         "meta": "",
-        "desc": "",
+        "desc": "自动辅助摄影师淘汰掉一些不好的照片，包括：\n1. 眨眼\n2. 过曝\n3. 欠曝\n4. 重复的照片",
         "owner": "图灵精修",
-        "tag": "刚开始",
+        "tag": "即将完成",
         "variant": "ai",
-        "scheme": "statusStarted",
+        "scheme": "statusAlmost",
         "column": 6,
         "row": 2,
         "span": 1,
-        "bg": "#EAF2F6",
-        "fg": "#335C70",
-        "border": "#79A2B5",
-        "tagBg": "#6F9CB2",
-        "tagFg": "#FFFFFF",
-        "plans": []
+        "bg": "#DFEECF",
+        "fg": "#3F5F34",
+        "border": "#6FA052",
+        "tagBg": "#5E8F45",
+        "tagFg": "#F8FFF1",
+        "plans": [
+          {
+            "version": "1.0",
+            "startDate": "2026-04",
+            "launchDate": "2026-05",
+            "updateSummary": "优化全新的体验，提高汰片的成果和质量"
+          }
+        ]
       },
       {
         "id": "4466831b-4655-45f0-ad18-346a098f6f60",
         "title": "自动 AIGC",
         "meta": "",
-        "desc": "",
+        "desc": "根据样片预设中心，自动地帮助客户实现 AIGC 的全自动化生产",
         "owner": "图灵精修",
-        "tag": "刚开始",
+        "tag": "即将完成",
         "variant": "auto",
-        "scheme": "statusStarted",
+        "scheme": "statusAlmost",
         "column": 7,
         "row": 2,
         "span": 1,
-        "bg": "#EAF2F6",
-        "fg": "#335C70",
-        "border": "#79A2B5",
-        "tagBg": "#6F9CB2",
-        "tagFg": "#FFFFFF",
-        "plans": []
+        "bg": "#DFEECF",
+        "fg": "#3F5F34",
+        "border": "#6FA052",
+        "tagBg": "#5E8F45",
+        "tagFg": "#F8FFF1",
+        "plans": [
+          {
+            "version": "1.0",
+            "startDate": "2026-05",
+            "launchDate": "2026-06",
+            "updateSummary": "自动匹配，样片预设中心能用的样片，实现 AIGC 全自动化"
+          }
+        ]
       },
       {
         "id": "c26c8689-6b38-4212-90f5-38bb1b61fc5d",
         "title": "自动幻灯片",
         "meta": "",
-        "desc": "",
+        "desc": "为客户上门拍摄现场提供类似于 iPhoto 一样的照片幻灯片，减少不同应用程序之间的跳转，提高工作效率。",
         "owner": "图灵精修",
-        "tag": "刚开始",
+        "tag": "即将完成",
         "variant": "auto",
-        "scheme": "statusStarted",
+        "scheme": "statusAlmost",
         "column": 8,
         "row": 2,
         "span": 1,
-        "bg": "#EAF2F6",
-        "fg": "#335C70",
-        "border": "#79A2B5",
-        "tagBg": "#6F9CB2",
-        "tagFg": "#FFFFFF",
-        "plans": []
+        "bg": "#DFEECF",
+        "fg": "#3F5F34",
+        "border": "#6FA052",
+        "tagBg": "#5E8F45",
+        "tagFg": "#F8FFF1",
+        "plans": [
+          {
+            "version": "1.0",
+            "startDate": "2026-04",
+            "launchDate": "2026-06",
+            "updateSummary": "完善播放细节和品质，补充选片功能，以确保在图灵精修里面完成全部操作"
+          }
+        ]
       },
       {
         "id": "cbb97c45-5f03-4026-bbb6-ea705897372c",
@@ -793,6 +814,32 @@
         "tagBg": "#D9730D",
         "tagFg": "#FFF7E8",
         "plans": []
+      },
+      {
+        "id": "c12d7334-e1e6-46bb-bf8f-6eb7b98e087f",
+        "title": "品控 - 样片中心",
+        "meta": "Sample Center",
+        "desc": "将影楼的主题样片设置中心（包括样片预设、AIGC、短视频、照片 MV 的模板）统一在样片中心进行设置和管理，为自动化提供后台支撑。",
+        "owner": "图灵精修",
+        "tag": "刚开始",
+        "variant": "standard",
+        "scheme": "statusStarted",
+        "column": 1,
+        "row": 2,
+        "span": 3,
+        "bg": "#EAF2F6",
+        "fg": "#335C70",
+        "border": "#79A2B5",
+        "tagBg": "#6F9CB2",
+        "tagFg": "#FFFFFF",
+        "plans": [
+          {
+            "version": "1.0",
+            "startDate": "2026-04",
+            "launchDate": "2026-05",
+            "updateSummary": "对 AIGC 的照片进行样片管理和自动化制作，提供后台支持能力"
+          }
+        ]
       }
     ],
     "foundation": [
@@ -913,5 +960,5 @@
     ]
   },
   "schema": "smart-studio-landscape-data",
-  "exportedAt": "2026-05-25T07:30:42.921Z"
+  "exportedAt": "2026-05-25T07:37:21.169Z"
 }
