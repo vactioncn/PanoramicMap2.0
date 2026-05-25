@@ -387,6 +387,10 @@
     grid-template-columns: repeat(11, 1fr);
     gap: 10px;
   }
+  .row-roles .r-content,
+  .row-tools .r-content {
+    position: relative;
+  }
 
   /* ───────── journey row ───────── */
   .row-journey .r-content {
@@ -549,7 +553,8 @@
     min-height: 36px;
     display: flex; align-items: center; justify-content: center;
     min-width: 0;
-    overflow: hidden;
+    overflow: visible;
+    position: relative;
   }
   .role [data-role="title"] {
     min-width: 0;
@@ -749,6 +754,7 @@
     background: currentColor;
     clip-path: polygon(15% 74%, 25% 100%, 52% 90%, 100% 42%, 73% 15%, 25% 63%);
   }
+  .role-add-after,
   .tool-add-after,
   .service-add-after {
     position: absolute;
@@ -769,6 +775,8 @@
     transform: scale(0.9);
     transition: opacity 0.16s ease, transform 0.16s ease, background 0.16s ease;
   }
+  .role:hover .role-add-after,
+  .role-add-after:focus-visible,
   .tool:hover .tool-add-after,
   .tool-add-after:focus-visible,
   .svc:hover .service-add-after,
@@ -776,6 +784,7 @@
     opacity: 1;
     transform: scale(1);
   }
+  .role-add-after:hover,
   .tool-add-after:hover,
   .service-add-after:hover {
     background: #FFF9EC;
@@ -1178,6 +1187,33 @@
   .row-add:hover {
     border-color: var(--accent);
     background: rgba(177,74,56,0.08);
+  }
+  .column-add-floating {
+    position: absolute;
+    z-index: 10;
+    width: 28px;
+    height: 28px;
+    border: 1.5px dashed currentColor;
+    border-radius: 50%;
+    background: rgba(255,249,236,0.86);
+    color: var(--accent);
+    font: 800 17px/1 "Inter", sans-serif;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0.92);
+    transition: opacity 0.14s ease, transform 0.14s ease, background 0.14s ease;
+  }
+  .r-content.is-column-add-visible .column-add-floating,
+  .column-add-floating:focus-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  .column-add-floating:hover {
+    background: #FFF9EC;
   }
   .export-dock {
     position: fixed;
@@ -3998,6 +4034,7 @@
         }
         el.querySelector('[data-role="title"]').textContent = item.title;
         bindDisplayField(el.querySelector('[data-role="title"]'), section, item, 'title');
+        appendInlineAddButton(el, 'roles', item, 'role-add-after', '在此列新增服务角色');
         appendEditButton(el, section, item, '编辑服务角色');
       }
       if (section === 'tools') {
@@ -4244,6 +4281,7 @@
       renderInsightViews();
       syncViewVisibility();
       installRowAddButtons();
+      installColumnAddControls();
       updateSelectionState();
       requestAnimationFrame(function () {
         syncCanvasHeight();
@@ -4317,6 +4355,32 @@
         row = Math.min(8, row + 1);
       }
       return Object.assign({}, base, { column, row });
+    }
+    function nextRowInColumn(section, column) {
+      const rows = state.items[section]
+        .filter(function (item) { return clamp(item.column, 1, 99, 1) === column; })
+        .map(function (item) { return clamp(item.row, 1, 8, 1); });
+      return Math.min(8, rows.length ? Math.max.apply(null, rows) + 1 : 1);
+    }
+    function addItemAtColumn(section, column) {
+      const maxColumns = landscapeColumnCount();
+      const targetColumn = clamp(column, 1, maxColumns, 1);
+      const item = normalizeItem(section, Object.assign({}, DEFAULTS[section], {
+        id: uid(),
+        column: targetColumn,
+        row: nextRowInColumn(section, targetColumn),
+        span: 1
+      }));
+      state.items[section].push(item);
+      selected = { section, id: item.id };
+      persist('已新增');
+      render();
+      requestAnimationFrame(function () {
+        if (editInputs.title) {
+          editInputs.title.focus();
+          editInputs.title.select();
+        }
+      });
     }
     function addTaskFromInsight(options) {
       const status = STATUS_TAGS.includes(options && options.status) ? options.status : DEFAULTS.tools.tag;
@@ -4394,7 +4458,7 @@
       root.querySelectorAll('.landscape-selected, .journey-drop-before, .journey-drop-after, .is-dragging').forEach(function (el) {
         el.classList.remove('landscape-selected', 'journey-drop-before', 'journey-drop-after', 'is-dragging');
       });
-      root.querySelectorAll('.row-add, .journey-insert-after, .tool-add-after, .service-add-after, .item-edit, .brick-add-after, .brick-edit').forEach(function (el) { el.remove(); });
+      root.querySelectorAll('.row-add, .column-add-floating, .journey-insert-after, .role-add-after, .tool-add-after, .service-add-after, .item-edit, .brick-add-after, .brick-edit').forEach(function (el) { el.remove(); });
       root.querySelectorAll('[draggable]').forEach(function (el) { el.removeAttribute('draggable'); });
     }
     function escapeXml(value) {
@@ -4621,6 +4685,39 @@
           addItem(section);
         });
         label.appendChild(button);
+      });
+    }
+    function installColumnAddControls() {
+      ['roles', 'tools'].forEach(function (section) {
+        const container = containers[section];
+        if (!container || container.querySelector('.column-add-floating')) return;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'column-add-floating';
+        button.textContent = '+';
+        button.title = section === 'roles' ? '在此列新增服务角色' : '在此列新增业务工具';
+        button.setAttribute('aria-label', button.title);
+        button.addEventListener('click', function (event) {
+          event.stopPropagation();
+          addItemAtColumn(section, button.dataset.column);
+        });
+        container.appendChild(button);
+        container.addEventListener('mousemove', function (event) {
+          if (activeView !== 'landscape') return;
+          const rect = container.getBoundingClientRect();
+          const total = landscapeColumnCount();
+          const localX = event.clientX - rect.left;
+          const localY = event.clientY - rect.top;
+          const columnWidth = rect.width / total;
+          const column = clamp(Math.floor(localX / columnWidth) + 1, 1, total, 1);
+          button.dataset.column = String(column);
+          button.style.left = ((column - 0.5) * columnWidth) + 'px';
+          button.style.top = Math.max(16, Math.min(rect.height - 16, localY)) + 'px';
+          container.classList.add('is-column-add-visible');
+        });
+        container.addEventListener('mouseleave', function () {
+          container.classList.remove('is-column-add-visible');
+        });
       });
     }
 
