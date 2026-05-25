@@ -1824,12 +1824,16 @@
   }
   .timeline-lanes {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(280px, 1fr));
     gap: 14px;
     align-items: start;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scrollbar-width: thin;
   }
   .timeline-lane {
-    min-height: 620px;
+    min-width: 0;
+    min-height: 540px;
     padding: 14px;
     border: 1px solid rgba(199,184,154,0.78);
     border-radius: 6px;
@@ -3035,6 +3039,27 @@
       if (start) return '开始 ' + formatMonth(start);
       return '时间未定';
     }
+    function timelineMonthKey(task) {
+      const plan = task && task.plan ? task.plan : {};
+      return normalizeMonth(plan.launchDate) || normalizeMonth(plan.startDate) || 'undated';
+    }
+    function timelineMonthLabel(key) {
+      return key === 'undated' ? '时间未定' : formatMonth(key);
+    }
+    function compareTimelineMonthKeys(a, b) {
+      if (a === b) return 0;
+      if (a === 'undated') return 1;
+      if (b === 'undated') return -1;
+      return a.localeCompare(b);
+    }
+    function uniqueList(values) {
+      const seen = {};
+      return values.filter(function (value) {
+        if (!value || seen[value]) return false;
+        seen[value] = true;
+        return true;
+      });
+    }
     function taskPlanLabel(task) {
       const plans = normalizePlans(task.plans || task.plan);
       if (!plans.length) return '';
@@ -3196,15 +3221,14 @@
           '<div class="version-node-foot"><span>推进 ' + active + '</span><span>完成 ' + done + '</span><span>未完成 ' + Math.max(0, list.length - done) + '</span></div>' +
         '</article>';
       }).join('');
-      const lanes = PLAN_VERSIONS.map(function (version) {
-        const list = scheduledEntries.filter(function (task) { return task.plan.version === version; }).sort(compareTasksByTimeline);
+      const monthKeys = uniqueList(scheduledEntries.map(timelineMonthKey)).sort(compareTimelineMonthKeys);
+      const lanes = monthKeys.map(function (monthKey) {
+        const list = scheduledEntries.filter(function (task) { return timelineMonthKey(task) === monthKey; }).sort(compareTasksByTimeline);
         const cards = list.length ? list.map(renderTimelineCard).join('') : '<div class="empty-lane">暂无排期</div>';
-        const addButton = '<button type="button" class="summary-add-task" data-add-task-version="' + escapeHtml(version) + '" title="新增 v' + escapeHtml(version) + ' 任务" aria-label="新增 v' + escapeHtml(version) + ' 任务"><span>+</span>新增 v' + escapeHtml(version) + '</button>';
-        const dates = list.map(function (task) { return task.plan.launchDate || task.plan.startDate; }).filter(Boolean).sort();
-        const range = dates.length ? (formatMonth(dates[0]) + (dates[dates.length - 1] !== dates[0] ? ' - ' + formatMonth(dates[dates.length - 1]) : '')) : 'Release';
+        const versions = uniqueList(list.map(function (task) { return task.plan && task.plan.version ? 'v' + task.plan.version : ''; })).join(' / ') || 'Scheduled';
         return '<section class="timeline-lane">' +
-          '<div class="timeline-lane-head"><div><strong>v' + escapeHtml(version) + '</strong><span>' + escapeHtml(range) + '</span></div><em class="timeline-count">' + list.length + '</em></div>' +
-          '<div class="summary-stack">' + cards + addButton + '</div>' +
+          '<div class="timeline-lane-head"><div><strong>' + escapeHtml(timelineMonthLabel(monthKey)) + '</strong><span>' + escapeHtml(versions) + '</span></div><em class="timeline-count">' + list.length + '</em></div>' +
+          '<div class="summary-stack">' + cards + '</div>' +
         '</section>';
       });
       const unplannedCards = unplanned.length ? unplanned.slice().sort(compareTasksByRank).map(renderTimelineCard).join('') : '<div class="empty-lane">暂无未排期任务</div>';
@@ -3212,8 +3236,9 @@
         '<div class="timeline-lane-head"><div><strong>待排</strong><span>Not Scheduled</span></div><em class="timeline-count">' + unplanned.length + '</em></div>' +
         '<div class="summary-stack">' + unplannedCards + '<button type="button" class="summary-add-task" data-add-task-version="" title="新增未排期任务" aria-label="新增未排期任务"><span>+</span>新增任务</button></div>' +
       '</section>');
+      const timelineColumns = Math.max(4, lanes.length);
       insightViews.timeline.innerHTML =
-        renderInsightHeader('版本排期', '时间轴', '以 1.0 / 2.0 / 3.0 为主线，查看每项任务的计划时间、上线重点与负责人。', total, progress) +
+        renderInsightHeader('排期', '时间轴', '以月份为主轴查看每项任务的计划时间、上线重点与所属版本。', total, progress) +
         '<section class="insight-section"><div class="metric-grid">' +
           renderMetric('总任务', total, '全部可排期事项') +
           renderMetric('排期节点', scheduledEntries.length, scheduledTasks.length + ' 个任务已进入版本') +
@@ -3221,7 +3246,7 @@
           renderMetric('待排期', unplanned.length, '需要补充版本与时间') +
         '</div></section>' +
         '<section class="insight-section"><div class="insight-section-title"><strong>版本概览</strong><span>Version Overview</span></div><div class="timeline-overview">' + versionNodes + '</div></section>' +
-        '<section class="insight-section"><div class="insight-section-title"><strong>任务时间轴</strong><span>Roadmap Timeline</span></div><div class="timeline-lanes">' + lanes.join('') + '</div></section>';
+        '<section class="insight-section"><div class="insight-section-title"><strong>月份时间轴</strong><span>Grouped by Month</span></div><div class="timeline-lanes" style="grid-template-columns: repeat(' + timelineColumns + ', minmax(280px, 1fr));">' + lanes.join('') + '</div></section>';
       bindSummaryCards(insightViews.timeline);
     }
     function renderInsightViews() {
