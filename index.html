@@ -4382,6 +4382,43 @@
         }
       });
     }
+    function elementForItem(section, item) {
+      return document.querySelector('[data-section="' + section + '"][data-landscape-item="' + item.id + '"]');
+    }
+    function columnInsertionTop(section, container, column) {
+      const containerRect = container.getBoundingClientRect();
+      const sameColumn = state.items[section]
+        .filter(function (item) { return clamp(item.column, 1, 99, 1) === column; })
+        .sort(function (a, b) { return clamp(b.row, 1, 8, 1) - clamp(a.row, 1, 8, 1); });
+      const clampTop = function (value) {
+        return Math.max(18, Math.min(containerRect.height - 18, value));
+      };
+      if (sameColumn.length) {
+        const lastEl = elementForItem(section, sameColumn[0]);
+        if (lastEl) {
+          const lastRect = lastEl.getBoundingClientRect();
+          return clampTop(lastRect.bottom - containerRect.top + 18);
+        }
+      }
+      const first = state.items[section]
+        .map(function (item) { return elementForItem(section, item); })
+        .filter(Boolean)
+        .sort(function (a, b) { return a.getBoundingClientRect().top - b.getBoundingClientRect().top; })[0];
+      if (first) {
+        const firstRect = first.getBoundingClientRect();
+        return clampTop(firstRect.top - containerRect.top + firstRect.height / 2);
+      }
+      return clampTop(section === 'tools' ? 52 : 22);
+    }
+    function positionColumnAddButton(section, container, button, column) {
+      const rect = container.getBoundingClientRect();
+      const total = landscapeColumnCount();
+      const columnWidth = rect.width / total;
+      button.dataset.column = String(column);
+      button.style.left = ((column - 0.5) * columnWidth) + 'px';
+      button.style.top = columnInsertionTop(section, container, column) + 'px';
+      container.classList.add('is-column-add-visible');
+    }
     function addTaskFromInsight(options) {
       const status = STATUS_TAGS.includes(options && options.status) ? options.status : DEFAULTS.tools.tag;
       const owner = OWNER_OPTIONS.includes(options && options.owner) ? options.owner : DEFAULTS.tools.owner;
@@ -4707,13 +4744,9 @@
           const rect = container.getBoundingClientRect();
           const total = landscapeColumnCount();
           const localX = event.clientX - rect.left;
-          const localY = event.clientY - rect.top;
           const columnWidth = rect.width / total;
           const column = clamp(Math.floor(localX / columnWidth) + 1, 1, total, 1);
-          button.dataset.column = String(column);
-          button.style.left = ((column - 0.5) * columnWidth) + 'px';
-          button.style.top = Math.max(16, Math.min(rect.height - 16, localY)) + 'px';
-          container.classList.add('is-column-add-visible');
+          positionColumnAddButton(section, container, button, column);
         });
         container.addEventListener('mouseleave', function () {
           container.classList.remove('is-column-add-visible');
