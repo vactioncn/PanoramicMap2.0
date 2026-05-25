@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "updatedAt": "2026-05-25T07:40:21.620Z",
+  "updatedAt": "2026-05-25T07:44:29.066Z",
   "items": {
     "journey": [
       {
@@ -530,7 +530,7 @@
         "id": "83aadb55-8d51-4a52-b874-994fbde5941a",
         "title": "选片预案",
         "meta": "",
-        "desc": "",
+        "desc": "为客户消费提供可视化的选片预案，提升销售业绩",
         "owner": "图灵精修",
         "tag": "进行中",
         "variant": "std",
@@ -543,7 +543,26 @@
         "border": "#E1881D",
         "tagBg": "#D9730D",
         "tagFg": "#FFF7E8",
-        "plans": []
+        "plans": [
+          {
+            "version": "1.0",
+            "startDate": "2026-06",
+            "launchDate": "2026-07",
+            "updateSummary": "完成对于上门新生儿拍摄的选片预案“藏宝书”。"
+          },
+          {
+            "version": "2.0",
+            "startDate": "2026-07",
+            "launchDate": "2026-09",
+            "updateSummary": "完成门店拍摄的销售预案（包括销售和客户看的PPT）内测版本"
+          },
+          {
+            "version": "3.0",
+            "startDate": "2026-10",
+            "launchDate": "2026-11",
+            "updateSummary": "完成销售预案的正式版本"
+          }
+        ]
       },
       {
         "id": "e352dea3-3930-48a2-a340-0041a59c2613",
@@ -665,20 +684,27 @@
         "id": "cbb97c45-5f03-4026-bbb6-ea705897372c",
         "title": "复盘教练",
         "meta": "",
-        "desc": "",
-        "owner": "图灵精修",
-        "tag": "刚开始",
+        "desc": "为销售提供录音复盘工具，以帮助他在下一次销售时能够更好地做出改善",
+        "owner": "海南人像",
+        "tag": "已完成",
         "variant": "std",
-        "scheme": "statusStarted",
+        "scheme": "statusDone",
         "column": 9,
         "row": 2,
         "span": 1,
-        "bg": "#EAF2F6",
-        "fg": "#335C70",
-        "border": "#79A2B5",
-        "tagBg": "#6F9CB2",
-        "tagFg": "#FFFFFF",
-        "plans": []
+        "bg": "#0B6F4A",
+        "fg": "#F3FFF8",
+        "border": "#074832",
+        "tagBg": "#19A974",
+        "tagFg": "#F3FFF8",
+        "plans": [
+          {
+            "version": "1.0",
+            "startDate": "2026-05",
+            "launchDate": "2026-06",
+            "updateSummary": "录音复盘工具呈现出结构化的打分和结构化的改善点"
+          }
+        ]
       },
       {
         "id": "0a27ee5f-41b4-4d95-974a-773557c88cac",
@@ -974,5 +1000,5 @@
     ]
   },
   "schema": "smart-studio-landscape-data",
-  "exportedAt": "2026-05-25T07:40:21.620Z"
+  "exportedAt": "2026-05-25T07:44:29.066Z"
 }
