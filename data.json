@@ -1,13 +1,13 @@
 {
-  "version": 2,
-  "updatedAt": "2026-05-23T09:55:36.393Z",
+  "version": 4,
+  "updatedAt": "2026-05-25T07:25:19.153Z",
   "items": {
     "journey": [
       {
         "id": "e40eb2ac-2bc6-40e1-8d59-8f9d6d0bf62e",
         "title": "采集",
         "meta": "Acquire",
-        "desc": "全渠道捕获潜客线索，统一录入并打标。",
+        "desc": "通过采集人员，直接到医院、会所第一时间获取客户信息。",
         "owner": "",
         "tag": "01",
         "variant": "standard",
@@ -25,7 +25,7 @@
         "id": "0d35eeee-9a6a-4c71-9f7e-f8c3478b96e2",
         "title": "客资池",
         "meta": "Lead Pool",
-        "desc": "客资集中沉淀，实时分层并按价值流转。",
+        "desc": "所有客户信息，都将聚集在此，实现实时客户分层。",
         "owner": "",
         "tag": "02",
         "variant": "standard",
@@ -40,10 +40,10 @@
         "tagFg": "#F6F1E5"
       },
       {
-        "id": "63003475-1513-4e46-add6-af4bd91a59fd",
+        "id": "c6ec62a6-65c2-4ede-ac97-1ccd7c240f5a",
         "title": "网销",
-        "meta": "Online Sales",
-        "desc": "线上沟通、内容种草，推动客户成交意向。",
+        "meta": "Online Marketing",
+        "desc": "线上沟通和内容种草，推动客户产生拍摄意向.",
         "owner": "",
         "tag": "03",
         "variant": "standard",
@@ -61,7 +61,7 @@
         "id": "ed303e7f-f6bd-4b03-b34b-3bfd9a5c91e5",
         "title": "邀约",
         "meta": "Invite",
-        "desc": "客资邀约到店，确认拍摄需求与档期。",
+        "desc": "邀约客户上门拍摄和到店拍摄",
         "owner": "",
         "tag": "04",
         "variant": "standard",
@@ -79,7 +79,7 @@
         "id": "c6805aca-3676-4859-a2c3-149ce667f0dd",
         "title": "调度 / 排档",
         "meta": "Scheduling",
-        "desc": "统筹摄影师、场地、设备的档期与排程。",
+        "desc": "统筹安排摄影师和服务小组上门拍摄或客户到店的服务档期",
         "owner": "",
         "tag": "05",
         "variant": "standard",
@@ -97,7 +97,7 @@
         "id": "75a30161-a3f2-4274-bdaa-db740757b0f8",
         "title": "拍摄",
         "meta": "Shoot · 上门 / 到店",
-        "desc": "上门或到店完成专业拍摄，实时把控质量。",
+        "desc": "上门或者邀约客户到店，完成专业的照片拍摄服务",
         "owner": "",
         "tag": "06",
         "variant": "standard",
@@ -115,7 +115,7 @@
         "id": "acec91e0-4393-4706-91ae-0bfecd46f9ef",
         "title": "后期制作",
         "meta": "Post-production",
-        "desc": "汰片、精修、调色与多形态素材（AIGC、幻灯片、MV、微电影）一站式产出。",
+        "desc": "将拍摄的原材料加工成可以售卖的商品，包括：\n1. 精修照片\n2. AIGC 幻灯片\n3. 照片 MV\n4. 微电影\n5. 视频花絮等内容",
         "owner": "",
         "tag": "07",
         "variant": "featured",
@@ -130,10 +130,10 @@
         "tagFg": "#E6C7BD"
       },
       {
-        "id": "c6ec62a6-65c2-4ede-ac97-1ccd7c240f5a",
-        "title": "新流程",
-        "meta": "New Stage",
-        "desc": "补充该流程的客户动作与业务目标。",
+        "id": "59f8cf6a-389c-4cba-a7d7-140c115c4908",
+        "title": "选片 / 销售",
+        "meta": "Select & Sell",
+        "desc": "服务客户对照片商品进行选购、加购，通过销售预案完成对客户消费额的提升",
         "owner": "",
         "tag": "08",
         "variant": "standard",
@@ -148,10 +148,10 @@
         "tagFg": "#F6F1E5"
       },
       {
-        "id": "59f8cf6a-389c-4cba-a7d7-140c115c4908",
-        "title": "选片 / 销售",
-        "meta": "Select & Sell",
-        "desc": "陪同客户选片，预案推荐并完成二次升单。",
+        "id": "47f78323-7f0c-4933-8905-988fff2c78b3",
+        "title": "制作 & 交付",
+        "meta": "Produce & Deliver",
+        "desc": "将客户所需要的照片商品，即制作好的商品或实物，制作并交付到客户手中",
         "owner": "",
         "tag": "09",
         "variant": "standard",
@@ -166,33 +166,15 @@
         "tagFg": "#F6F1E5"
       },
       {
-        "id": "47f78323-7f0c-4933-8905-988fff2c78b3",
-        "title": "制作 & 交付",
-        "meta": "Produce & Deliver",
-        "desc": "成片制作、品控验收，按约交付到客户手中。",
+        "id": "fe6c15d9-3501-40db-a829-4eec7908b0dc",
+        "title": "传播和复购",
+        "meta": "Share / Rebuy",
+        "desc": "促进客户形成对品牌的传播，并形成复购与转化的邀约",
         "owner": "",
         "tag": "10",
         "variant": "standard",
         "scheme": "paper",
         "column": 11,
-        "row": 1,
-        "span": 1,
-        "bg": "#F6F1E5",
-        "fg": "#1B1714",
-        "border": "#1B1714",
-        "tagBg": "#1B1714",
-        "tagFg": "#F6F1E5"
-      },
-      {
-        "id": "fe6c15d9-3501-40db-a829-4eec7908b0dc",
-        "title": "传播和复购",
-        "meta": "Share / Rebuy",
-        "desc": "晒图传播形成转介绍，新需求回流邀约完成复购。",
-        "owner": "",
-        "tag": "11",
-        "variant": "standard",
-        "scheme": "paper",
-        "column": 12,
         "row": 1,
         "span": 1,
         "bg": "#F6F1E5",
@@ -248,7 +230,7 @@
         "tag": "",
         "variant": "standard",
         "scheme": "paper",
-        "column": 3,
+        "column": 4,
         "row": 1,
         "span": 1,
         "bg": "#F6F1E5",
@@ -338,7 +320,7 @@
         "tag": "",
         "variant": "standard",
         "scheme": "paper",
-        "column": 10,
+        "column": 9,
         "row": 1,
         "span": 1,
         "bg": "#F6F1E5",
@@ -356,7 +338,7 @@
         "tag": "",
         "variant": "standard",
         "scheme": "paper",
-        "column": 11,
+        "column": 10,
         "row": 1,
         "span": 1,
         "bg": "#F6F1E5",
@@ -374,8 +356,44 @@
         "tag": "",
         "variant": "standard",
         "scheme": "paper",
-        "column": 12,
+        "column": 11,
         "row": 1,
+        "span": 1,
+        "bg": "#F6F1E5",
+        "fg": "#1B1714",
+        "border": "#1B1714",
+        "tagBg": "#1B1714",
+        "tagFg": "#F6F1E5"
+      },
+      {
+        "id": "e3f6da8c-a2e8-400a-bd8b-2fddd5457dbc",
+        "title": "新角色",
+        "meta": "",
+        "desc": "",
+        "owner": "",
+        "tag": "",
+        "variant": "standard",
+        "scheme": "paper",
+        "column": 1,
+        "row": 2,
+        "span": 1,
+        "bg": "#F6F1E5",
+        "fg": "#1B1714",
+        "border": "#1B1714",
+        "tagBg": "#1B1714",
+        "tagFg": "#F6F1E5"
+      },
+      {
+        "id": "d5536dc9-bde9-4eca-ae54-3e4f423261e9",
+        "title": "新角色",
+        "meta": "",
+        "desc": "",
+        "owner": "",
+        "tag": "",
+        "variant": "standard",
+        "scheme": "paper",
+        "column": 4,
+        "row": 2,
         "span": 1,
         "bg": "#F6F1E5",
         "fg": "#1B1714",
@@ -401,25 +419,27 @@
         "fg": "#5E3200",
         "border": "#E1881D",
         "tagBg": "#D9730D",
-        "tagFg": "#FFF7E8"
+        "tagFg": "#FFF7E8",
+        "plans": []
       },
       {
         "id": "2e451d3f-0cca-4b9e-a6a7-23bf0bef80d2",
         "title": "客资实时分层",
         "meta": "",
         "desc": "",
-        "owner": "图灵精修",
-        "tag": "进行中",
+        "owner": "新公司",
+        "tag": "萌芽想法",
         "variant": "std",
-        "scheme": "statusActive",
+        "scheme": "statusIdea",
         "column": 2,
         "row": 1,
         "span": 1,
-        "bg": "#FFE0A6",
-        "fg": "#5E3200",
-        "border": "#E1881D",
-        "tagBg": "#D9730D",
-        "tagFg": "#FFF7E8"
+        "bg": "#FBF8F1",
+        "fg": "#918779",
+        "border": "#E3D8C8",
+        "tagBg": "#EFE7DA",
+        "tagFg": "#766B5C",
+        "plans": []
       },
       {
         "id": "d2842e07-c3af-4495-aa8d-c42aaa2b9be8",
@@ -430,14 +450,15 @@
         "tag": "进行中",
         "variant": "std",
         "scheme": "statusActive",
-        "column": 3,
+        "column": 4,
         "row": 1,
         "span": 1,
         "bg": "#FFE0A6",
         "fg": "#5E3200",
         "border": "#E1881D",
         "tagBg": "#D9730D",
-        "tagFg": "#FFF7E8"
+        "tagFg": "#FFF7E8",
+        "plans": []
       },
       {
         "id": "b258fac0-1d93-4466-bcc3-601b797286d7",
@@ -455,7 +476,8 @@
         "fg": "#5E3200",
         "border": "#E1881D",
         "tagBg": "#D9730D",
-        "tagFg": "#FFF7E8"
+        "tagFg": "#FFF7E8",
+        "plans": []
       },
       {
         "id": "e4c6addd-3ec8-44e0-aff0-57ba665d1443",
@@ -473,7 +495,8 @@
         "fg": "#5E3200",
         "border": "#E1881D",
         "tagBg": "#D9730D",
-        "tagFg": "#FFF7E8"
+        "tagFg": "#FFF7E8",
+        "plans": []
       },
       {
         "id": "4d2778bd-7959-4f6e-af24-a433b52e3c92",
@@ -491,7 +514,8 @@
         "fg": "#5E3200",
         "border": "#E1881D",
         "tagBg": "#D9730D",
-        "tagFg": "#FFF7E8"
+        "tagFg": "#FFF7E8",
+        "plans": []
       },
       {
         "id": "cd14c7b9-18e3-43a1-8145-c4a714789664",
@@ -509,7 +533,8 @@
         "fg": "#5E3200",
         "border": "#E1881D",
         "tagBg": "#D9730D",
-        "tagFg": "#FFF7E8"
+        "tagFg": "#FFF7E8",
+        "plans": []
       },
       {
         "id": "5fa2483c-f6a7-4d59-b5bf-836955a25804",
@@ -527,11 +552,31 @@
         "fg": "#5E3200",
         "border": "#E1881D",
         "tagBg": "#D9730D",
-        "tagFg": "#FFF7E8"
+        "tagFg": "#FFF7E8",
+        "plans": []
       },
       {
         "id": "83aadb55-8d51-4a52-b874-994fbde5941a",
         "title": "选片预案",
+        "meta": "",
+        "desc": "",
+        "owner": "图灵精修",
+        "tag": "进行中",
+        "variant": "std",
+        "scheme": "statusActive",
+        "column": 9,
+        "row": 1,
+        "span": 1,
+        "bg": "#FFE0A6",
+        "fg": "#5E3200",
+        "border": "#E1881D",
+        "tagBg": "#D9730D",
+        "tagFg": "#FFF7E8",
+        "plans": []
+      },
+      {
+        "id": "e352dea3-3930-48a2-a340-0041a59c2613",
+        "title": "智能交付",
         "meta": "",
         "desc": "",
         "owner": "图灵精修",
@@ -545,25 +590,8 @@
         "fg": "#5E3200",
         "border": "#E1881D",
         "tagBg": "#D9730D",
-        "tagFg": "#FFF7E8"
-      },
-      {
-        "id": "e352dea3-3930-48a2-a340-0041a59c2613",
-        "title": "智能交付",
-        "meta": "",
-        "desc": "",
-        "owner": "图灵精修",
-        "tag": "进行中",
-        "variant": "std",
-        "scheme": "statusActive",
-        "column": 11,
-        "row": 1,
-        "span": 1,
-        "bg": "#FFE0A6",
-        "fg": "#5E3200",
-        "border": "#E1881D",
-        "tagBg": "#D9730D",
-        "tagFg": "#FFF7E8"
+        "tagFg": "#FFF7E8",
+        "plans": []
       },
       {
         "id": "46642eb2-6d57-45e2-9900-e3f3090a1c6c",
@@ -574,14 +602,15 @@
         "tag": "待启动",
         "variant": "tbd",
         "scheme": "statusPending",
-        "column": 12,
+        "column": 11,
         "row": 1,
         "span": 1,
         "bg": "#F8F1DD",
         "fg": "#796543",
         "border": "#DEC896",
         "tagBg": "#D8BE7A",
-        "tagFg": "#4E3B19"
+        "tagFg": "#4E3B19",
+        "plans": []
       },
       {
         "id": "3dd21c6f-b4ee-44e4-a6b2-ca41f91f79c5",
@@ -599,7 +628,8 @@
         "fg": "#335C70",
         "border": "#79A2B5",
         "tagBg": "#6F9CB2",
-        "tagFg": "#FFFFFF"
+        "tagFg": "#FFFFFF",
+        "plans": []
       },
       {
         "id": "4466831b-4655-45f0-ad18-346a098f6f60",
@@ -617,7 +647,8 @@
         "fg": "#335C70",
         "border": "#79A2B5",
         "tagBg": "#6F9CB2",
-        "tagFg": "#FFFFFF"
+        "tagFg": "#FFFFFF",
+        "plans": []
       },
       {
         "id": "c26c8689-6b38-4212-90f5-38bb1b61fc5d",
@@ -635,7 +666,8 @@
         "fg": "#335C70",
         "border": "#79A2B5",
         "tagBg": "#6F9CB2",
-        "tagFg": "#FFFFFF"
+        "tagFg": "#FFFFFF",
+        "plans": []
       },
       {
         "id": "cbb97c45-5f03-4026-bbb6-ea705897372c",
@@ -646,14 +678,15 @@
         "tag": "刚开始",
         "variant": "std",
         "scheme": "statusStarted",
-        "column": 10,
+        "column": 9,
         "row": 2,
         "span": 1,
         "bg": "#EAF2F6",
         "fg": "#335C70",
         "border": "#79A2B5",
         "tagBg": "#6F9CB2",
-        "tagFg": "#FFFFFF"
+        "tagFg": "#FFFFFF",
+        "plans": []
       },
       {
         "id": "0a27ee5f-41b4-4d95-974a-773557c88cac",
@@ -671,7 +704,8 @@
         "fg": "#796543",
         "border": "#DEC896",
         "tagBg": "#D8BE7A",
-        "tagFg": "#4E3B19"
+        "tagFg": "#4E3B19",
+        "plans": []
       },
       {
         "id": "fec9be24-bdf2-4798-aab7-6a0c9e1afc15",
@@ -689,7 +723,8 @@
         "fg": "#796543",
         "border": "#DEC896",
         "tagBg": "#D8BE7A",
-        "tagFg": "#4E3B19"
+        "tagFg": "#4E3B19",
+        "plans": []
       },
       {
         "id": "0a8e0c95-60c5-4208-8fe6-dbf6f9d72f63",
@@ -707,7 +742,8 @@
         "fg": "#796543",
         "border": "#DEC896",
         "tagBg": "#D8BE7A",
-        "tagFg": "#4E3B19"
+        "tagFg": "#4E3B19",
+        "plans": []
       }
     ],
     "services": [
@@ -727,7 +763,8 @@
         "fg": "#5E3200",
         "border": "#E1881D",
         "tagBg": "#D9730D",
-        "tagFg": "#FFF7E8"
+        "tagFg": "#FFF7E8",
+        "plans": []
       },
       {
         "id": "3ae3a0c5-9efd-46c0-af44-8e6713d09910",
@@ -745,7 +782,8 @@
         "fg": "#5E3200",
         "border": "#E1881D",
         "tagBg": "#D9730D",
-        "tagFg": "#FFF7E8"
+        "tagFg": "#FFF7E8",
+        "plans": []
       },
       {
         "id": "875ad2fe-35fa-42b7-94bc-d53a9f73fdc2",
@@ -763,7 +801,8 @@
         "fg": "#5E3200",
         "border": "#E1881D",
         "tagBg": "#D9730D",
-        "tagFg": "#FFF7E8"
+        "tagFg": "#FFF7E8",
+        "plans": []
       },
       {
         "id": "0ceab6b0-681b-429f-8920-151dd2c81bad",
@@ -781,7 +820,8 @@
         "fg": "#5E3200",
         "border": "#E1881D",
         "tagBg": "#D9730D",
-        "tagFg": "#FFF7E8"
+        "tagFg": "#FFF7E8",
+        "plans": []
       }
     ],
     "foundation": [
@@ -801,7 +841,8 @@
         "fg": "#3F5F34",
         "border": "#6FA052",
         "tagBg": "#5E8F45",
-        "tagFg": "#F8FFF1"
+        "tagFg": "#F8FFF1",
+        "plans": []
       },
       {
         "id": "7498a408-257b-4c8c-ac1d-7d08b6c3e72b",
@@ -819,7 +860,8 @@
         "fg": "#918779",
         "border": "#E3D8C8",
         "tagBg": "#EFE7DA",
-        "tagFg": "#766B5C"
+        "tagFg": "#766B5C",
+        "plans": []
       },
       {
         "id": "042ff251-bd46-4ccc-bb92-819ae7da8ead",
@@ -837,7 +879,8 @@
         "fg": "#918779",
         "border": "#E3D8C8",
         "tagBg": "#EFE7DA",
-        "tagFg": "#766B5C"
+        "tagFg": "#766B5C",
+        "plans": []
       },
       {
         "id": "3446d41f-b070-4df6-b330-aad09a3d6cd1",
@@ -855,7 +898,8 @@
         "fg": "#918779",
         "border": "#E3D8C8",
         "tagBg": "#EFE7DA",
-        "tagFg": "#766B5C"
+        "tagFg": "#766B5C",
+        "plans": []
       },
       {
         "id": "a185f884-8cb1-448e-a113-808a18d66c8d",
@@ -873,7 +917,8 @@
         "fg": "#918779",
         "border": "#E3D8C8",
         "tagBg": "#EFE7DA",
-        "tagFg": "#766B5C"
+        "tagFg": "#766B5C",
+        "plans": []
       },
       {
         "id": "46cdb233-2296-4d75-ad24-06259461356e",
@@ -891,10 +936,11 @@
         "fg": "#918779",
         "border": "#E3D8C8",
         "tagBg": "#EFE7DA",
-        "tagFg": "#766B5C"
+        "tagFg": "#766B5C",
+        "plans": []
       }
     ]
   },
   "schema": "smart-studio-landscape-data",
-  "exportedAt": "2026-05-23T09:55:36.395Z"
+  "exportedAt": "2026-05-25T07:25:19.170Z"
 }
