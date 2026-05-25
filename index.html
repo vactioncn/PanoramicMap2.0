@@ -1946,7 +1946,7 @@
   .edit-popover {
     position: fixed;
     z-index: 30;
-    width: min(320px, calc(100vw - 24px));
+    width: min(620px, calc(100vw - 24px));
     max-height: calc(100vh - 24px);
     overflow: auto;
     padding: 12px;
@@ -2035,7 +2035,7 @@
     gap: 7px;
   }
   .plan-card {
-    padding: 8px;
+    padding: 8px 9px;
     border: 1px dashed var(--hair-2);
     border-radius: 7px;
     background: rgba(255,249,236,0.45);
@@ -2047,11 +2047,14 @@
     background: #FFF9EC;
     box-shadow: inset 0 0 0 1px rgba(27,23,20,0.06);
   }
+  .plan-card.is-editing {
+    border-color: var(--ink);
+  }
   .plan-card-head {
-    display: flex;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
-    justify-content: space-between;
-    gap: 10px;
+    gap: 9px;
   }
   .plan-card-head strong {
     color: var(--ink);
@@ -2060,17 +2063,44 @@
     line-height: 1;
     letter-spacing: 0.04em;
   }
-  .plan-card .plan-toggle {
+  .plan-card-summary-line {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--ink-soft);
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
+  .plan-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .plan-card .plan-action {
     min-height: 24px;
-    padding: 0 10px;
+    padding: 0 9px;
     border-radius: 999px;
     font-size: 9px;
     background: transparent;
     color: var(--ink);
   }
-  .plan-card.is-active .plan-toggle {
+  .plan-card .plan-remove {
+    border-color: var(--accent);
+    color: var(--accent-2);
+  }
+  .plan-card .plan-confirm {
     background: var(--ink);
     color: var(--paper);
+  }
+  .plan-card.is-active .plan-add,
+  .plan-card:not(.is-active) .plan-edit,
+  .plan-card:not(.is-active) .plan-remove,
+  .plan-card:not(.is-active) .plan-confirm,
+  .plan-card.is-editing .plan-edit,
+  .plan-card.is-editing .plan-add,
+  .plan-card:not(.is-editing) .plan-confirm {
+    display: none;
   }
   .plan-card-fields {
     display: grid;
@@ -2078,7 +2108,7 @@
     gap: 6px;
     margin-top: 7px;
   }
-  .plan-card:not(.is-active) .plan-card-fields {
+  .plan-card:not(.is-editing) .plan-card-fields {
     display: none;
   }
   .edit-popover .plan-card-fields label {
@@ -2809,16 +2839,36 @@
       }).join('');
       setActiveOwner(owner);
     }
-    function setPlanCardEnabled(card, enabled) {
+    function planSummaryText(plan) {
+      if (!plan) return '未加入';
+      const summary = String(plan.updateSummary || '').trim();
+      const date = planDateLabel(plan);
+      return summary ? date + ' · ' + summary : date;
+    }
+    function updatePlanCardSummary(card) {
+      const plan = card.classList.contains('is-active') ? normalizePlanEntry({
+        version: card.dataset.planVersion,
+        startDate: card.querySelector('[data-plan-field="startDate"]').value,
+        launchDate: card.querySelector('[data-plan-field="launchDate"]').value,
+        updateSummary: card.querySelector('[data-plan-field="updateSummary"]').value
+      }) : null;
+      const summary = card.querySelector('.plan-card-summary-line');
+      if (summary) summary.textContent = planSummaryText(plan);
+    }
+    function setPlanCardState(card, enabled, editing) {
       card.classList.toggle('is-active', Boolean(enabled));
-      const toggle = card.querySelector('.plan-toggle');
-      if (toggle) {
-        toggle.textContent = enabled ? '已加入' : '加入排期';
-        toggle.setAttribute('aria-pressed', enabled ? 'true' : 'false');
-      }
+      card.classList.toggle('is-editing', Boolean(enabled && editing));
       card.querySelectorAll('input, textarea').forEach(function (field) {
         field.disabled = !enabled;
       });
+      updatePlanCardSummary(card);
+      requestAnimationFrame(positionPopover);
+    }
+    function clearPlanCard(card) {
+      card.querySelectorAll('input, textarea').forEach(function (field) {
+        field.value = '';
+      });
+      setPlanCardState(card, false, false);
     }
     function renderPlanCards(plans) {
       const planMap = {};
@@ -2828,16 +2878,21 @@
       editPlanCards.innerHTML = PLAN_VERSIONS.map(function (version) {
         const plan = planMap[version];
         return '<section class="plan-card' + (plan ? ' is-active' : '') + '" data-plan-version="' + version + '">' +
-          '<div class="plan-card-head"><strong>v' + version + '</strong><button type="button" class="plan-toggle" aria-pressed="' + (plan ? 'true' : 'false') + '">' + (plan ? '已加入' : '加入排期') + '</button></div>' +
+          '<div class="plan-card-head"><strong>v' + version + '</strong><span class="plan-card-summary-line"></span><div class="plan-card-actions">' +
+            '<button type="button" class="plan-action plan-add">加入排期</button>' +
+            '<button type="button" class="plan-action plan-edit">编辑</button>' +
+            '<button type="button" class="plan-action plan-remove">删除</button>' +
+            '<button type="button" class="plan-action plan-confirm">确认</button>' +
+          '</div></div>' +
           '<div class="plan-card-fields">' +
-            '<label><span>计划开始</span><input type="month" data-plan-field="startDate" value="' + escapeHtml(plan ? plan.startDate : '') + '"></label>' +
-            '<label><span>计划上线</span><input type="month" data-plan-field="launchDate" value="' + escapeHtml(plan ? plan.launchDate : '') + '"></label>' +
+            '<label><span>预计开始</span><input type="month" data-plan-field="startDate" value="' + escapeHtml(plan ? plan.startDate : '') + '"></label>' +
+            '<label><span>预计上线</span><input type="month" data-plan-field="launchDate" value="' + escapeHtml(plan ? plan.launchDate : '') + '"></label>' +
             '<label class="plan-card-summary"><span>主要更新</span><textarea data-plan-field="updateSummary">' + escapeHtml(plan ? plan.updateSummary : '') + '</textarea></label>' +
           '</div>' +
         '</section>';
       }).join('');
       editPlanCards.querySelectorAll('.plan-card').forEach(function (card) {
-        setPlanCardEnabled(card, card.classList.contains('is-active'));
+        setPlanCardState(card, card.classList.contains('is-active'), false);
       });
     }
     function readPlanCards() {
@@ -4584,18 +4639,31 @@
       saveEditorDraft();
     });
     editPlanCards.addEventListener('click', function (event) {
-      const button = event.target.closest('.plan-toggle');
+      const button = event.target.closest('.plan-action');
       if (!button) return;
       const card = button.closest('.plan-card');
-      setPlanCardEnabled(card, !card.classList.contains('is-active'));
+      if (button.classList.contains('plan-add')) {
+        setPlanCardState(card, true, true);
+      }
+      if (button.classList.contains('plan-edit')) {
+        setPlanCardState(card, true, true);
+      }
+      if (button.classList.contains('plan-confirm')) {
+        setPlanCardState(card, true, false);
+      }
+      if (button.classList.contains('plan-remove')) {
+        clearPlanCard(card);
+      }
       saveEditorDraft();
     });
     editPlanCards.addEventListener('input', function (event) {
       if (!event.target.closest('[data-plan-field]')) return;
+      updatePlanCardSummary(event.target.closest('.plan-card'));
       saveEditorDraft();
     });
     editPlanCards.addEventListener('change', function (event) {
       if (!event.target.closest('[data-plan-field]')) return;
+      updatePlanCardSummary(event.target.closest('.plan-card'));
       saveEditorDraft();
     });
     popover.addEventListener('submit', function (event) {
