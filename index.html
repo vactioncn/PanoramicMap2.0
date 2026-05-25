@@ -1630,7 +1630,7 @@
     text-transform: uppercase;
   }
   .summary-plan {
-    -webkit-line-clamp: 1;
+    -webkit-line-clamp: 2;
     min-height: 19px;
     padding: 4px 7px 0;
     border-top: 1px solid rgba(110,99,88,0.18);
@@ -2029,25 +2029,68 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 6px;
   }
-  .plan-buttons {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 6px;
+  .plan-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
   }
-  .plan-grid {
+  .plan-card {
+    padding: 8px;
+    border: 1px dashed var(--hair-2);
+    border-radius: 7px;
+    background: rgba(255,249,236,0.45);
+    transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+  }
+  .plan-card.is-active {
+    border-style: solid;
+    border-color: var(--ink);
+    background: #FFF9EC;
+    box-shadow: inset 0 0 0 1px rgba(27,23,20,0.06);
+  }
+  .plan-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .plan-card-head strong {
+    color: var(--ink);
+    font-family: "JetBrains Mono", "Noto Sans SC", monospace;
+    font-size: 13px;
+    line-height: 1;
+    letter-spacing: 0.04em;
+  }
+  .plan-card .plan-toggle {
+    min-height: 24px;
+    padding: 0 10px;
+    border-radius: 999px;
+    font-size: 9px;
+    background: transparent;
+    color: var(--ink);
+  }
+  .plan-card.is-active .plan-toggle {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .plan-card-fields {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 6px;
+    margin-top: 7px;
   }
-  .edit-popover .plan-grid label,
-  .edit-popover .plan-summary {
+  .plan-card:not(.is-active) .plan-card-fields {
+    display: none;
+  }
+  .edit-popover .plan-card-fields label {
     display: flex;
     flex-direction: column;
     gap: 4px;
   }
+  .edit-popover .plan-card-fields .plan-card-summary {
+    grid-column: 1 / -1;
+  }
   .edit-popover .status-choice,
-  .edit-popover .owner-choice,
-  .edit-popover .plan-choice {
+  .edit-popover .owner-choice {
     min-height: 30px;
     border: 1px solid var(--status-border, var(--hair-2));
     border-radius: 999px;
@@ -2060,13 +2103,11 @@
     transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
   }
   .edit-popover .status-choice:hover,
-  .edit-popover .owner-choice:hover,
-  .edit-popover .plan-choice:hover {
+  .edit-popover .owner-choice:hover {
     transform: translateY(-1px);
   }
   .edit-popover .status-choice.is-active,
-  .edit-popover .owner-choice.is-active,
-  .edit-popover .plan-choice.is-active {
+  .edit-popover .owner-choice.is-active {
     border-color: #1B1714;
     box-shadow:
       0 0 0 2px #F8F1E4,
@@ -2077,12 +2118,6 @@
     border-color: var(--owner-border, var(--hair-2));
     background: var(--owner-bg, #FFF9EC);
     color: var(--owner-fg, var(--ink));
-  }
-  .edit-popover .plan-choice {
-    border-color: var(--hair-2);
-    background: #FFF9EC;
-    color: var(--ink);
-    font-family: "JetBrains Mono", "Noto Sans SC", monospace;
   }
   .edit-popover-actions {
     display: grid;
@@ -2428,12 +2463,7 @@
     <div class="edit-field span6" id="editOwnerWrap"><span>负责人</span><div class="owner-buttons" id="editOwnerButtons" role="radiogroup" aria-label="负责人"></div></div>
     <div class="edit-field span6" id="editPlanWrap">
       <span>版本排期</span>
-      <div class="plan-buttons" id="editPlanButtons" role="radiogroup" aria-label="版本排期"></div>
-      <div class="plan-grid">
-        <label><span>计划开始</span><input id="editPlanStart" type="month" /></label>
-        <label><span>计划上线</span><input id="editPlanLaunch" type="month" /></label>
-      </div>
-      <label class="plan-summary"><span>主要更新</span><textarea id="editPlanSummary"></textarea></label>
+      <div class="plan-cards" id="editPlanCards"></div>
     </div>
   </div>
   <div class="edit-popover-actions">
@@ -2621,14 +2651,11 @@
     const editOwnerWrap = document.getElementById('editOwnerWrap');
     const editOwnerButtons = document.getElementById('editOwnerButtons');
     const editPlanWrap = document.getElementById('editPlanWrap');
-    const editPlanButtons = document.getElementById('editPlanButtons');
+    const editPlanCards = document.getElementById('editPlanCards');
     const editInputs = {
       title: document.getElementById('editTitle'),
       meta: document.getElementById('editMeta'),
-      desc: document.getElementById('editDesc'),
-      planStart: document.getElementById('editPlanStart'),
-      planLaunch: document.getElementById('editPlanLaunch'),
-      planSummary: document.getElementById('editPlanSummary')
+      desc: document.getElementById('editDesc')
     };
     const toast = document.getElementById('saveToast');
     let selected = null;
@@ -2637,7 +2664,6 @@
     let journeyDrop = null;
     let activeStatus = DEFAULTS.tools.tag;
     let activeOwner = DEFAULTS.tools.owner;
-    let activePlanVersion = '';
     let activeView = 'landscape';
 
     function isHexColor(value) {
@@ -2708,16 +2734,35 @@
       const compact = text.length >= 7 ? text.slice(0, 7) : text;
       return /^\d{4}-\d{2}$/.test(compact) ? compact : '';
     }
-    function normalizePlan(value) {
+    function normalizePlanEntry(value, fallbackVersion) {
       const source = value && typeof value === 'object' ? value : {};
-      let version = String(source.version || source.release || source.milestone || '').trim();
-      if (!PLAN_VERSIONS.includes(version)) version = '';
+      let version = String(source.version || source.release || source.milestone || fallbackVersion || '').trim();
+      if (!PLAN_VERSIONS.includes(version)) return null;
       return {
         version,
         startDate: normalizeMonth(source.startDate || source.start || source.planStart || ''),
         launchDate: normalizeMonth(source.launchDate || source.launch || source.planLaunch || ''),
         updateSummary: String(source.updateSummary || source.summary || source.planSummary || source.updates || '').trim()
       };
+    }
+    function normalizePlans(value) {
+      const map = {};
+      const add = function (entry, fallbackVersion) {
+        const normalized = normalizePlanEntry(entry, fallbackVersion);
+        if (normalized) map[normalized.version] = normalized;
+      };
+      if (Array.isArray(value)) {
+        value.forEach(function (entry) { add(entry); });
+      } else if (value && typeof value === 'object') {
+        if (value.version || value.release || value.milestone) {
+          add(value);
+        } else {
+          PLAN_VERSIONS.forEach(function (version) {
+            if (value[version]) add(value[version], version);
+          });
+        }
+      }
+      return PLAN_VERSIONS.map(function (version) { return map[version]; }).filter(Boolean);
     }
     function isPlanSection(section) {
       return TASK_SECTIONS.includes(section);
@@ -2744,14 +2789,6 @@
         button.setAttribute('aria-checked', button.dataset.owner === activeOwner ? 'true' : 'false');
       });
     }
-    function setActivePlanVersion(version) {
-      activePlanVersion = PLAN_VERSIONS.includes(version) ? version : '';
-      editPlanButtons.querySelectorAll('.plan-choice').forEach(function (button) {
-        const active = button.dataset.version === activePlanVersion;
-        button.classList.toggle('is-active', active);
-        button.setAttribute('aria-checked', active ? 'true' : 'false');
-      });
-    }
     function renderStatusButtons(status) {
       editStatusButtons.innerHTML = STATUS_TAGS.map(function (tag) {
         const colors = schemeColors(statusSchemeFor(tag));
@@ -2772,16 +2809,46 @@
       }).join('');
       setActiveOwner(owner);
     }
-    function renderPlanButtons(version) {
-      const options = [{ value: '', label: '未排期' }].concat(PLAN_VERSIONS.map(function (item) {
-        return { value: item, label: item };
-      }));
-      editPlanButtons.innerHTML = options.map(function (option) {
-        return '<button type="button" class="plan-choice" role="radio" data-version="' + escapeHtml(option.value) + '">' +
-          escapeHtml(option.label) +
-        '</button>';
+    function setPlanCardEnabled(card, enabled) {
+      card.classList.toggle('is-active', Boolean(enabled));
+      const toggle = card.querySelector('.plan-toggle');
+      if (toggle) {
+        toggle.textContent = enabled ? '已加入' : '加入排期';
+        toggle.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+      }
+      card.querySelectorAll('input, textarea').forEach(function (field) {
+        field.disabled = !enabled;
+      });
+    }
+    function renderPlanCards(plans) {
+      const planMap = {};
+      normalizePlans(plans).forEach(function (plan) {
+        planMap[plan.version] = plan;
+      });
+      editPlanCards.innerHTML = PLAN_VERSIONS.map(function (version) {
+        const plan = planMap[version];
+        return '<section class="plan-card' + (plan ? ' is-active' : '') + '" data-plan-version="' + version + '">' +
+          '<div class="plan-card-head"><strong>v' + version + '</strong><button type="button" class="plan-toggle" aria-pressed="' + (plan ? 'true' : 'false') + '">' + (plan ? '已加入' : '加入排期') + '</button></div>' +
+          '<div class="plan-card-fields">' +
+            '<label><span>计划开始</span><input type="month" data-plan-field="startDate" value="' + escapeHtml(plan ? plan.startDate : '') + '"></label>' +
+            '<label><span>计划上线</span><input type="month" data-plan-field="launchDate" value="' + escapeHtml(plan ? plan.launchDate : '') + '"></label>' +
+            '<label class="plan-card-summary"><span>主要更新</span><textarea data-plan-field="updateSummary">' + escapeHtml(plan ? plan.updateSummary : '') + '</textarea></label>' +
+          '</div>' +
+        '</section>';
       }).join('');
-      setActivePlanVersion(version);
+      editPlanCards.querySelectorAll('.plan-card').forEach(function (card) {
+        setPlanCardEnabled(card, card.classList.contains('is-active'));
+      });
+    }
+    function readPlanCards() {
+      return Array.from(editPlanCards.querySelectorAll('.plan-card.is-active')).map(function (card) {
+        return normalizePlanEntry({
+          version: card.dataset.planVersion,
+          startDate: card.querySelector('[data-plan-field="startDate"]').value,
+          launchDate: card.querySelector('[data-plan-field="launchDate"]').value,
+          updateSummary: card.querySelector('[data-plan-field="updateSummary"]').value
+        });
+      }).filter(Boolean);
     }
     function escapeHtml(value) {
       return String(value == null ? '' : value)
@@ -2847,7 +2914,7 @@
         return state.items[section].map(function (item) {
           const status = normalizeStatusTag(section, item.tag);
           const owner = normalizeOwner(section, item.owner);
-          const plan = normalizePlan(item.plan);
+          const plans = normalizePlans(item.plans || item.plan);
           return {
             key: section + ':' + item.id,
             section,
@@ -2859,7 +2926,7 @@
             desc: item.desc,
             status,
             owner,
-            plan,
+            plans,
             progress: statusProgress(status),
             journey: journeyLabelForColumn(section, item),
             column: clamp(item.column, 1, 99, 99)
@@ -2880,8 +2947,8 @@
         a.title.localeCompare(b.title, 'zh-CN');
     }
     function compareTasksByTimeline(a, b) {
-      const aPlan = a.plan || normalizePlan();
-      const bPlan = b.plan || normalizePlan();
+      const aPlan = a.plan || {};
+      const bPlan = b.plan || {};
       const aDate = aPlan.launchDate || aPlan.startDate || '9999-99';
       const bDate = bPlan.launchDate || bPlan.startDate || '9999-99';
       return aDate.localeCompare(bDate) ||
@@ -2914,8 +2981,11 @@
       return '时间未定';
     }
     function taskPlanLabel(task) {
-      const plan = task.plan || normalizePlan();
-      return plan.version ? 'v' + plan.version + ' · ' + planDateLabel(plan) : '';
+      const plans = normalizePlans(task.plans || task.plan);
+      if (!plans.length) return '';
+      return plans.map(function (plan) {
+        return 'v' + plan.version + ' · ' + planDateLabel(plan);
+      }).join(' ｜ ');
     }
     function renderTaskCard(task, rank) {
       const planLabel = taskPlanLabel(task);
@@ -3033,10 +3103,11 @@
       bindSummaryCards(insightViews.owner);
     }
     function renderTimelineCard(task, index) {
-      const plan = task.plan || normalizePlan();
+      const plan = task.plan || {};
       const summary = plan.updateSummary || task.desc || task.meta || '补充该版本的主要更新内容。';
+      const versionLabel = plan.version ? 'v' + plan.version : '待排';
       return '<article class="summary-task timeline-task" data-summary-item="' + escapeHtml(task.id) + '" data-section="' + escapeHtml(task.section) + '" style="' + taskVars(task) + '">' +
-        '<div class="summary-task-top"><span class="summary-status">' + escapeHtml(task.status) + '</span><span class="timeline-version">#' + String(index + 1).padStart(2, '0') + '</span></div>' +
+        '<div class="summary-task-top"><span class="summary-status">' + escapeHtml(task.status) + '</span><span class="timeline-version">' + escapeHtml(versionLabel) + '</span></div>' +
         '<h3>' + escapeHtml(task.title) + '</h3>' +
         '<p class="summary-meta">' + escapeHtml(sectionLabel(task.section)) + ' · ' + escapeHtml(task.journey) + '</p>' +
         '<p class="timeline-summary">' + escapeHtml(summary) + '</p>' +
@@ -3046,12 +3117,20 @@
     function renderTimelineView(tasks) {
       const total = tasks.length;
       const progress = total ? Math.round(tasks.reduce(function (sum, task) { return sum + task.progress; }, 0) / total) : 0;
-      const scheduled = tasks.filter(function (task) { return task.plan && task.plan.version; });
-      const unplanned = tasks.filter(function (task) { return !task.plan || !task.plan.version; });
-      const launches = scheduled.map(function (task) { return task.plan.launchDate; }).filter(Boolean).sort();
+      const scheduledEntries = tasks.flatMap(function (task) {
+        return normalizePlans(task.plans || task.plan).map(function (plan) {
+          return Object.assign({}, task, {
+            key: task.key + ':' + plan.version,
+            plan
+          });
+        });
+      });
+      const scheduledTasks = tasks.filter(function (task) { return normalizePlans(task.plans || task.plan).length; });
+      const unplanned = tasks.filter(function (task) { return !normalizePlans(task.plans || task.plan).length; });
+      const launches = scheduledEntries.map(function (task) { return task.plan.launchDate; }).filter(Boolean).sort();
       const nextLaunch = launches[0] ? formatMonth(launches[0]) : '未定';
       const versionNodes = PLAN_VERSIONS.map(function (version) {
-        const list = scheduled.filter(function (task) { return task.plan.version === version; }).sort(compareTasksByTimeline);
+        const list = scheduledEntries.filter(function (task) { return task.plan.version === version; }).sort(compareTasksByTimeline);
         const active = list.filter(function (task) { return task.status === '进行中' || task.status === '即将完成'; }).length;
         const done = list.filter(function (task) { return task.status === '已完成'; }).length;
         const dates = list.map(function (task) { return task.plan.launchDate || task.plan.startDate; }).filter(Boolean).sort();
@@ -3063,7 +3142,7 @@
         '</article>';
       }).join('');
       const lanes = PLAN_VERSIONS.map(function (version) {
-        const list = scheduled.filter(function (task) { return task.plan.version === version; }).sort(compareTasksByTimeline);
+        const list = scheduledEntries.filter(function (task) { return task.plan.version === version; }).sort(compareTasksByTimeline);
         const cards = list.length ? list.map(renderTimelineCard).join('') : '<div class="empty-lane">暂无排期</div>';
         const addButton = '<button type="button" class="summary-add-task" data-add-task-version="' + escapeHtml(version) + '" title="新增 v' + escapeHtml(version) + ' 任务" aria-label="新增 v' + escapeHtml(version) + ' 任务"><span>+</span>新增 v' + escapeHtml(version) + '</button>';
         const dates = list.map(function (task) { return task.plan.launchDate || task.plan.startDate; }).filter(Boolean).sort();
@@ -3082,7 +3161,7 @@
         renderInsightHeader('版本排期', '时间轴', '以 1.0 / 2.0 / 3.0 为主线，查看每项任务的计划时间、上线重点与负责人。', total, progress) +
         '<section class="insight-section"><div class="metric-grid">' +
           renderMetric('总任务', total, '全部可排期事项') +
-          renderMetric('已排期', scheduled.length, (total ? Math.round(scheduled.length / total * 100) : 0) + '% 已进入版本') +
+          renderMetric('排期节点', scheduledEntries.length, scheduledTasks.length + ' 个任务已进入版本') +
           renderMetric('最近上线', nextLaunch, launches.length ? '来自版本排期' : '尚未设置') +
           renderMetric('待排期', unplanned.length, '需要补充版本与时间') +
         '</div></section>' +
@@ -3217,7 +3296,7 @@
           tag: tagEl ? tagEl.textContent.trim() : DEFAULTS.foundation.tag
         });
       });
-      return { version: 3, updatedAt: new Date().toISOString(), items: { journey, roles, tools, services, foundation } };
+      return { version: 4, updatedAt: new Date().toISOString(), items: { journey, roles, tools, services, foundation } };
     }
     const originalState = readInitialState();
 
@@ -3247,7 +3326,8 @@
         tagFg: isStatusSection(section) || !isHexColor(item.tagFg) ? colors.tagFg : item.tagFg
       };
       if (isPlanSection(section)) {
-        normalized.plan = normalizePlan(item.plan || {
+        const nextPlans = normalizePlans(item.plans);
+        normalized.plans = nextPlans.length ? nextPlans : normalizePlans(item.plan || {
           version: item.planVersion || item.versionTag || item.release,
           startDate: item.planStart || item.startDate,
           launchDate: item.planLaunch || item.launchDate,
@@ -3257,7 +3337,7 @@
       return normalized;
     }
     function normalizeState(raw) {
-      const next = { version: 3, updatedAt: raw && raw.updatedAt ? raw.updatedAt : new Date().toISOString(), items: {} };
+      const next = { version: 4, updatedAt: raw && raw.updatedAt ? raw.updatedAt : new Date().toISOString(), items: {} };
       SECTIONS.forEach(function (section) {
         const source = raw && raw.items && Array.isArray(raw.items[section]) ? raw.items[section] : [];
         next.items[section] = source.map(function (item) { return normalizeItem(section, item); });
@@ -3556,17 +3636,9 @@
       }
       editPlanWrap.hidden = !isPlanSection(section);
       if (isPlanSection(section)) {
-        const plan = normalizePlan(item.plan);
-        renderPlanButtons(plan.version);
-        editInputs.planStart.value = plan.startDate;
-        editInputs.planLaunch.value = plan.launchDate;
-        editInputs.planSummary.value = plan.updateSummary;
+        renderPlanCards(item.plans || item.plan);
       } else {
-        activePlanVersion = '';
-        editPlanButtons.innerHTML = '';
-        editInputs.planStart.value = '';
-        editInputs.planLaunch.value = '';
-        editInputs.planSummary.value = '';
+        editPlanCards.innerHTML = '';
       }
       editDescWrap.hidden = !['journey', 'tools', 'services', 'foundation'].includes(section);
     }
@@ -3580,12 +3652,8 @@
       item.tag = normalizeStatusTag(selected.section, activeStatus);
       item.owner = normalizeOwner(selected.section, activeOwner);
       if (isPlanSection(selected.section)) {
-        item.plan = normalizePlan({
-          version: activePlanVersion,
-          startDate: editInputs.planStart.value,
-          launchDate: editInputs.planLaunch.value,
-          updateSummary: editInputs.planSummary.value
-        });
+        item.plans = readPlanCards();
+        delete item.plan;
       }
       item.scheme = isStatusSection(selected.section) ? statusSchemeFor(item.tag) : item.scheme;
       const colors = itemColors(selected.section, item);
@@ -4180,7 +4248,7 @@
         desc: '补充任务目标、负责人动作与交付物。',
         tag: status,
         owner,
-        plan: normalizePlan({ version }),
+        plans: version ? [normalizePlanEntry({ version })] : [],
         variant: 'std'
       }));
       state.items.tools.push(item);
@@ -4515,10 +4583,19 @@
       setActiveOwner(button.dataset.owner);
       saveEditorDraft();
     });
-    editPlanButtons.addEventListener('click', function (event) {
-      const button = event.target.closest('.plan-choice');
+    editPlanCards.addEventListener('click', function (event) {
+      const button = event.target.closest('.plan-toggle');
       if (!button) return;
-      setActivePlanVersion(button.dataset.version);
+      const card = button.closest('.plan-card');
+      setPlanCardEnabled(card, !card.classList.contains('is-active'));
+      saveEditorDraft();
+    });
+    editPlanCards.addEventListener('input', function (event) {
+      if (!event.target.closest('[data-plan-field]')) return;
+      saveEditorDraft();
+    });
+    editPlanCards.addEventListener('change', function (event) {
+      if (!event.target.closest('[data-plan-field]')) return;
       saveEditorDraft();
     });
     popover.addEventListener('submit', function (event) {
