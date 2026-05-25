@@ -3726,6 +3726,7 @@
     function commitEditor() {
       if (!applyEditorValues()) return;
       persist('已保存');
+      selected = null;
       render();
     }
     function applyGrid(el, item, section) {
