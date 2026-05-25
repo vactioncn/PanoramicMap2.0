@@ -125,7 +125,7 @@
   }
   .app-tabs {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 7px;
   }
   .app-tab {
@@ -1629,6 +1629,16 @@
     letter-spacing: 0.12em;
     text-transform: uppercase;
   }
+  .summary-plan {
+    -webkit-line-clamp: 1;
+    min-height: 19px;
+    padding: 4px 7px 0;
+    border-top: 1px solid rgba(110,99,88,0.18);
+    font-size: 10px;
+    color: inherit;
+    opacity: 0.82;
+    letter-spacing: 0.08em;
+  }
   .summary-desc {
     min-height: 34px;
     -webkit-line-clamp: 2;
@@ -1734,6 +1744,177 @@
     font-size: 9px;
     font-weight: 800;
     letter-spacing: 0.04em;
+  }
+
+  .timeline-overview {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .version-node {
+    min-height: 156px;
+    padding: 16px;
+    border: 1px solid var(--hair);
+    border-radius: 6px;
+    background:
+      linear-gradient(135deg, rgba(246,241,229,0.88), rgba(230,221,201,0.5)),
+      repeating-linear-gradient(90deg, rgba(27,23,20,0.018) 0 1px, transparent 1px 11px);
+    position: relative;
+    overflow: hidden;
+  }
+  .version-node::before {
+    content: "";
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    top: 56px;
+    height: 1px;
+    background: var(--hair);
+  }
+  .version-node-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .version-node-head strong {
+    font-family: "JetBrains Mono", "Noto Sans SC", monospace;
+    font-size: 34px;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+  }
+  .version-node-head span {
+    min-height: 24px;
+    padding: 0 9px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    background: var(--ink);
+    color: var(--paper);
+    font: 800 11px/1 "Noto Sans SC", "Inter", sans-serif;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+  .version-node p {
+    margin: 18px 0 0;
+    color: var(--ink-soft);
+    font-size: 12px;
+    line-height: 1.62;
+    letter-spacing: 0.08em;
+  }
+  .version-node-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .version-node-foot span {
+    min-height: 22px;
+    padding: 0 8px;
+    border: 1px solid rgba(110,99,88,0.2);
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    background: rgba(255,249,236,0.62);
+    color: var(--ink-soft);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+  .timeline-lanes {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    align-items: start;
+  }
+  .timeline-lane {
+    min-height: 620px;
+    padding: 14px;
+    border: 1px solid rgba(199,184,154,0.78);
+    border-radius: 6px;
+    background:
+      linear-gradient(180deg, rgba(246,241,229,0.76), rgba(230,221,201,0.36)),
+      repeating-linear-gradient(0deg, rgba(27,23,20,0.018) 0 1px, transparent 1px 9px);
+  }
+  .timeline-lane.is-unplanned {
+    background:
+      linear-gradient(180deg, rgba(246,241,229,0.56), rgba(230,221,201,0.26)),
+      repeating-linear-gradient(45deg, rgba(27,23,20,0.022) 0 1px, transparent 1px 10px);
+  }
+  .timeline-lane-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: start;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px dashed rgba(110,99,88,0.24);
+  }
+  .timeline-lane-head strong {
+    font-family: "JetBrains Mono", "Noto Sans SC", monospace;
+    font-size: 28px;
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+  .timeline-lane-head span {
+    display: block;
+    margin-top: 5px;
+    color: var(--ink-soft);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .timeline-count {
+    min-width: 32px;
+    height: 26px;
+    padding: 0 9px;
+    border-radius: 999px;
+    display: inline-grid;
+    place-items: center;
+    background: var(--ink);
+    color: var(--paper);
+    font: 800 11px/1 "JetBrains Mono", monospace;
+  }
+  .timeline-task {
+    min-height: 154px;
+  }
+  .timeline-task .summary-task-top {
+    align-items: flex-start;
+  }
+  .timeline-version {
+    display: inline-flex;
+    align-items: center;
+    min-height: 22px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: rgba(27,23,20,0.1);
+    color: inherit;
+    font: 800 10px/1 "JetBrains Mono", "Noto Sans SC", monospace;
+    letter-spacing: 0.04em;
+  }
+  .timeline-date {
+    color: inherit;
+    opacity: 0.72;
+    font: 800 10px/1.2 "JetBrains Mono", "Noto Sans SC", monospace;
+    text-align: right;
+    letter-spacing: 0.02em;
+  }
+  .timeline-summary {
+    -webkit-line-clamp: 3;
+    min-height: 48px;
+    color: inherit;
+    opacity: 0.72;
+    font-size: 11.5px;
+    line-height: 1.48;
+    letter-spacing: 0.04em;
+  }
+  .timeline-task-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
   }
 
   [data-summary-item] {
@@ -1848,8 +2029,25 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 6px;
   }
+  .plan-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .plan-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .edit-popover .plan-grid label,
+  .edit-popover .plan-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
   .edit-popover .status-choice,
-  .edit-popover .owner-choice {
+  .edit-popover .owner-choice,
+  .edit-popover .plan-choice {
     min-height: 30px;
     border: 1px solid var(--status-border, var(--hair-2));
     border-radius: 999px;
@@ -1862,11 +2060,13 @@
     transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
   }
   .edit-popover .status-choice:hover,
-  .edit-popover .owner-choice:hover {
+  .edit-popover .owner-choice:hover,
+  .edit-popover .plan-choice:hover {
     transform: translateY(-1px);
   }
   .edit-popover .status-choice.is-active,
-  .edit-popover .owner-choice.is-active {
+  .edit-popover .owner-choice.is-active,
+  .edit-popover .plan-choice.is-active {
     border-color: #1B1714;
     box-shadow:
       0 0 0 2px #F8F1E4,
@@ -1877,6 +2077,12 @@
     border-color: var(--owner-border, var(--hair-2));
     background: var(--owner-bg, #FFF9EC);
     color: var(--owner-fg, var(--ink));
+  }
+  .edit-popover .plan-choice {
+    border-color: var(--hair-2);
+    background: #FFF9EC;
+    color: var(--ink);
+    font-family: "JetBrains Mono", "Noto Sans SC", monospace;
   }
   .edit-popover-actions {
     display: grid;
@@ -1956,6 +2162,9 @@
     </button>
     <button type="button" class="app-tab" role="tab" aria-selected="false" data-view-tab="owner">
       <span>负责人视图</span><small>Owner View</small>
+    </button>
+    <button type="button" class="app-tab" role="tab" aria-selected="false" data-view-tab="timeline">
+      <span>版本排期</span><small>Roadmap</small>
     </button>
   </div>
 </nav>
@@ -2188,6 +2397,7 @@
     </div>
     <section class="insight-frame" id="statusView" aria-label="根据任务状态查看全景图" hidden></section>
     <section class="insight-frame" id="ownerView" aria-label="以负责人为核心的视图" hidden></section>
+    <section class="insight-frame" id="timelineView" aria-label="按版本时间轴查看任务" hidden></section>
   </div>
   </div>
 </div>
@@ -2216,6 +2426,15 @@
     <label class="span6" id="editDescWrap"><span>描述</span><textarea id="editDesc"></textarea></label>
     <div class="edit-field span6" id="editStatusWrap"><span>状态</span><div class="status-buttons" id="editStatusButtons" role="radiogroup" aria-label="状态"></div></div>
     <div class="edit-field span6" id="editOwnerWrap"><span>负责人</span><div class="owner-buttons" id="editOwnerButtons" role="radiogroup" aria-label="负责人"></div></div>
+    <div class="edit-field span6" id="editPlanWrap">
+      <span>版本排期</span>
+      <div class="plan-buttons" id="editPlanButtons" role="radiogroup" aria-label="版本排期"></div>
+      <div class="plan-grid">
+        <label><span>计划开始</span><input id="editPlanStart" type="month" /></label>
+        <label><span>计划上线</span><input id="editPlanLaunch" type="month" /></label>
+      </div>
+      <label class="plan-summary"><span>主要更新</span><textarea id="editPlanSummary"></textarea></label>
+    </div>
   </div>
   <div class="edit-popover-actions">
     <button type="button" id="editAddBtn" class="secondary">新增</button>
@@ -2324,6 +2543,7 @@
     const STATUS_TAGS = ['萌芽想法', '待启动', '刚开始', '进行中', '即将完成', '已完成'];
     const LEGACY_STATUS_TAGS = { '尚未启动': '待启动', '启动': '刚开始' };
     const OWNER_OPTIONS = ['图灵精修', '新公司', '海南人像'];
+    const PLAN_VERSIONS = ['1.0', '2.0', '3.0'];
     const STATUS_SCHEME_BY_TAG = {
       '萌芽想法': 'statusIdea',
       '待启动': 'statusPending',
@@ -2366,7 +2586,8 @@
     const viewTabButtons = Array.from(document.querySelectorAll('[data-view-tab]'));
     const insightViews = {
       status: document.getElementById('statusView'),
-      owner: document.getElementById('ownerView')
+      owner: document.getElementById('ownerView'),
+      timeline: document.getElementById('timelineView')
     };
     const TASK_SECTIONS = ['tools', 'services', 'foundation'];
     const SECTION_LABELS = {
@@ -2399,10 +2620,15 @@
     const editStatusButtons = document.getElementById('editStatusButtons');
     const editOwnerWrap = document.getElementById('editOwnerWrap');
     const editOwnerButtons = document.getElementById('editOwnerButtons');
+    const editPlanWrap = document.getElementById('editPlanWrap');
+    const editPlanButtons = document.getElementById('editPlanButtons');
     const editInputs = {
       title: document.getElementById('editTitle'),
       meta: document.getElementById('editMeta'),
-      desc: document.getElementById('editDesc')
+      desc: document.getElementById('editDesc'),
+      planStart: document.getElementById('editPlanStart'),
+      planLaunch: document.getElementById('editPlanLaunch'),
+      planSummary: document.getElementById('editPlanSummary')
     };
     const toast = document.getElementById('saveToast');
     let selected = null;
@@ -2411,6 +2637,7 @@
     let journeyDrop = null;
     let activeStatus = DEFAULTS.tools.tag;
     let activeOwner = DEFAULTS.tools.owner;
+    let activePlanVersion = '';
     let activeView = 'landscape';
 
     function isHexColor(value) {
@@ -2476,6 +2703,25 @@
       if (text === '海南陵江') return '海南人像';
       return OWNER_OPTIONS.includes(text) ? text : DEFAULTS[section].owner || OWNER_OPTIONS[0];
     }
+    function normalizeMonth(value) {
+      const text = String(value || '').trim();
+      const compact = text.length >= 7 ? text.slice(0, 7) : text;
+      return /^\d{4}-\d{2}$/.test(compact) ? compact : '';
+    }
+    function normalizePlan(value) {
+      const source = value && typeof value === 'object' ? value : {};
+      let version = String(source.version || source.release || source.milestone || '').trim();
+      if (!PLAN_VERSIONS.includes(version)) version = '';
+      return {
+        version,
+        startDate: normalizeMonth(source.startDate || source.start || source.planStart || ''),
+        launchDate: normalizeMonth(source.launchDate || source.launch || source.planLaunch || ''),
+        updateSummary: String(source.updateSummary || source.summary || source.planSummary || source.updates || '').trim()
+      };
+    }
+    function isPlanSection(section) {
+      return TASK_SECTIONS.includes(section);
+    }
     function statusSchemeFor(tag) {
       return STATUS_SCHEME_BY_TAG[tag] || STATUS_SCHEME_BY_TAG[DEFAULTS.tools.tag];
     }
@@ -2498,6 +2744,14 @@
         button.setAttribute('aria-checked', button.dataset.owner === activeOwner ? 'true' : 'false');
       });
     }
+    function setActivePlanVersion(version) {
+      activePlanVersion = PLAN_VERSIONS.includes(version) ? version : '';
+      editPlanButtons.querySelectorAll('.plan-choice').forEach(function (button) {
+        const active = button.dataset.version === activePlanVersion;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-checked', active ? 'true' : 'false');
+      });
+    }
     function renderStatusButtons(status) {
       editStatusButtons.innerHTML = STATUS_TAGS.map(function (tag) {
         const colors = schemeColors(statusSchemeFor(tag));
@@ -2517,6 +2771,17 @@
         '</button>';
       }).join('');
       setActiveOwner(owner);
+    }
+    function renderPlanButtons(version) {
+      const options = [{ value: '', label: '未排期' }].concat(PLAN_VERSIONS.map(function (item) {
+        return { value: item, label: item };
+      }));
+      editPlanButtons.innerHTML = options.map(function (option) {
+        return '<button type="button" class="plan-choice" role="radio" data-version="' + escapeHtml(option.value) + '">' +
+          escapeHtml(option.label) +
+        '</button>';
+      }).join('');
+      setActivePlanVersion(version);
     }
     function escapeHtml(value) {
       return String(value == null ? '' : value)
@@ -2582,6 +2847,7 @@
         return state.items[section].map(function (item) {
           const status = normalizeStatusTag(section, item.tag);
           const owner = normalizeOwner(section, item.owner);
+          const plan = normalizePlan(item.plan);
           return {
             key: section + ':' + item.id,
             section,
@@ -2593,6 +2859,7 @@
             desc: item.desc,
             status,
             owner,
+            plan,
             progress: statusProgress(status),
             journey: journeyLabelForColumn(section, item),
             column: clamp(item.column, 1, 99, 99)
@@ -2612,6 +2879,17 @@
         (TASK_SORT_PRIORITY[a.status] || 99) - (TASK_SORT_PRIORITY[b.status] || 99) ||
         a.title.localeCompare(b.title, 'zh-CN');
     }
+    function compareTasksByTimeline(a, b) {
+      const aPlan = a.plan || normalizePlan();
+      const bPlan = b.plan || normalizePlan();
+      const aDate = aPlan.launchDate || aPlan.startDate || '9999-99';
+      const bDate = bPlan.launchDate || bPlan.startDate || '9999-99';
+      return aDate.localeCompare(bDate) ||
+        (TASK_SORT_PRIORITY[a.status] || 99) - (TASK_SORT_PRIORITY[b.status] || 99) ||
+        a.sectionIndex - b.sectionIndex ||
+        a.column - b.column ||
+        a.title.localeCompare(b.title, 'zh-CN');
+    }
     function rankMapFor(tasks) {
       const map = {};
       tasks.slice().sort(compareTasksByRank).forEach(function (task, index) {
@@ -2623,11 +2901,29 @@
       return '<div class="metric-card"><span>' + escapeHtml(label) + '</span><strong>' +
         escapeHtml(value) + '</strong><em>' + escapeHtml(note) + '</em></div>';
     }
+    function formatMonth(value) {
+      const month = normalizeMonth(value);
+      return month ? month.replace('-', '.') : '未定';
+    }
+    function planDateLabel(plan) {
+      const start = normalizeMonth(plan && plan.startDate);
+      const launch = normalizeMonth(plan && plan.launchDate);
+      if (start && launch && start !== launch) return formatMonth(start) + ' → ' + formatMonth(launch);
+      if (launch) return '上线 ' + formatMonth(launch);
+      if (start) return '开始 ' + formatMonth(start);
+      return '时间未定';
+    }
+    function taskPlanLabel(task) {
+      const plan = task.plan || normalizePlan();
+      return plan.version ? 'v' + plan.version + ' · ' + planDateLabel(plan) : '';
+    }
     function renderTaskCard(task, rank) {
+      const planLabel = taskPlanLabel(task);
       return '<article class="summary-task" data-summary-item="' + escapeHtml(task.id) + '" data-section="' + escapeHtml(task.section) + '" style="' + taskVars(task) + '">' +
         '<div class="summary-task-top"><span class="summary-status">' + escapeHtml(task.status) + '</span><span class="summary-rank">#' + String(rank).padStart(2, '0') + '</span></div>' +
         '<h3>' + escapeHtml(task.title) + '</h3>' +
         '<p class="summary-meta">' + escapeHtml(sectionLabel(task.section)) + ' · ' + escapeHtml(task.journey) + '</p>' +
+        (planLabel ? '<p class="summary-plan">' + escapeHtml(planLabel) + '</p>' : '') +
         '<p class="summary-desc">' + escapeHtml(task.desc || task.meta || '暂无描述') + '</p>' +
         '<div class="summary-task-foot"><span class="summary-owner" style="' + ownerVars(task.owner) + '">' + escapeHtml(task.owner) + '</span><span class="summary-percent">' + task.progress + '%</span></div>' +
         '<span class="summary-progress"><i style="width:' + task.progress + '%;background:var(--task-tag-bg);"></i></span>' +
@@ -2640,12 +2936,13 @@
           selectItem(card.dataset.section, card.dataset.summaryItem);
         });
       });
-      root.querySelectorAll('[data-add-task-status], [data-add-task-owner]').forEach(function (button) {
+      root.querySelectorAll('[data-add-task-status], [data-add-task-owner], [data-add-task-version]').forEach(function (button) {
         button.addEventListener('click', function (event) {
           event.stopPropagation();
           addTaskFromInsight({
             status: button.dataset.addTaskStatus,
-            owner: button.dataset.addTaskOwner
+            owner: button.dataset.addTaskOwner,
+            version: button.dataset.addTaskVersion
           });
         });
       });
@@ -2735,10 +3032,69 @@
         '<section class="insight-section"><div class="insight-section-title"><strong>负责人项目</strong><span>Projects by Owner</span></div><div class="owner-grid">' + ownerPanels + '</div></section>';
       bindSummaryCards(insightViews.owner);
     }
+    function renderTimelineCard(task, index) {
+      const plan = task.plan || normalizePlan();
+      const summary = plan.updateSummary || task.desc || task.meta || '补充该版本的主要更新内容。';
+      return '<article class="summary-task timeline-task" data-summary-item="' + escapeHtml(task.id) + '" data-section="' + escapeHtml(task.section) + '" style="' + taskVars(task) + '">' +
+        '<div class="summary-task-top"><span class="summary-status">' + escapeHtml(task.status) + '</span><span class="timeline-version">#' + String(index + 1).padStart(2, '0') + '</span></div>' +
+        '<h3>' + escapeHtml(task.title) + '</h3>' +
+        '<p class="summary-meta">' + escapeHtml(sectionLabel(task.section)) + ' · ' + escapeHtml(task.journey) + '</p>' +
+        '<p class="timeline-summary">' + escapeHtml(summary) + '</p>' +
+        '<div class="timeline-task-foot"><span class="summary-owner" style="' + ownerVars(task.owner) + '">' + escapeHtml(task.owner) + '</span><span class="timeline-date">' + escapeHtml(planDateLabel(plan)) + '</span></div>' +
+      '</article>';
+    }
+    function renderTimelineView(tasks) {
+      const total = tasks.length;
+      const progress = total ? Math.round(tasks.reduce(function (sum, task) { return sum + task.progress; }, 0) / total) : 0;
+      const scheduled = tasks.filter(function (task) { return task.plan && task.plan.version; });
+      const unplanned = tasks.filter(function (task) { return !task.plan || !task.plan.version; });
+      const launches = scheduled.map(function (task) { return task.plan.launchDate; }).filter(Boolean).sort();
+      const nextLaunch = launches[0] ? formatMonth(launches[0]) : '未定';
+      const versionNodes = PLAN_VERSIONS.map(function (version) {
+        const list = scheduled.filter(function (task) { return task.plan.version === version; }).sort(compareTasksByTimeline);
+        const active = list.filter(function (task) { return task.status === '进行中' || task.status === '即将完成'; }).length;
+        const done = list.filter(function (task) { return task.status === '已完成'; }).length;
+        const dates = list.map(function (task) { return task.plan.launchDate || task.plan.startDate; }).filter(Boolean).sort();
+        const range = dates.length ? (formatMonth(dates[0]) + (dates[dates.length - 1] !== dates[0] ? ' → ' + formatMonth(dates[dates.length - 1]) : '')) : '时间未定';
+        return '<article class="version-node">' +
+          '<div class="version-node-head"><strong>' + escapeHtml(version) + '</strong><span>' + list.length + ' 项</span></div>' +
+          '<p>' + escapeHtml(range) + ' · 聚焦本版本的上线节奏、更新重点与责任归属。</p>' +
+          '<div class="version-node-foot"><span>推进 ' + active + '</span><span>完成 ' + done + '</span><span>未完成 ' + Math.max(0, list.length - done) + '</span></div>' +
+        '</article>';
+      }).join('');
+      const lanes = PLAN_VERSIONS.map(function (version) {
+        const list = scheduled.filter(function (task) { return task.plan.version === version; }).sort(compareTasksByTimeline);
+        const cards = list.length ? list.map(renderTimelineCard).join('') : '<div class="empty-lane">暂无排期</div>';
+        const addButton = '<button type="button" class="summary-add-task" data-add-task-version="' + escapeHtml(version) + '" title="新增 v' + escapeHtml(version) + ' 任务" aria-label="新增 v' + escapeHtml(version) + ' 任务"><span>+</span>新增 v' + escapeHtml(version) + '</button>';
+        const dates = list.map(function (task) { return task.plan.launchDate || task.plan.startDate; }).filter(Boolean).sort();
+        const range = dates.length ? (formatMonth(dates[0]) + (dates[dates.length - 1] !== dates[0] ? ' - ' + formatMonth(dates[dates.length - 1]) : '')) : 'Release';
+        return '<section class="timeline-lane">' +
+          '<div class="timeline-lane-head"><div><strong>v' + escapeHtml(version) + '</strong><span>' + escapeHtml(range) + '</span></div><em class="timeline-count">' + list.length + '</em></div>' +
+          '<div class="summary-stack">' + cards + addButton + '</div>' +
+        '</section>';
+      });
+      const unplannedCards = unplanned.length ? unplanned.slice().sort(compareTasksByRank).map(renderTimelineCard).join('') : '<div class="empty-lane">暂无未排期任务</div>';
+      lanes.push('<section class="timeline-lane is-unplanned">' +
+        '<div class="timeline-lane-head"><div><strong>待排</strong><span>Not Scheduled</span></div><em class="timeline-count">' + unplanned.length + '</em></div>' +
+        '<div class="summary-stack">' + unplannedCards + '<button type="button" class="summary-add-task" data-add-task-version="" title="新增未排期任务" aria-label="新增未排期任务"><span>+</span>新增任务</button></div>' +
+      '</section>');
+      insightViews.timeline.innerHTML =
+        renderInsightHeader('版本排期', '时间轴', '以 1.0 / 2.0 / 3.0 为主线，查看每项任务的计划时间、上线重点与负责人。', total, progress) +
+        '<section class="insight-section"><div class="metric-grid">' +
+          renderMetric('总任务', total, '全部可排期事项') +
+          renderMetric('已排期', scheduled.length, (total ? Math.round(scheduled.length / total * 100) : 0) + '% 已进入版本') +
+          renderMetric('最近上线', nextLaunch, launches.length ? '来自版本排期' : '尚未设置') +
+          renderMetric('待排期', unplanned.length, '需要补充版本与时间') +
+        '</div></section>' +
+        '<section class="insight-section"><div class="insight-section-title"><strong>版本概览</strong><span>Version Overview</span></div><div class="timeline-overview">' + versionNodes + '</div></section>' +
+        '<section class="insight-section"><div class="insight-section-title"><strong>任务时间轴</strong><span>Roadmap Timeline</span></div><div class="timeline-lanes">' + lanes.join('') + '</div></section>';
+      bindSummaryCards(insightViews.timeline);
+    }
     function renderInsightViews() {
       const tasks = collectTasks();
       renderStatusView(tasks);
       renderOwnerView(tasks);
+      renderTimelineView(tasks);
     }
     function syncViewVisibility() {
       if (canvasEl) canvasEl.dataset.view = activeView;
@@ -2753,7 +3109,7 @@
       });
     }
     function setActiveView(view) {
-      activeView = ['landscape', 'status', 'owner'].includes(view) ? view : 'landscape';
+      activeView = ['landscape', 'status', 'owner', 'timeline'].includes(view) ? view : 'landscape';
       if (activeView !== 'landscape' && selected && !TASK_SECTIONS.includes(selected.section)) {
         selected = null;
       }
@@ -2861,7 +3217,7 @@
           tag: tagEl ? tagEl.textContent.trim() : DEFAULTS.foundation.tag
         });
       });
-      return { version: 2, updatedAt: new Date().toISOString(), items: { journey, roles, tools, services, foundation } };
+      return { version: 3, updatedAt: new Date().toISOString(), items: { journey, roles, tools, services, foundation } };
     }
     const originalState = readInitialState();
 
@@ -2872,7 +3228,7 @@
       const tag = normalizeStatusTag(section, item.tag || base.tag || '');
       const scheme = isStatusSection(section) ? statusSchemeFor(tag) : item.scheme || ({ featured: 'ink', ai: 'terracotta', auto: 'rose', tbd: 'paper', alt: 'ink' }[variant] || 'paper');
       const colors = schemeColors(scheme);
-      return {
+      const normalized = {
         id: item.id || uid(),
         title: String(item.title || base.title),
         meta: String(item.meta || ''),
@@ -2890,9 +3246,18 @@
         tagBg: isStatusSection(section) || !isHexColor(item.tagBg) ? colors.tagBg : item.tagBg,
         tagFg: isStatusSection(section) || !isHexColor(item.tagFg) ? colors.tagFg : item.tagFg
       };
+      if (isPlanSection(section)) {
+        normalized.plan = normalizePlan(item.plan || {
+          version: item.planVersion || item.versionTag || item.release,
+          startDate: item.planStart || item.startDate,
+          launchDate: item.planLaunch || item.launchDate,
+          updateSummary: item.planSummary || item.updateSummary
+        });
+      }
+      return normalized;
     }
     function normalizeState(raw) {
-      const next = { version: 2, updatedAt: raw && raw.updatedAt ? raw.updatedAt : new Date().toISOString(), items: {} };
+      const next = { version: 3, updatedAt: raw && raw.updatedAt ? raw.updatedAt : new Date().toISOString(), items: {} };
       SECTIONS.forEach(function (section) {
         const source = raw && raw.items && Array.isArray(raw.items[section]) ? raw.items[section] : [];
         next.items[section] = source.map(function (item) { return normalizeItem(section, item); });
@@ -3189,6 +3554,20 @@
         activeOwner = '';
         editOwnerButtons.innerHTML = '';
       }
+      editPlanWrap.hidden = !isPlanSection(section);
+      if (isPlanSection(section)) {
+        const plan = normalizePlan(item.plan);
+        renderPlanButtons(plan.version);
+        editInputs.planStart.value = plan.startDate;
+        editInputs.planLaunch.value = plan.launchDate;
+        editInputs.planSummary.value = plan.updateSummary;
+      } else {
+        activePlanVersion = '';
+        editPlanButtons.innerHTML = '';
+        editInputs.planStart.value = '';
+        editInputs.planLaunch.value = '';
+        editInputs.planSummary.value = '';
+      }
       editDescWrap.hidden = !['journey', 'tools', 'services', 'foundation'].includes(section);
     }
     function applyEditorValues() {
@@ -3200,6 +3579,14 @@
       item.desc = editInputs.desc.value.trim();
       item.tag = normalizeStatusTag(selected.section, activeStatus);
       item.owner = normalizeOwner(selected.section, activeOwner);
+      if (isPlanSection(selected.section)) {
+        item.plan = normalizePlan({
+          version: activePlanVersion,
+          startDate: editInputs.planStart.value,
+          launchDate: editInputs.planLaunch.value,
+          updateSummary: editInputs.planSummary.value
+        });
+      }
       item.scheme = isStatusSection(selected.section) ? statusSchemeFor(item.tag) : item.scheme;
       const colors = itemColors(selected.section, item);
       item.bg = colors.bg;
@@ -3658,6 +4045,7 @@
     function activeContentRoot() {
       if (activeView === 'status') return insightViews.status;
       if (activeView === 'owner') return insightViews.owner;
+      if (activeView === 'timeline') return insightViews.timeline;
       return frame;
     }
     function contentHeightFor(root) {
@@ -3784,6 +4172,7 @@
     function addTaskFromInsight(options) {
       const status = STATUS_TAGS.includes(options && options.status) ? options.status : DEFAULTS.tools.tag;
       const owner = OWNER_OPTIONS.includes(options && options.owner) ? options.owner : DEFAULTS.tools.owner;
+      const version = PLAN_VERSIONS.includes(options && options.version) ? options.version : '';
       const item = normalizeItem('tools', Object.assign({}, nextPosition('tools'), {
         id: uid(),
         title: '新任务',
@@ -3791,6 +4180,7 @@
         desc: '补充任务目标、负责人动作与交付物。',
         tag: status,
         owner,
+        plan: normalizePlan({ version }),
         variant: 'std'
       }));
       state.items.tools.push(item);
@@ -4123,6 +4513,12 @@
       const button = event.target.closest('.owner-choice');
       if (!button) return;
       setActiveOwner(button.dataset.owner);
+      saveEditorDraft();
+    });
+    editPlanButtons.addEventListener('click', function (event) {
+      const button = event.target.closest('.plan-choice');
+      if (!button) return;
+      setActivePlanVersion(button.dataset.version);
       saveEditorDraft();
     });
     popover.addEventListener('submit', function (event) {
