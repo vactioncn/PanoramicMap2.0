@@ -4385,9 +4385,15 @@
       }
       return Object.assign({}, base, { column, row });
     }
+    function itemCoversColumn(item, column, total) {
+      const start = clamp(item.column, 1, total, 1);
+      const span = clamp(item.span, 1, total, 1);
+      return column >= start && column < start + span;
+    }
     function nextRowInColumn(section, column) {
+      const total = landscapeColumnCount();
       const rows = state.items[section]
-        .filter(function (item) { return clamp(item.column, 1, 99, 1) === column; })
+        .filter(function (item) { return itemCoversColumn(item, column, total); })
         .map(function (item) { return clamp(item.row, 1, 8, 1); });
       return Math.min(8, rows.length ? Math.max.apply(null, rows) + 1 : 1);
     }
@@ -4724,7 +4730,7 @@
         const total = landscapeColumnCount();
         for (let column = 1; column <= total; column += 1) {
           const hasItems = state.items[section].some(function (item) {
-            return clamp(item.column, 1, total, 1) === column;
+            return itemCoversColumn(item, column, total);
           });
           const slot = document.createElement('button');
           slot.type = 'button';
