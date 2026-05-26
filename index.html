@@ -561,6 +561,7 @@
     min-width: 0;
     overflow: visible;
     position: relative;
+    z-index: 5;
   }
   .role [data-role="title"] {
     min-width: 0;
@@ -609,6 +610,7 @@
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     min-height: 104px;
     position: relative;
+    z-index: 5;
     min-width: 0;
     overflow: visible;
   }
@@ -1193,6 +1195,20 @@
   .row-add:hover {
     border-color: var(--accent);
     background: rgba(177,74,56,0.08);
+  }
+  .column-add-zones {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: inherit;
+    gap: inherit;
+    pointer-events: none;
+  }
+  .column-add-zone {
+    min-width: 0;
+    min-height: 100%;
+    pointer-events: auto;
   }
   .column-add-floating {
     position: absolute;
@@ -3798,8 +3814,12 @@
     }
     function applyGrid(el, item, section) {
       if (section === 'foundation' || section === 'services') return;
-      el.style.gridColumn = clamp(item.column, 1, landscapeColumnCount(), 1) + ' / span ' + clamp(item.span, 1, landscapeColumnCount(), 1);
-      el.style.gridRow = String(clamp(item.row, 1, 8, 1));
+      const column = clamp(item.column, 1, landscapeColumnCount(), 1);
+      const row = clamp(item.row, 1, 8, 1);
+      el.dataset.column = String(column);
+      el.dataset.row = String(row);
+      el.style.gridColumn = column + ' / span ' + clamp(item.span, 1, landscapeColumnCount(), 1);
+      el.style.gridRow = String(row);
     }
     function bindDisplayField(el, section, item, field) {
       el.dataset.displayField = field;
@@ -4040,7 +4060,6 @@
         }
         el.querySelector('[data-role="title"]').textContent = item.title;
         bindDisplayField(el.querySelector('[data-role="title"]'), section, item, 'title');
-        appendInlineAddButton(el, 'roles', item, 'role-add-after', '在此列新增服务角色');
         appendEditButton(el, section, item, '编辑服务角色');
       }
       if (section === 'tools') {
@@ -4061,7 +4080,6 @@
         bindDisplayField(el.querySelector('[data-role="title"]'), section, item, 'title');
         bindDisplayField(el.querySelector('[data-role="meta"]'), section, item, 'meta');
         bindDisplayField(el.querySelector('[data-role="desc"]'), section, item, 'desc');
-        appendInlineAddButton(el, 'tools', item, 'tool-add-after', '在此列新增业务工具');
         appendEditButton(el, section, item, '编辑业务工具');
       }
       if (section === 'services') {
@@ -4406,22 +4424,15 @@
           return clampTop(lastRect.bottom - containerRect.top + 18);
         }
       }
-      const first = state.items[section]
-        .map(function (item) { return elementForItem(section, item); })
-        .filter(Boolean)
-        .sort(function (a, b) { return a.getBoundingClientRect().top - b.getBoundingClientRect().top; })[0];
-      if (first) {
-        const firstRect = first.getBoundingClientRect();
-        return clampTop(firstRect.top - containerRect.top + firstRect.height / 2);
-      }
       return clampTop(section === 'tools' ? 62 : 29);
     }
-    function positionColumnAddButton(section, container, button, column) {
+    function positionColumnAddButton(section, container, button, column, zone) {
       const rect = container.getBoundingClientRect();
       const total = landscapeColumnCount();
       const columnWidth = rect.width / total;
+      const zoneRect = zone ? zone.getBoundingClientRect() : null;
       button.dataset.column = String(column);
-      button.style.left = ((column - 0.5) * columnWidth) + 'px';
+      button.style.left = (zoneRect ? (zoneRect.left - rect.left + zoneRect.width / 2) : ((column - 0.5) * columnWidth)) + 'px';
       button.style.top = columnInsertionTop(section, container, column) + 'px';
       container.classList.add('is-column-add-visible');
     }
@@ -4501,7 +4512,7 @@
       root.querySelectorAll('.landscape-selected, .journey-drop-before, .journey-drop-after, .is-dragging').forEach(function (el) {
         el.classList.remove('landscape-selected', 'journey-drop-before', 'journey-drop-after', 'is-dragging');
       });
-      root.querySelectorAll('.row-add, .column-add-floating, .journey-insert-after, .role-add-after, .tool-add-after, .service-add-after, .item-edit, .brick-add-after, .brick-edit').forEach(function (el) { el.remove(); });
+      root.querySelectorAll('.row-add, .column-add-zones, .column-add-floating, .journey-insert-after, .role-add-after, .tool-add-after, .service-add-after, .item-edit, .brick-add-after, .brick-edit').forEach(function (el) { el.remove(); });
       root.querySelectorAll('[draggable]').forEach(function (el) { el.removeAttribute('draggable'); });
     }
     function escapeXml(value) {
@@ -4733,30 +4744,55 @@
     function installColumnAddControls() {
       ['roles', 'tools'].forEach(function (section) {
         const container = containers[section];
-        if (!container || container.querySelector('.column-add-floating')) return;
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'column-add-floating';
-        button.textContent = '+';
-        button.title = section === 'roles' ? '在此列新增服务角色' : '在此列新增业务工具';
-        button.setAttribute('aria-label', button.title);
-        button.addEventListener('click', function (event) {
-          event.stopPropagation();
-          addItemAtColumn(section, button.dataset.column);
-        });
-        container.appendChild(button);
-        container.addEventListener('mousemove', function (event) {
-          if (activeView !== 'landscape') return;
-          const rect = container.getBoundingClientRect();
-          const total = landscapeColumnCount();
-          const localX = event.clientX - rect.left;
-          const columnWidth = rect.width / total;
-          const column = clamp(Math.floor(localX / columnWidth) + 1, 1, total, 1);
-          positionColumnAddButton(section, container, button, column);
-        });
-        container.addEventListener('mouseleave', function () {
-          container.classList.remove('is-column-add-visible');
-        });
+        if (!container) return;
+        let layer = container.querySelector('.column-add-zones');
+        if (!layer) {
+          layer = document.createElement('span');
+          layer.className = 'column-add-zones';
+          layer.setAttribute('aria-hidden', 'true');
+          container.appendChild(layer);
+        }
+        let button = container.querySelector('.column-add-floating');
+        if (!button) {
+          button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'column-add-floating';
+          button.textContent = '+';
+          button.title = section === 'roles' ? '在此列新增服务角色' : '在此列新增业务工具';
+          button.setAttribute('aria-label', button.title);
+          button.addEventListener('click', function (event) {
+            event.stopPropagation();
+            addItemAtColumn(section, button.dataset.column);
+          });
+          container.appendChild(button);
+        }
+        layer.innerHTML = '';
+        const total = landscapeColumnCount();
+        for (let column = 1; column <= total; column += 1) {
+          const zone = document.createElement('span');
+          zone.className = 'column-add-zone';
+          zone.dataset.column = String(column);
+          zone.style.gridColumn = String(column);
+          const showAdd = function () {
+            if (activeView !== 'landscape') return;
+            positionColumnAddButton(section, container, button, column, zone);
+          };
+          zone.addEventListener('mouseenter', showAdd);
+          zone.addEventListener('mousemove', showAdd);
+          layer.appendChild(zone);
+        }
+        if (!container.dataset.columnAddBound) {
+          container.addEventListener('mousemove', function (event) {
+            if (activeView !== 'landscape') return;
+            const item = event.target.closest('[data-landscape-item][data-section="' + section + '"]');
+            if (!item || !container.contains(item)) return;
+            positionColumnAddButton(section, container, button, clamp(item.dataset.column, 1, landscapeColumnCount(), 1));
+          });
+          container.addEventListener('mouseleave', function () {
+            container.classList.remove('is-column-add-visible');
+          });
+          container.dataset.columnAddBound = 'true';
+        }
       });
     }
 
