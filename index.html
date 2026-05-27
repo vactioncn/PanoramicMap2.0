@@ -2545,6 +2545,7 @@
   <button type="button" id="globalExportJsonBtn" title="导出当前数据 JSON">JSON</button>
   <button type="button" id="globalImportJsonBtn" title="导入 JSON 数据">导入</button>
   <button type="button" id="globalSaveCloudBtn" title="保存当前数据到云端 data.json">云保存</button>
+  <button type="button" id="globalLogoutBtn" title="退出当前登录">退出</button>
 </div>
 <input type="file" id="jsonImportInput" accept="application/json,.json" hidden>
 <form class="edit-popover" id="editPopover" hidden aria-label="编辑当前项目">
@@ -4766,6 +4767,17 @@
     document.getElementById('globalExportPngBtn').addEventListener('click', exportPng);
     document.getElementById('globalExportJsonBtn').addEventListener('click', exportJson);
     document.getElementById('globalSaveCloudBtn').addEventListener('click', saveCloudData);
+    const logoutButton = document.getElementById('globalLogoutBtn');
+    if (logoutButton) {
+      logoutButton.hidden = location.protocol === 'file:';
+      logoutButton.addEventListener('click', async function () {
+        try {
+          await fetch('/.netlify/functions/auth-logout', { method: 'POST' });
+        } finally {
+          location.href = '/login.html';
+        }
+      });
+    }
     document.getElementById('globalImportJsonBtn').addEventListener('click', function () {
       document.getElementById('jsonImportInput').click();
     });

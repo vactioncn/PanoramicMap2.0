@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>登录 · 智慧影楼业务全景图</title>
+  <style>
+    :root {
+      --bg: #EFE8DA;
+      --paper: #FFF9EC;
+      --ink: #1B1714;
+      --muted: #756E62;
+      --accent: #B14A38;
+      --sage: #5E6A4F;
+      --line: rgba(27,23,20,0.18);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      color: var(--ink);
+      font-family: "Noto Sans SC", "Inter", system-ui, sans-serif;
+      background:
+        repeating-linear-gradient(0deg, rgba(27,23,20,0.018) 0 1px, transparent 1px 4px),
+        repeating-linear-gradient(90deg, rgba(27,23,20,0.018) 0 1px, transparent 1px 4px),
+        radial-gradient(860px 560px at 24% 0%, rgba(255,249,236,0.82), transparent 62%),
+        var(--bg);
+    }
+    .login-card {
+      width: min(420px, 100%);
+      padding: 32px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255,249,236,0.88);
+      box-shadow: 0 22px 70px rgba(27,23,20,0.16);
+      backdrop-filter: blur(12px);
+    }
+    .kicker {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font: 700 11px/1.4 "Inter", sans-serif;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-family: "Noto Serif SC", serif;
+      font-size: 30px;
+      letter-spacing: 0.05em;
+    }
+    .hint {
+      margin: 0 0 26px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+    label {
+      display: grid;
+      gap: 8px;
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    input {
+      width: 100%;
+      border: 1px solid rgba(27,23,20,0.34);
+      border-radius: 10px;
+      background: rgba(255,255,255,0.38);
+      color: var(--ink);
+      min-height: 46px;
+      padding: 0 14px;
+      font: 700 18px/1 "Inter", "Noto Sans SC", sans-serif;
+      letter-spacing: 0.06em;
+      outline: none;
+    }
+    input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(177,74,56,0.14);
+    }
+    button {
+      width: 100%;
+      min-height: 48px;
+      margin-top: 22px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--paper);
+      font: 800 15px/1 "Noto Sans SC", sans-serif;
+      letter-spacing: 0.16em;
+      cursor: pointer;
+    }
+    button:disabled {
+      cursor: wait;
+      opacity: 0.65;
+    }
+    .message {
+      min-height: 22px;
+      margin: 14px 0 0;
+      color: var(--accent);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .foot {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--line);
+      color: var(--sage);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+  <main class="login-card" aria-label="登录智慧影楼业务全景图">
+    <p class="kicker">Secure Entrance</p>
+    <h1>访问验证</h1>
+    <p class="hint">请输入白名单手机号，密码为该手机号后四位。</p>
+    <form id="loginForm">
+      <label>
+        手机号
+        <input id="phone" name="phone" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="请输入手机号" required />
+      </label>
+      <label>
+        密码
+        <input id="passcode" name="passcode" inputmode="numeric" autocomplete="one-time-code" maxlength="4" placeholder="手机号后四位" required />
+      </label>
+      <button id="submitBtn" type="submit">进入全景图</button>
+      <p class="message" id="message" role="alert"></p>
+    </form>
+    <p class="foot">白名单在 Netlify 环境变量中维护，不会暴露在页面代码里。</p>
+  </main>
+  <script>
+    const form = document.getElementById('loginForm');
+    const phoneInput = document.getElementById('phone');
+    const passcodeInput = document.getElementById('passcode');
+    const button = document.getElementById('submitBtn');
+    const message = document.getElementById('message');
+
+    function cleanDigits(value) {
+      return String(value || '').replace(/\D/g, '');
+    }
+
+    function nextUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const value = params.get('next') || '/';
+      return value.startsWith('/') && !value.startsWith('//') ? value : '/';
+    }
+
+    phoneInput.addEventListener('input', function () {
+      this.value = cleanDigits(this.value).slice(0, 11);
+    });
+    passcodeInput.addEventListener('input', function () {
+      this.value = cleanDigits(this.value).slice(0, 4);
+    });
+
+    form.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      message.textContent = '';
+      const phone = cleanDigits(phoneInput.value);
+      const passcode = cleanDigits(passcodeInput.value);
+      if (!/^1\d{10}$/.test(phone) || !/^\d{4}$/.test(passcode)) {
+        message.textContent = '请填写 11 位手机号和 4 位密码。';
+        return;
+      }
+      button.disabled = true;
+      button.textContent = '验证中';
+      try {
+        const response = await fetch('/.netlify/functions/auth-login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ phone, passcode })
+        });
+        const result = await response.json().catch(function () { return {}; });
+        if (!response.ok || !result.ok) {
+          throw new Error(result.error || '登录失败');
+        }
+        window.location.href = nextUrl();
+      } catch (error) {
+        message.textContent = '手机号不在白名单内，或密码不正确。';
+      } finally {
+        button.disabled = false;
+        button.textContent = '进入全景图';
+      }
+    });
+  </script>
+</body>
+</html>
