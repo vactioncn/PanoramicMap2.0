@@ -50,21 +50,14 @@ function maskPhone(phone) {
   return phone.replace(/^(\d{3})\d+(\d{4})$/, '$1****$2');
 }
 
-function safeEqual(a, b) {
-  const left = Buffer.from(String(a || ''), 'utf8');
-  const right = Buffer.from(String(b || ''), 'utf8');
-  return left.length === right.length && crypto.timingSafeEqual(left, right);
-}
-
 exports.handler = async function handler(event) {
   if (event.httpMethod !== 'POST') {
     return json(405, { error: 'Method not allowed' });
   }
 
   const secret = process.env.AUTH_SECRET || process.env.SAVE_SECRET;
-  const accessPassword = String(process.env.AUTH_ACCESS_PASSWORD || '');
   const allowedPhones = whitelist();
-  if (!secret || !accessPassword || !allowedPhones.size) {
+  if (!secret || !allowedPhones.size) {
     return json(500, { error: 'Missing auth environment variables' });
   }
 
@@ -76,12 +69,12 @@ exports.handler = async function handler(event) {
   }
 
   const phone = normalizePhone(body.phone);
-  const passcode = String(body.passcode || '').trim();
-  if (!/^1\d{10}$/.test(phone) || !passcode) {
+  const passcode = String(body.passcode || '').replace(/\D/g, '');
+  if (!/^1\d{10}$/.test(phone) || !/^\d{4}$/.test(passcode)) {
     return json(400, { error: 'Invalid phone or passcode' });
   }
 
-  if (!allowedPhones.has(phone) || !safeEqual(passcode, accessPassword)) {
+  if (!allowedPhones.has(phone) || passcode !== phone.slice(-4)) {
     return json(401, { error: 'Unauthorized' });
   }
 
