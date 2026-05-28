@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "updatedAt": "2026-05-25T07:59:16.992Z",
+  "updatedAt": "2026-05-28T06:18:14.876Z",
   "items": {
     "journey": [
       {
@@ -357,6 +357,24 @@
         "variant": "standard",
         "scheme": "paper",
         "column": 11,
+        "row": 1,
+        "span": 1,
+        "bg": "#F6F1E5",
+        "fg": "#1B1714",
+        "border": "#1B1714",
+        "tagBg": "#1B1714",
+        "tagFg": "#F6F1E5"
+      },
+      {
+        "id": "f4496a02-66c8-476f-ba8f-dcaddeec8746",
+        "title": "网销人员",
+        "meta": "",
+        "desc": "",
+        "owner": "",
+        "tag": "",
+        "variant": "standard",
+        "scheme": "paper",
+        "column": 3,
         "row": 1,
         "span": 1,
         "bg": "#F6F1E5",
@@ -751,6 +769,25 @@
             "updateSummary": "1.0 正式发布，能够生成模板化的微电影"
           }
         ]
+      },
+      {
+        "id": "fc306288-322e-4cd1-9002-1595ec87f45f",
+        "title": "网销获客小程序",
+        "meta": "",
+        "desc": "通过在线促销实现快速获客",
+        "owner": "海南人像",
+        "tag": "已完成",
+        "variant": "std",
+        "scheme": "statusDone",
+        "column": 3,
+        "row": 1,
+        "span": 1,
+        "bg": "#0B6F4A",
+        "fg": "#F3FFF8",
+        "border": "#074832",
+        "tagBg": "#19A974",
+        "tagFg": "#F3FFF8",
+        "plans": []
       }
     ],
     "services": [
@@ -966,9 +1003,28 @@
         "tagBg": "#D8BE7A",
         "tagFg": "#4E3B19",
         "plans": []
+      },
+      {
+        "id": "06c247cf-e575-45b9-8eaa-62e099a41917",
+        "title": "记忆系统",
+        "meta": "Memory-based",
+        "desc": "存储影楼的长期知识库，以及不同部门、不同组织之间的持续应用记忆",
+        "owner": "图灵精修",
+        "tag": "待启动",
+        "variant": "standard",
+        "scheme": "statusPending",
+        "column": 1,
+        "row": 1,
+        "span": 1,
+        "bg": "#F8F1DD",
+        "fg": "#796543",
+        "border": "#DEC896",
+        "tagBg": "#D8BE7A",
+        "tagFg": "#4E3B19",
+        "plans": []
       }
     ]
   },
   "schema": "smart-studio-landscape-data",
-  "exportedAt": "2026-05-25T07:59:16.994Z"
+  "exportedAt": "2026-05-28T06:18:14.878Z"
 }
