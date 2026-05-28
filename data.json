@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "updatedAt": "2026-05-28T06:18:14.876Z",
+  "updatedAt": "2026-05-28T07:36:25.589Z",
   "items": {
     "journey": [
       {
@@ -640,17 +640,17 @@
         "meta": "",
         "desc": "为客户上门拍摄现场提供类似于 iPhoto 一样的照片幻灯片，减少不同应用程序之间的跳转，提高工作效率。",
         "owner": "图灵精修",
-        "tag": "即将完成",
+        "tag": "已完成",
         "variant": "auto",
-        "scheme": "statusAlmost",
+        "scheme": "statusDone",
         "column": 8,
         "row": 2,
         "span": 1,
-        "bg": "#DFEECF",
-        "fg": "#3F5F34",
-        "border": "#6FA052",
-        "tagBg": "#5E8F45",
-        "tagFg": "#F8FFF1",
+        "bg": "#0B6F4A",
+        "fg": "#F3FFF8",
+        "border": "#074832",
+        "tagBg": "#19A974",
+        "tagFg": "#F3FFF8",
         "plans": [
           {
             "version": "1.0",
@@ -662,21 +662,21 @@
       },
       {
         "id": "cbb97c45-5f03-4026-bbb6-ea705897372c",
-        "title": "复盘教练",
+        "title": "录音复盘",
         "meta": "",
         "desc": "为销售提供录音复盘工具，以帮助他在下一次销售时能够更好地做出改善",
-        "owner": "新公司",
-        "tag": "已完成",
+        "owner": "海南人像",
+        "tag": "即将完成",
         "variant": "std",
-        "scheme": "statusDone",
+        "scheme": "statusAlmost",
         "column": 9,
         "row": 2,
         "span": 1,
-        "bg": "#0B6F4A",
-        "fg": "#F3FFF8",
-        "border": "#074832",
-        "tagBg": "#19A974",
-        "tagFg": "#F3FFF8",
+        "bg": "#DFEECF",
+        "fg": "#3F5F34",
+        "border": "#6FA052",
+        "tagBg": "#5E8F45",
+        "tagFg": "#F8FFF1",
         "plans": [
           {
             "version": "1.0",
@@ -724,17 +724,17 @@
         "meta": "",
         "desc": "通过客户拍摄的照片，自动制作精美的音乐卡点照片 MV 短视频",
         "owner": "图灵精修",
-        "tag": "待启动",
+        "tag": "进行中",
         "variant": "auto",
-        "scheme": "statusPending",
+        "scheme": "statusActive",
         "column": 7,
         "row": 3,
         "span": 1,
-        "bg": "#F8F1DD",
-        "fg": "#796543",
-        "border": "#DEC896",
-        "tagBg": "#D8BE7A",
-        "tagFg": "#4E3B19",
+        "bg": "#FFE0A6",
+        "fg": "#5E3200",
+        "border": "#E1881D",
+        "tagBg": "#D9730D",
+        "tagFg": "#FFF7E8",
         "plans": [
           {
             "version": "1.0",
@@ -1026,5 +1026,5 @@
     ]
   },
   "schema": "smart-studio-landscape-data",
-  "exportedAt": "2026-05-28T06:18:14.878Z"
+  "exportedAt": "2026-05-28T07:36:25.591Z"
 }
