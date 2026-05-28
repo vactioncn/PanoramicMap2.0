@@ -119,7 +119,7 @@
   <main class="login-card" aria-label="登录智慧影楼业务全景图">
     <p class="kicker">Secure Entrance</p>
     <h1>访问验证</h1>
-    <p class="hint">请输入白名单手机号，密码为该手机号后四位。</p>
+    <p class="hint">请输入白名单手机号和访问密码。</p>
     <form id="loginForm">
       <label>
         手机号
@@ -127,12 +127,12 @@
       </label>
       <label>
         密码
-        <input id="passcode" name="passcode" inputmode="numeric" autocomplete="one-time-code" maxlength="4" placeholder="手机号后四位" required />
+        <input id="passcode" name="passcode" type="password" autocomplete="current-password" maxlength="64" placeholder="请输入访问密码" required />
       </label>
       <button id="submitBtn" type="submit">进入全景图</button>
       <p class="message" id="message" role="alert"></p>
     </form>
-    <p class="foot">白名单在 Netlify 环境变量中维护，不会暴露在页面代码里。</p>
+    <p class="foot">手机号白名单和访问密码在 Netlify 环境变量中维护，不会暴露在页面代码里。</p>
   </main>
   <script>
     const form = document.getElementById('loginForm');
@@ -140,6 +140,7 @@
     const passcodeInput = document.getElementById('passcode');
     const button = document.getElementById('submitBtn');
     const message = document.getElementById('message');
+    const isLocalFile = window.location.protocol === 'file:';
 
     function cleanDigits(value) {
       return String(value || '').replace(/\D/g, '');
@@ -151,20 +152,33 @@
       return value.startsWith('/') && !value.startsWith('//') ? value : '/';
     }
 
+    function localPreviewUrl() {
+      return new URL('index.html', window.location.href).href;
+    }
+
+    if (isLocalFile) {
+      phoneInput.required = false;
+      passcodeInput.required = false;
+      phoneInput.disabled = true;
+      passcodeInput.disabled = true;
+      button.textContent = '进入本地预览';
+      message.textContent = '本地文件模式不会运行 Netlify 登录接口；线上部署地址才会校验白名单和访问密码。';
+    }
+
     phoneInput.addEventListener('input', function () {
       this.value = cleanDigits(this.value).slice(0, 11);
     });
-    passcodeInput.addEventListener('input', function () {
-      this.value = cleanDigits(this.value).slice(0, 4);
-    });
-
     form.addEventListener('submit', async function (event) {
       event.preventDefault();
       message.textContent = '';
+      if (isLocalFile) {
+        window.location.href = localPreviewUrl();
+        return;
+      }
       const phone = cleanDigits(phoneInput.value);
-      const passcode = cleanDigits(passcodeInput.value);
-      if (!/^1\d{10}$/.test(phone) || !/^\d{4}$/.test(passcode)) {
-        message.textContent = '请填写 11 位手机号和 4 位密码。';
+      const passcode = passcodeInput.value.trim();
+      if (!/^1\d{10}$/.test(phone) || !passcode) {
+        message.textContent = '请填写 11 位手机号和访问密码。';
         return;
       }
       button.disabled = true;
