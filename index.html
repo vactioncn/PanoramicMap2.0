@@ -77,10 +77,10 @@
     top: 14px;
     left: 50%;
     z-index: 28;
-    width: min(1120px, calc(100vw - 32px));
+    width: min(1380px, calc(100vw - 32px));
     transform: translateX(-50%);
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
     gap: 16px;
     padding: 9px 10px;
@@ -127,6 +127,44 @@
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 7px;
+  }
+  .owner-filter {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    padding-left: 4px;
+  }
+  .owner-filter-label {
+    color: rgba(246,241,229,0.58);
+    font: 800 9px/1 "Inter", "Noto Sans SC", sans-serif;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .owner-filter button {
+    min-width: 0;
+    min-height: 34px;
+    padding: 0 10px;
+    border: 1px solid rgba(246,241,229,0.22);
+    border-radius: 999px;
+    background: rgba(246,241,229,0.08);
+    color: var(--paper);
+    cursor: pointer;
+    font: 800 11px/1 "Noto Sans SC", "Inter", sans-serif;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+  }
+  .owner-filter button:hover {
+    transform: translateY(-1px);
+    background: rgba(246,241,229,0.16);
+  }
+  .owner-filter button.is-active {
+    color: var(--owner-fg, var(--ink));
+    background: var(--owner-bg, var(--paper));
+    border-color: var(--owner-border, var(--paper));
+    box-shadow: inset 0 0 0 1px rgba(27,23,20,0.08);
   }
   .app-tab {
     min-width: 0;
@@ -1991,9 +2029,16 @@
     outline: 3px solid #2F6FDB;
     box-shadow: 0 0 0 7px rgba(47,111,219,0.12);
   }
+  [data-landscape-item] {
+    transition: opacity .3s ease, filter .3s ease;
+  }
+  .owner-filtered-out {
+    visibility: hidden;
+    pointer-events: none;
+  }
 
   @media (max-width: 860px) {
-    .stage { padding-top: 90px; }
+    .stage { padding-top: 138px; }
     .app-topbar {
       top: 8px;
       width: calc(100vw - 16px);
@@ -2002,6 +2047,16 @@
       border-radius: 18px;
     }
     .app-mark { display: none; }
+    .owner-filter {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      padding-left: 0;
+    }
+    .owner-filter-label { display: none; }
+    .owner-filter button {
+      padding: 0 6px;
+      font-size: 10px;
+    }
     .app-tab {
       min-height: 38px;
       padding-inline: 8px;
@@ -2298,6 +2353,13 @@
     <button type="button" class="app-tab" role="tab" aria-selected="false" data-view-tab="timeline">
       <span>版本排期</span><small>Roadmap</small>
     </button>
+  </div>
+  <div class="owner-filter" aria-label="按开发负责人筛选任务">
+    <span class="owner-filter-label">Filter</span>
+    <button type="button" class="is-active" data-owner-filter="all" aria-pressed="true">全部</button>
+    <button type="button" data-owner-filter="图灵精修">图灵精修</button>
+    <button type="button" data-owner-filter="新公司">新公司</button>
+    <button type="button" data-owner-filter="海南人像">海南人像</button>
   </div>
 </nav>
 <div class="stage">
@@ -2712,6 +2774,7 @@
       foundation: document.querySelector('.row-foundation .r-label')
     };
     const viewTabButtons = Array.from(document.querySelectorAll('[data-view-tab]'));
+    const ownerFilterButtons = Array.from(document.querySelectorAll('[data-owner-filter]'));
     const insightViews = {
       status: document.getElementById('statusView'),
       owner: document.getElementById('ownerView'),
@@ -2763,6 +2826,7 @@
     let activeStatus = DEFAULTS.tools.tag;
     let activeOwner = DEFAULTS.tools.owner;
     let activeView = 'landscape';
+    let activeOwnerFilter = 'all';
 
     function isHexColor(value) {
       return /^#[0-9a-f]{6}$/i.test(String(value || ''));
@@ -2798,6 +2862,20 @@
         '海南人像': { bg: '#F3E5D1', fg: '#744B22', border: '#B98A55' }
       };
       return Object.assign({}, colors[owner] || colors[OWNER_OPTIONS[0]]);
+    }
+    function ownerFilterChoices() {
+      return ['all'].concat(OWNER_OPTIONS);
+    }
+    function ownerFilterLabel() {
+      return activeOwnerFilter === 'all' ? '全部负责人' : activeOwnerFilter;
+    }
+    function taskOwnerForNewItem(section) {
+      if (!isOwnerSection(section)) return DEFAULTS[section] && DEFAULTS[section].owner;
+      return activeOwnerFilter === 'all' ? DEFAULTS[section].owner : activeOwnerFilter;
+    }
+    function ownerMatchesFilter(section, item) {
+      if (activeOwnerFilter === 'all' || !isOwnerSection(section)) return true;
+      return normalizeOwner(section, item.owner) === activeOwnerFilter;
     }
     function uid() {
       if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
@@ -3034,7 +3112,9 @@
     }
     function collectTasks() {
       return TASK_SECTIONS.flatMap(function (section, sectionIndex) {
-        return state.items[section].map(function (item) {
+        return state.items[section].filter(function (item) {
+          return ownerMatchesFilter(section, item);
+        }).map(function (item) {
           const status = normalizeStatusTag(section, item.tag);
           const owner = normalizeOwner(section, item.owner);
           const plans = normalizePlans(item.plans || item.plan);
@@ -3196,7 +3276,7 @@
         '</div>';
       }).join('');
       insightViews.status.innerHTML =
-        renderInsightHeader('任务状态', '视图', '以任务状态为主线查看项目清单、推进进度与当前排序。', total, progress) +
+        renderInsightHeader('任务状态', '视图', '当前筛选：' + ownerFilterLabel() + '。以任务状态为主线查看项目清单、推进进度与当前排序。', total, progress) +
         '<section class="insight-section"><div class="metric-grid">' +
           renderMetric('总任务', total, '工具、服务与底座能力') +
           renderMetric('推进中', active, '进行中 / 即将完成') +
@@ -3210,7 +3290,8 @@
     function renderOwnerView(tasks) {
       const total = tasks.length;
       const progress = total ? Math.round(tasks.reduce(function (sum, task) { return sum + task.progress; }, 0) / total) : 0;
-      const ownerPanels = OWNER_OPTIONS.map(function (owner) {
+      const owners = activeOwnerFilter === 'all' ? OWNER_OPTIONS : [activeOwnerFilter];
+      const ownerPanels = owners.map(function (owner) {
         const list = tasks.filter(function (task) { return task.owner === owner; }).sort(compareTasksByRank);
         const avg = list.length ? Math.round(list.reduce(function (sum, task) { return sum + task.progress; }, 0) / list.length) : 0;
         const done = list.filter(function (task) { return task.status === '已完成'; }).length;
@@ -3232,13 +3313,13 @@
           '<div class="summary-stack">' + cards + addButton + '</div>' +
         '</section>';
       }).join('');
-      const mostLoaded = OWNER_OPTIONS.map(function (owner) {
+      const mostLoaded = owners.map(function (owner) {
         return { owner, count: tasks.filter(function (task) { return task.owner === owner; }).length };
       }).sort(function (a, b) { return b.count - a.count; })[0];
       insightViews.owner.innerHTML =
-        renderInsightHeader('负责人', '视图', '以负责人为主线查看各团队承担的项目、状态结构与推进节奏。', total, progress) +
+        renderInsightHeader('负责人', '视图', '当前筛选：' + ownerFilterLabel() + '。以负责人为主线查看各团队承担的项目、状态结构与推进节奏。', total, progress) +
         '<section class="insight-section"><div class="metric-grid">' +
-          renderMetric('负责人', OWNER_OPTIONS.length, '当前责任主体') +
+          renderMetric('负责人', owners.length, activeOwnerFilter === 'all' ? '当前责任主体' : '当前筛选主体') +
           renderMetric('任务总量', total, '全部状态任务') +
           renderMetric('推进中', tasks.filter(function (task) { return task.status === '进行中' || task.status === '即将完成'; }).length, '进行中 / 即将完成') +
           renderMetric('任务最多', mostLoaded ? mostLoaded.owner : '-', mostLoaded ? mostLoaded.count + ' 项' : '-') +
@@ -3302,7 +3383,7 @@
       '</section>');
       const timelineColumns = Math.max(4, lanes.length);
       insightViews.timeline.innerHTML =
-        renderInsightHeader('排期', '时间轴', '以月份为主轴查看每项任务的计划时间、上线重点与所属版本。', total, progress) +
+        renderInsightHeader('排期', '时间轴', '当前筛选：' + ownerFilterLabel() + '。以月份为主轴查看每项任务的计划时间、上线重点与所属版本。', total, progress) +
         '<section class="insight-section"><div class="metric-grid">' +
           renderMetric('总任务', total, '全部可排期事项') +
           renderMetric('排期节点', scheduledEntries.length, scheduledTasks.length + ' 个任务已进入版本') +
@@ -3315,9 +3396,23 @@
     }
     function renderInsightViews() {
       const tasks = collectTasks();
-      renderStatusView(tasks);
-      renderOwnerView(tasks);
-      renderTimelineView(tasks);
+      const filtered = activeOwnerFilter === 'all'
+        ? tasks
+        : tasks.filter(function (task) { return task.owner === activeOwnerFilter; });
+      renderStatusView(filtered);
+      renderOwnerView(filtered);
+      renderTimelineView(filtered);
+    }
+    function applyOwnerFilterToLandscape() {
+      SECTIONS.forEach(function (section) {
+        if (!containers[section]) return;
+        containers[section].querySelectorAll('[data-landscape-item]').forEach(function (el) {
+          const dim = isOwnerSection(section) &&
+            activeOwnerFilter !== 'all' &&
+            el.dataset.owner !== activeOwnerFilter;
+          el.classList.toggle('owner-dimmed', dim);
+        });
+      });
     }
     function syncViewVisibility() {
       if (canvasEl) canvasEl.dataset.view = activeView;
@@ -4128,6 +4223,9 @@
       }
       applyItemStyles(el, item, section);
       applyGrid(el, item, section);
+      if (isOwnerSection(section)) {
+        el.dataset.owner = normalizeOwner(section, item.owner);
+      }
       return el;
     }
     function svgNode(name) {
@@ -4309,6 +4407,7 @@
       }, 1));
       containers.tools.style.gridTemplateRows = 'repeat(' + maxToolRow + ', minmax(104px, auto))';
       renderInsightViews();
+      applyOwnerFilterToLandscape();
       syncViewVisibility();
       installRowAddButtons();
       installColumnAddSlots();
@@ -4758,6 +4857,45 @@
         setActiveView(button.dataset.viewTab);
       });
     });
+    function syncOwnerFilterButtons() {
+      ownerFilterButtons.forEach(function (button) {
+        const value = button.dataset.ownerFilter;
+        const active = value === activeOwnerFilter;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-pressed', active ? 'true' : 'false');
+        if (active && value !== 'all') {
+          const colors = ownerColors(value);
+          button.style.setProperty('--owner-bg', colors.bg);
+          button.style.setProperty('--owner-fg', colors.fg);
+          button.style.setProperty('--owner-border', colors.border);
+        } else {
+          button.style.removeProperty('--owner-bg');
+          button.style.removeProperty('--owner-fg');
+          button.style.removeProperty('--owner-border');
+        }
+      });
+    }
+    function setOwnerFilter(value) {
+      const next = value === 'all' || OWNER_OPTIONS.includes(value) ? value : 'all';
+      if (next === activeOwnerFilter) return;
+      activeOwnerFilter = next;
+      syncOwnerFilterButtons();
+      if (selected && isOwnerSection(selected.section)) {
+        const current = findItem(selected.section, selected.id);
+        if (current && !ownerMatchesFilter(selected.section, current)) {
+          selected = null;
+        }
+      }
+      renderInsightViews();
+      applyOwnerFilterToLandscape();
+      updateSelectionState();
+    }
+    ownerFilterButtons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        setOwnerFilter(button.dataset.ownerFilter);
+      });
+    });
+    syncOwnerFilterButtons();
     document.getElementById('editAddBtn').addEventListener('click', function () {
       if (!selected) return;
       addItem(selected.section, selected.id);
