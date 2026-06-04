@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<title>智慧影楼 · 业务全景图 v1.0</title>
+<title>任务全景图 · Task Landscape</title>
 <template id="__bundler_thumbnail" data-bg-color="#EFE8DA">
   <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
     <rect width="1200" height="800" fill="#EFE8DA"/>
@@ -27,8 +27,8 @@
       <rect x="725" y="485" width="115" height="55" rx="6" fill="none" stroke="#B14A38" stroke-width="2"/>
     </g>
     <rect x="180" y="620" width="800" height="80" rx="10" fill="#1B1714"/>
-    <text x="600" y="670" font-family="serif" font-size="28" fill="#E6C7BD" text-anchor="middle" letter-spacing="6">智能数据中心</text>
-    <text x="180" y="120" font-family="serif" font-size="48" font-weight="900" fill="#1B1714" letter-spacing="2">智慧影楼业务全景图</text>
+    <text x="600" y="670" font-family="serif" font-size="28" fill="#E6C7BD" text-anchor="middle" letter-spacing="6">数据底座</text>
+    <text x="180" y="120" font-family="serif" font-size="48" font-weight="900" fill="#1B1714" letter-spacing="2">任务全景图</text>
   </svg>
 </template>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -128,12 +128,32 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 7px;
   }
-  .owner-filter {
+  .app-controls {
     display: flex;
     align-items: center;
-    gap: 6px;
-    min-width: 0;
-    padding-left: 4px;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .owner-filter {
+    position: relative;
+  }
+  .owner-filter-trigger {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 36px;
+    padding: 0 12px;
+    border: 1px solid rgba(246,241,229,0.22);
+    border-radius: 999px;
+    background: rgba(246,241,229,0.08);
+    color: var(--paper);
+    cursor: pointer;
+    transition: background 0.16s ease, border-color 0.16s ease;
+  }
+  .owner-filter-trigger:hover { background: rgba(246,241,229,0.16); }
+  .owner-filter-trigger[aria-expanded="true"] {
+    background: rgba(246,241,229,0.18);
+    border-color: rgba(246,241,229,0.4);
   }
   .owner-filter-label {
     color: rgba(246,241,229,0.58);
@@ -142,30 +162,84 @@
     text-transform: uppercase;
     white-space: nowrap;
   }
-  .owner-filter button {
-    min-width: 0;
-    min-height: 34px;
-    padding: 0 10px;
-    border: 1px solid rgba(246,241,229,0.22);
-    border-radius: 999px;
-    background: rgba(246,241,229,0.08);
-    color: var(--paper);
-    cursor: pointer;
-    font: 800 11px/1 "Noto Sans SC", "Inter", sans-serif;
+  .owner-filter-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1px solid var(--owner-border, rgba(246,241,229,0.5));
+    background: var(--owner-bg, transparent);
+  }
+  .owner-filter-dot[hidden] { display: none; }
+  .owner-filter-current {
+    font: 800 12px/1 "Noto Sans SC", "Inter", sans-serif;
     letter-spacing: 0.04em;
     white-space: nowrap;
-    transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+    max-width: 96px;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
-  .owner-filter button:hover {
-    transform: translateY(-1px);
-    background: rgba(246,241,229,0.16);
+  .owner-filter-caret {
+    font-size: 9px;
+    opacity: 0.6;
+    margin-left: 1px;
   }
-  .owner-filter button.is-active {
-    color: var(--owner-fg, var(--ink));
-    background: var(--owner-bg, var(--paper));
-    border-color: var(--owner-border, var(--paper));
-    box-shadow: inset 0 0 0 1px rgba(27,23,20,0.08);
+  .owner-filter-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 40;
+    min-width: 172px;
+    max-height: 320px;
+    overflow-y: auto;
+    padding: 6px;
+    border: 1px solid rgba(27,23,20,0.14);
+    border-radius: 14px;
+    background: #FBF7EE;
+    box-shadow: 0 18px 40px rgba(27,23,20,0.3);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
   }
+  .owner-filter-menu[hidden] { display: none; }
+  .owner-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    padding: 8px 10px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: #1B1714;
+    cursor: pointer;
+    font: 600 13px/1.1 "Noto Sans SC", "Inter", sans-serif;
+    text-align: left;
+    transition: background 0.12s ease;
+  }
+  .owner-menu-item:hover { background: rgba(27,23,20,0.06); }
+  .owner-menu-item.is-active { background: rgba(177,74,56,0.1); font-weight: 800; }
+  .owner-menu-item .owner-dot {
+    flex: 0 0 auto;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px solid var(--c-border, rgba(27,23,20,0.2));
+    background: var(--c-bg, transparent);
+  }
+  .owner-menu-item .owner-menu-all {
+    flex: 0 0 auto;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px dashed rgba(27,23,20,0.4);
+  }
+  .owner-menu-item .check {
+    margin-left: auto;
+    font-size: 12px;
+    color: #B14A38;
+    opacity: 0;
+  }
+  .owner-menu-item.is-active .check { opacity: 1; }
   .app-tab {
     min-width: 0;
     min-height: 42px;
@@ -382,9 +456,7 @@
   .swatch.gold  { background: var(--gold); }
 
   /* ───────── grid system ───────── */
-  /* 11 functional columns:
-     1 采集 | 2 客资池 | 3 网销 | 4 邀约 | 5 调度排档 |
-     6 拍摄 | 7-8 后期制作 | 9 选片/销售 | 10 制作&交付 | 11 传播/复购 */
+  /* 客户旅程默认按 11 列功能网格排布；列数会随旅程卡片数量自动扩展（见 landscapeColumnCount） */
   .row {
     display: grid;
     grid-template-columns: 132px 1fr;
@@ -658,7 +730,7 @@
     color: var(--ink);
     border: 1px solid var(--ink);
   }
-  /* AI/Turing (图灵) — accent fill */
+  /* 重点工具（variant=ai）— 强调色填充 */
   .tool.ai {
     background: var(--accent);
     color: #FFF6EF;
@@ -1782,20 +1854,41 @@
     font-size: 12px;
     letter-spacing: 0.12em;
   }
+  /* 负责人视图：横向一排，负责人多时不换行，可横向滚动 / 推拉查看 */
   .owner-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: nowrap;
     gap: 16px;
-    align-items: start;
+    align-items: stretch;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 14px;
+    scroll-snap-type: x proximity;
+    overscroll-behavior-x: contain;
   }
+  .owner-grid::-webkit-scrollbar { height: 10px; }
+  .owner-grid::-webkit-scrollbar-thumb { background: rgba(110,99,88,0.4); border-radius: 999px; }
+  .owner-grid::-webkit-scrollbar-track { background: rgba(110,99,88,0.1); border-radius: 999px; }
   .owner-panel {
-    min-height: 660px;
+    flex: 0 0 340px;
+    max-width: 340px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    max-height: 980px;
+    scroll-snap-align: start;
     padding: 16px;
     border: 1px solid var(--owner-border, var(--hair));
     border-radius: 6px;
     background:
       linear-gradient(180deg, rgba(246,241,229,0.76), rgba(230,221,201,0.42)),
       var(--owner-bg, transparent);
+  }
+  .owner-panel .summary-stack {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 4px;
   }
   .owner-panel-head {
     padding-bottom: 11px;
@@ -2047,16 +2140,8 @@
       border-radius: 18px;
     }
     .app-mark { display: none; }
-    .owner-filter {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      padding-left: 0;
-    }
-    .owner-filter-label { display: none; }
-    .owner-filter button {
-      padding: 0 6px;
-      font-size: 10px;
-    }
+    .app-controls { justify-content: space-between; }
+    .owner-filter-current { max-width: 72px; }
     .app-tab {
       min-height: 38px;
       padding-inline: 8px;
@@ -2330,14 +2415,265 @@
     transform: translateY(0);
   }
 
+  .app-settings-btn {
+    margin-left: 8px;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 auto;
+    border: 1px solid var(--hair, rgba(110,99,88,0.32));
+    border-radius: 9px;
+    background: rgba(255,255,255,0.55);
+    color: var(--ink, #1B1714);
+    font-size: 17px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .app-settings-btn:hover {
+    background: #fff;
+    border-color: var(--ink, #1B1714);
+  }
+  .settings-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(27,23,20,0.42);
+    backdrop-filter: blur(2px);
+  }
+  .settings-overlay[hidden] { display: none; }
+  .settings-modal {
+    width: min(680px, 100%);
+    max-height: calc(100vh - 48px);
+    display: flex;
+    flex-direction: column;
+    background: #FBF7EE;
+    border: 1px solid rgba(27,23,20,0.18);
+    border-radius: 16px;
+    box-shadow: 0 24px 60px rgba(27,23,20,0.32);
+    overflow: hidden;
+    font-family: 'Noto Sans SC', system-ui, sans-serif;
+  }
+  .settings-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(27,23,20,0.12);
+  }
+  .settings-head strong { font-size: 16px; letter-spacing: 0.04em; color: #1B1714; }
+  .settings-close {
+    border: none;
+    background: transparent;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    color: #6E6358;
+  }
+  .settings-body {
+    padding: 8px 20px 4px;
+    overflow-y: auto;
+  }
+  .settings-section { padding: 14px 0; border-bottom: 1px solid rgba(27,23,20,0.08); }
+  .settings-section:last-child { border-bottom: none; }
+  .settings-section h3 {
+    margin: 0 0 10px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #8E3527;
+    text-transform: uppercase;
+  }
+  .settings-hint { margin: -4px 0 10px; font-size: 12px; color: #8A7E70; line-height: 1.5; }
+  .settings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 14px;
+  }
+  .settings-grid label,
+  .settings-section-row label,
+  .settings-owner-fields label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    color: #6E6358;
+  }
+  .settings-modal input[type="text"] {
+    border: 1px solid rgba(27,23,20,0.2);
+    border-radius: 8px;
+    padding: 7px 9px;
+    font-size: 13px;
+    background: #fff;
+    color: #1B1714;
+    font-family: inherit;
+  }
+  .settings-modal input[type="text"]:focus { outline: none; border-color: #B14A38; }
+  .settings-sections { display: flex; flex-direction: column; gap: 10px; }
+  .settings-section-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 14px;
+    padding: 8px 10px;
+    border: 1px solid rgba(27,23,20,0.1);
+    border-radius: 10px;
+    background: rgba(255,255,255,0.5);
+  }
+  .settings-section-row .row-tag {
+    grid-column: 1 / -1;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #B14A38;
+  }
+  .settings-owners { display: flex; flex-direction: column; gap: 10px; }
+  .settings-owner-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid rgba(27,23,20,0.12);
+    border-radius: 10px;
+    background: rgba(255,255,255,0.6);
+  }
+  .settings-owner-chip {
+    flex: 0 0 auto;
+    min-width: 56px;
+    text-align: center;
+    padding: 4px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid;
+  }
+  .settings-owner-fields {
+    flex: 1 1 auto;
+    display: grid;
+    grid-template-columns: 1.6fr repeat(3, 0.6fr);
+    gap: 8px 10px;
+    align-items: end;
+  }
+  .settings-owner-fields input[type="color"] {
+    width: 100%;
+    height: 30px;
+    border: 1px solid rgba(27,23,20,0.2);
+    border-radius: 8px;
+    background: #fff;
+    padding: 2px;
+    cursor: pointer;
+  }
+  .settings-owner-remove {
+    flex: 0 0 auto;
+    border: 1px solid rgba(142,53,39,0.4);
+    background: #fff;
+    color: #8E3527;
+    border-radius: 8px;
+    width: 28px;
+    height: 28px;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .settings-owner-remove:hover { background: #8E3527; color: #fff; }
+  .settings-add {
+    margin-top: 12px;
+    border: 1px dashed rgba(27,23,20,0.32);
+    background: transparent;
+    color: #6E6358;
+    border-radius: 9px;
+    padding: 8px 14px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .settings-add:hover { border-color: #B14A38; color: #B14A38; }
+  .settings-users { display: flex; flex-direction: column; gap: 8px; }
+  .settings-user-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border: 1px solid rgba(27,23,20,0.12);
+    border-radius: 10px;
+    background: rgba(255,255,255,0.6);
+  }
+  .settings-user-row .u-name { font-weight: 700; font-size: 13px; color: #1B1714; }
+  .settings-user-row .u-tag {
+    font-size: 11px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: rgba(177,74,56,0.12);
+    color: #8E3527;
+    font-weight: 700;
+  }
+  .settings-user-row .u-spacer { margin-left: auto; }
+  .settings-user-row .u-btn {
+    border: 1px solid rgba(27,23,20,0.18);
+    background: #fff;
+    color: #6E6358;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .settings-user-row .u-btn:hover { border-color: #B14A38; color: #B14A38; }
+  .settings-user-row .u-btn.danger { color: #8E3527; border-color: rgba(142,53,39,0.4); }
+  .settings-user-row .u-btn.danger:hover { background: #8E3527; color: #fff; }
+  .settings-user-row .u-admin { display: flex; align-items: center; gap: 5px; font-size: 12px; color: #6E6358; }
+  .settings-user-add {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .settings-user-add input[type="text"],
+  .settings-user-add input[type="password"] {
+    flex: 1 1 120px;
+    border: 1px solid rgba(27,23,20,0.2);
+    border-radius: 8px;
+    padding: 7px 9px;
+    font-size: 13px;
+    background: #fff;
+    color: #1B1714;
+    font-family: inherit;
+  }
+  .settings-admin-check { display: flex; align-items: center; gap: 5px; font-size: 12px; color: #6E6358; white-space: nowrap; }
+  .settings-user-add .settings-add { margin-top: 0; }
+  .settings-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 14px 20px;
+    border-top: 1px solid rgba(27,23,20,0.12);
+  }
+  .settings-actions button {
+    border-radius: 9px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .settings-cancel { border: 1px solid rgba(27,23,20,0.2); background: #fff; color: #6E6358; }
+  .settings-save { border: 1px solid #1B1714; background: #1B1714; color: #F6F1E5; }
+  .settings-actions button:hover { filter: brightness(1.05); }
+  @media (max-width: 560px) {
+    .settings-grid { grid-template-columns: 1fr; }
+    .settings-owner-row { flex-wrap: wrap; }
+    .settings-owner-fields { grid-template-columns: 1fr 1fr; }
+  }
+
 </style>
 </head>
 <body>
 <nav class="app-topbar" aria-label="业务视图菜单">
   <div class="app-mark">
     <div>
-      <strong>智慧影楼</strong>
-      <span>Landscape Console</span>
+      <strong>任务全景图</strong>
+      <span>Task Landscape</span>
     </div>
   </div>
   <div class="app-tabs" role="tablist" aria-label="全景图视图">
@@ -2354,12 +2690,17 @@
       <span>版本排期</span><small>Roadmap</small>
     </button>
   </div>
-  <div class="owner-filter" aria-label="按开发负责人筛选任务">
-    <span class="owner-filter-label">Filter</span>
-    <button type="button" class="is-active" data-owner-filter="all" aria-pressed="true">全部</button>
-    <button type="button" data-owner-filter="图灵精修">图灵精修</button>
-    <button type="button" data-owner-filter="新公司">新公司</button>
-    <button type="button" data-owner-filter="海南人像">海南人像</button>
+  <div class="app-controls">
+    <div class="owner-filter" id="ownerFilter" aria-label="按负责人筛选任务">
+      <button type="button" class="owner-filter-trigger" id="ownerFilterTrigger" aria-haspopup="listbox" aria-expanded="false">
+        <span class="owner-filter-label">负责人</span>
+        <span class="owner-filter-dot" id="ownerFilterDot" hidden></span>
+        <span class="owner-filter-current" id="ownerFilterCurrent">全部</span>
+        <span class="owner-filter-caret" aria-hidden="true">▾</span>
+      </button>
+      <div class="owner-filter-menu" id="ownerFilterMenu" role="listbox" hidden></div>
+    </div>
+    <button type="button" class="app-settings-btn" id="openSettingsBtn" title="设置：负责人与板块名称" aria-label="打开设置">⚙</button>
   </div>
 </nav>
 <div class="stage">
@@ -2377,13 +2718,13 @@
       <!-- ───────── header ───────── -->
       <header class="header">
         <div class="h-title">
-          <div class="kicker"><span class="dot"></span><span>Business Landscape · Smart Studio</span><span style="opacity:.55;letter-spacing:.18em;">影楼数智化业务系统</span></div>
-          <h1 class="title">智慧影楼<span class="thin">业务全景图</span><span class="v">v1.0</span></h1>
+          <div class="kicker" id="appKicker"><span class="dot"></span><span>Task Management · Landscape</span></div>
+          <h1 class="title" id="appTitle">任务全景图<span class="thin">Task Landscape</span><span class="v">v1.0</span></h1>
         </div>
         <div class="h-meta">
           <div class="legend">
-            <span class="lg"><span class="swatch ink"></span>客户旅程 / Journey</span>
-            <span class="lg"><span class="swatch sage"></span>服务角色 / Role</span>
+            <span class="lg"><span class="swatch ink"></span><span id="legendJourney">客户旅程 / Journey</span></span>
+            <span class="lg"><span class="swatch sage"></span><span id="legendRoles">服务角色 / Role</span></span>
             <span class="lg"><span class="swatch acc"></span>重点工具 / Priority</span>
             <span class="lg"><span class="swatch outl"></span>状态标签 / Status</span>
           </div>
@@ -2403,63 +2744,15 @@
         <div class="r-content">
           <div class="j-card">
             <span class="num">01</span>
-            <span class="name">采集<small>Acquire</small></span>
+            <span class="name">阶段一<small>Stage 1</small></span>
             <span class="rule"></span>
-            <span class="desc">全渠道捕获潜客线索，统一录入并打标。</span>
+            <span class="desc">占位文本：描述该阶段的目标与关键动作。</span>
           </div>
           <div class="j-card">
             <span class="num">02</span>
-            <span class="name">客资池<small>Lead Pool</small></span>
+            <span class="name">阶段二<small>Stage 2</small></span>
             <span class="rule"></span>
-            <span class="desc">客资集中沉淀，实时分层并按价值流转。</span>
-          </div>
-          <div class="j-card">
-            <span class="num">03</span>
-            <span class="name">网销<small>Online Sales</small></span>
-            <span class="rule"></span>
-            <span class="desc">线上沟通、内容种草，推动客户成交意向。</span>
-          </div>
-          <div class="j-card">
-            <span class="num">04</span>
-            <span class="name">邀约<small>Invite</small></span>
-            <span class="rule"></span>
-            <span class="desc">客资邀约到店，确认拍摄需求与档期。</span>
-          </div>
-          <div class="j-card">
-            <span class="num">05</span>
-            <span class="name">调度 / 排档<small>Scheduling</small></span>
-            <span class="rule"></span>
-            <span class="desc">统筹摄影师、场地、设备的档期与排程。</span>
-          </div>
-          <div class="j-card">
-            <span class="num">06</span>
-            <span class="name">拍摄<small>Shoot · 上门 / 到店</small></span>
-            <span class="rule"></span>
-            <span class="desc">上门或到店完成专业拍摄，实时把控质量。</span>
-          </div>
-          <div class="j-card feat span2">
-            <span class="num">07</span>
-            <span class="name">后期制作<small>Post-production</small></span>
-            <span class="rule"></span>
-            <span class="desc">汰片、精修、调色与多形态素材（AIGC、幻灯片、MV、微电影）一站式产出。</span>
-          </div>
-          <div class="j-card">
-            <span class="num">08</span>
-            <span class="name">选片 / 销售<small>Select &amp; Sell</small></span>
-            <span class="rule"></span>
-            <span class="desc">陪同客户选片，预案推荐并完成二次升单。</span>
-          </div>
-          <div class="j-card">
-            <span class="num">09</span>
-            <span class="name">制作 &amp; 交付<small>Produce &amp; Deliver</small></span>
-            <span class="rule"></span>
-            <span class="desc">成片制作、品控验收，按约交付到客户手中。</span>
-          </div>
-          <div class="j-card">
-            <span class="num">10</span>
-            <span class="name">传播和复购<small>Share / Rebuy</small></span>
-            <span class="rule"></span>
-            <span class="desc">晒图传播形成转介绍，新需求回流邀约完成复购。</span>
+            <span class="desc">占位文本：描述该阶段的目标与关键动作。</span>
           </div>
         </div>
       </section>
@@ -2473,16 +2766,8 @@
           <span class="marker"></span>
         </div>
         <div class="r-content">
-          <div class="role"><span class="tick"></span>采集员</div>
-          <div class="role"><span class="tick"></span>采集员</div>
-          <div class="role"><span class="tick"></span>网销员</div>
-          <div class="role"><span class="tick"></span>客服人员</div>
-          <div class="role"><span class="tick"></span>调度师</div>
-          <div class="role span2"><span class="tick"></span>摄影师</div>
-          <div class="role"><span class="tick"></span>数码师</div>
-          <div class="role"><span class="tick"></span>销售顾问</div>
-          <div class="role"><span class="tick"></span>后期工厂</div>
-          <div class="role"><span class="tick"></span>客户</div>
+          <div class="role"><span class="tick"></span>角色一</div>
+          <div class="role"><span class="tick"></span>角色二</div>
         </div>
       </section>
 
@@ -2496,29 +2781,8 @@
         </div>
         <div class="r-content" style="grid-template-rows: repeat(3, 56px) auto;">
           <!-- row 1 -->
-          <div class="tool std"  style="grid-column:1;grid-row:1;"><span class="tag">进行中</span><span class="name">智能采集</span></div>
-          <div class="tool std"  style="grid-column:2;grid-row:1;"><span class="tag">进行中</span><span class="name">客资实时分层</span></div>
-          <div class="tool std"  style="grid-column:3;grid-row:1;"><span class="tag">进行中</span><span class="name">企微辅聊</span></div>
-          <div class="tool std"  style="grid-column:4;grid-row:1;"><span class="tag">进行中</span><span class="name">智能客服</span></div>
-          <div class="tool std"  style="grid-column:5;grid-row:1;"><span class="tag">进行中</span><span class="name">智能调度排档</span></div>
-          <div class="tool ai"   style="grid-column:6;grid-row:1;"><span class="tag">进行中</span><span class="name">图灵闪传</span></div>
-          <div class="tool ai"   style="grid-column:7;grid-row:1;"><span class="tag">进行中</span><span class="name">图灵精修</span></div>
-          <div class="tool auto" style="grid-column:8;grid-row:1;"><span class="tag">进行中</span><span class="name">自动预设</span></div>
-          <div class="tool std"  style="grid-column:9;grid-row:1;"><span class="tag">进行中</span><span class="name">选片预案</span></div>
-          <div class="tool std"  style="grid-column:10;grid-row:1;"><span class="tag">进行中</span><span class="name">智能交付</span></div>
-          <div class="tool tbd"  style="grid-column:11;grid-row:1;"><span class="tag">待启动</span><span class="name">待规划</span></div>
-
-          <!-- row 2 -->
-          <div class="tool ai"   style="grid-column:6;grid-row:2;"><span class="tag">刚开始</span><span class="name">图灵汰片</span></div>
-          <div class="tool auto" style="grid-column:7;grid-row:2;"><span class="tag">刚开始</span><span class="name">自动 AIGC</span></div>
-          <div class="tool auto" style="grid-column:8;grid-row:2;"><span class="tag">刚开始</span><span class="name">自动幻灯片</span></div>
-          <div class="tool std"  style="grid-column:9;grid-row:2;"><span class="tag">刚开始</span><span class="name">复盘教练</span></div>
-
-          <!-- row 3 -->
-          <div class="tool ai"   style="grid-column:6;grid-row:3;"><span class="tag">待启动</span><span class="name">图灵品控<span class="sub">客样一体化</span></span></div>
-          <div class="tool auto" style="grid-column:7;grid-row:3;"><span class="tag">待启动</span><span class="name">自动照片 MV</span></div>
-          <div class="tool auto" style="grid-column:8;grid-row:3;"><span class="tag">待启动</span><span class="name">自动微电影</span></div>
-
+          <div class="tool std" style="grid-column:1;grid-row:1;"><span class="tag">进行中</span><span class="name">工具一</span></div>
+          <div class="tool std" style="grid-column:2;grid-row:1;"><span class="tag">待启动</span><span class="name">工具二</span></div>
         </div>
       </section>
 
@@ -2531,21 +2795,9 @@
           <span class="marker"></span>
         </div>
         <div class="r-content">
-          <div class="svc"     style="grid-column: 1 / span 3;">
+          <div class="svc" style="grid-column: 1 / span 3;">
             <div class="glyph">进行中</div>
-            <div class="text"><span class="cn">智能营销 · 品牌企划</span><span class="en">Marketing &amp; Branding</span></div>
-          </div>
-          <div class="svc alt" style="grid-column: 4 / span 3;">
-            <div class="glyph">进行中</div>
-            <div class="text"><span class="cn">智能财务管理</span><span class="en">Finance Intelligence</span></div>
-          </div>
-          <div class="svc"     style="grid-column: 7 / span 3;">
-            <div class="glyph">进行中</div>
-            <div class="text"><span class="cn">智能人资管理</span><span class="en">HR Intelligence</span></div>
-          </div>
-          <div class="svc alt" style="grid-column: 10 / span 2;">
-            <div class="glyph">进行中</div>
-            <div class="text"><span class="cn">智能会议</span><span class="en">Conference</span></div>
+            <div class="text"><span class="cn">服务一</span><span class="en">Service 1</span></div>
           </div>
         </div>
       </section>
@@ -2562,20 +2814,15 @@
           <div class="foundation">
             <div class="lab">
               <span class="idx">PLATFORM · CORE</span>
-              <span class="cn">智能数据中心</span>
-              <span class="en">Data Intelligence Hub</span>
+              <span class="cn">数据底座</span>
+              <span class="en">Data Platform</span>
             </div>
             <div class="domains">
-              <span class="domain"><span class="d-dot"></span>客户数据</span>
-              <span class="domain"><span class="d-dot"></span>影像资产</span>
-              <span class="domain"><span class="d-dot"></span>订单与销售</span>
-              <span class="domain"><span class="d-dot"></span>生产排产</span>
-              <span class="domain"><span class="d-dot"></span>员工与绩效</span>
-              <span class="domain"><span class="d-dot"></span>AI 模型仓</span>
+              <span class="domain"><span class="d-dot"></span>数据域一</span>
             </div>
             <div class="stamp">
-              <div class="ring">SMART<br/>STUDIO</div>
-              <span class="v">v1.0 · 2026</span>
+              <div class="ring" id="stampRing">TASK<br/>BOARD</div>
+              <span class="v" id="stampVersion">v1.0 · 2026</span>
             </div>
           </div>
         </div>
@@ -2584,8 +2831,8 @@
       <!-- footer -->
       <div class="footer">
         <span class="left">— 01 / 01</span>
-        <span class="mid">客户旅程 → 服务角色 → 业务工具 → 后端服务 → 后端底座</span>
-        <span class="right">smart-studio · landscape · v1.0</span>
+        <span class="mid" id="footerFlow">客户旅程 → 服务角色 → 业务工具 → 后端服务 → 后端底座</span>
+        <span class="right" id="footerTag">task · landscape · v1.0</span>
       </div>
 
     </div>
@@ -2606,7 +2853,6 @@
   <button type="button" id="globalExportPngBtn">PNG</button>
   <button type="button" id="globalExportJsonBtn" title="导出当前数据 JSON">JSON</button>
   <button type="button" id="globalImportJsonBtn" title="导入 JSON 数据">导入</button>
-  <button type="button" id="globalSaveCloudBtn" title="保存当前数据到云端 data.json">云保存</button>
   <button type="button" id="globalLogoutBtn" title="退出当前登录">退出</button>
 </div>
 <input type="file" id="jsonImportInput" accept="application/json,.json" hidden>
@@ -2633,6 +2879,50 @@
     <button type="submit">保存</button>
   </div>
 </form>
+<div class="settings-overlay" id="settingsOverlay" hidden>
+  <div class="settings-modal" role="dialog" aria-modal="true" aria-label="后台设置">
+    <div class="settings-head">
+      <strong>后台设置</strong>
+      <button type="button" class="settings-close" id="settingsCloseBtn" aria-label="关闭设置">×</button>
+    </div>
+    <div class="settings-body">
+      <section class="settings-section">
+        <h3>品牌信息</h3>
+        <div class="settings-grid">
+          <label><span>主标题</span><input type="text" id="setBrandTitle" autocomplete="off"></label>
+          <label><span>副标题</span><input type="text" id="setBrandSubtitle" autocomplete="off"></label>
+          <label><span>顶部说明</span><input type="text" id="setBrandKicker" autocomplete="off"></label>
+          <label><span>版本号</span><input type="text" id="setBrandVersion" autocomplete="off"></label>
+        </div>
+      </section>
+      <section class="settings-section">
+        <h3>板块名称</h3>
+        <div class="settings-sections" id="setSectionRows"></div>
+      </section>
+      <section class="settings-section">
+        <h3>负责人</h3>
+        <p class="settings-hint">重命名负责人时，相关任务会自动跟随更新；删除负责人时，其任务会改派给第一位负责人。</p>
+        <div class="settings-owners" id="setOwnerRows"></div>
+        <button type="button" class="settings-add" id="setOwnerAddBtn">+ 新增负责人</button>
+      </section>
+      <section class="settings-section" id="setAccountSection" hidden>
+        <h3>账户管理</h3>
+        <p class="settings-hint">仅管理员可见。账户改动会立即生效，无需点击下方「保存」。</p>
+        <div class="settings-users" id="setUserRows"></div>
+        <div class="settings-user-add">
+          <input type="text" id="newUserName" placeholder="新账号用户名" autocomplete="off">
+          <input type="password" id="newUserPass" placeholder="初始密码" autocomplete="new-password">
+          <label class="settings-admin-check"><input type="checkbox" id="newUserAdmin"> 管理员</label>
+          <button type="button" class="settings-add" id="addUserBtn">新增账号</button>
+        </div>
+      </section>
+    </div>
+    <div class="settings-actions">
+      <button type="button" class="settings-cancel" id="settingsCancelBtn">取消</button>
+      <button type="button" class="settings-save" id="settingsSaveBtn">保存</button>
+    </div>
+  </div>
+</div>
 <div class="save-toast" id="saveToast">已保存</div>
 <script>
   // scrollable zoom controls
@@ -2732,7 +3022,30 @@
     const OWNER_SECTIONS = ['tools', 'services', 'foundation'];
     const STATUS_TAGS = ['萌芽想法', '待启动', '刚开始', '进行中', '即将完成', '已完成'];
     const LEGACY_STATUS_TAGS = { '尚未启动': '待启动', '启动': '刚开始' };
-    const OWNER_OPTIONS = ['图灵精修', '新公司', '海南人像'];
+    // 通用占位负责人（首次部署时的默认值，可在设置面板中增删改）
+    const DEFAULT_OWNER_NAMES = ['A', 'B', 'C'];
+    // 负责人配色调色板：用于自动为新负责人分配颜色
+    const OWNER_COLOR_PALETTE = [
+      { bg: '#F3E4E8', fg: '#6F2F41', border: '#BA7D8C' },
+      { bg: '#E5EEF2', fg: '#2F5870', border: '#7E9CAB' },
+      { bg: '#F3E5D1', fg: '#744B22', border: '#B98A55' },
+      { bg: '#E7EFE2', fg: '#3F5F34', border: '#7FA06A' },
+      { bg: '#EDE6F2', fg: '#4A3A66', border: '#9485B0' },
+      { bg: '#F1E7DA', fg: '#6B523A', border: '#B59778' }
+    ];
+    const DEFAULT_BRAND = {
+      title: '任务全景图',
+      subtitle: 'Task Landscape',
+      kicker: 'Task Management · Landscape',
+      version: 'v1.0'
+    };
+    const DEFAULT_SECTION_LABELS = {
+      journey: { cn: '客户旅程', en: 'Customer Journey' },
+      roles: { cn: '服务角色', en: 'Service Roles' },
+      tools: { cn: '业务工具', en: 'Operating Tools' },
+      services: { cn: '后端服务', en: 'Back-office Services' },
+      foundation: { cn: '后端底座', en: 'Foundation Layer' }
+    };
     const PLAN_VERSIONS = ['1.0', '2.0', '3.0'];
     const STATUS_SCHEME_BY_TAG = {
       '萌芽想法': 'statusIdea',
@@ -2752,9 +3065,9 @@
     const DEFAULTS = {
       journey: { title: '新旅程', meta: 'New Stage', desc: '补充该阶段的客户动作与业务目标。', tag: '', variant: 'standard', column: 1, row: 1, span: 1 },
       roles: { title: '新角色', meta: '', desc: '', tag: '', variant: 'standard', column: 1, row: 1, span: 1 },
-      tools: { title: '新工具', meta: '', desc: '补充该工具的应用场景、负责动作与产出。', tag: '萌芽想法', owner: '图灵精修', variant: 'std', column: 1, row: 1, span: 1 },
-      services: { title: '新服务', meta: 'Service', desc: '补充该服务支撑的管理流程与关键产出。', tag: '萌芽想法', owner: '图灵精修', variant: 'standard', column: 1, row: 1, span: 3 },
-      foundation: { title: '新数据域', meta: 'Data Domain', desc: '补充该底座能力覆盖的数据范围与调用场景。', tag: '萌芽想法', owner: '图灵精修', variant: 'standard', column: 1, row: 1, span: 1 }
+      tools: { title: '新工具', meta: '', desc: '补充该工具的应用场景、负责动作与产出。', tag: '萌芽想法', owner: '', variant: 'std', column: 1, row: 1, span: 1 },
+      services: { title: '新服务', meta: 'Service', desc: '补充该服务支撑的管理流程与关键产出。', tag: '萌芽想法', owner: '', variant: 'standard', column: 1, row: 1, span: 3 },
+      foundation: { title: '新数据域', meta: 'Data Domain', desc: '补充该底座能力覆盖的数据范围与调用场景。', tag: '萌芽想法', owner: '', variant: 'standard', column: 1, row: 1, span: 1 }
     };
     const canvasEl = document.getElementById('canvas');
     const frame = document.querySelector('.frame');
@@ -2774,20 +3087,18 @@
       foundation: document.querySelector('.row-foundation .r-label')
     };
     const viewTabButtons = Array.from(document.querySelectorAll('[data-view-tab]'));
-    const ownerFilterButtons = Array.from(document.querySelectorAll('[data-owner-filter]'));
     const insightViews = {
       status: document.getElementById('statusView'),
       owner: document.getElementById('ownerView'),
       timeline: document.getElementById('timelineView')
     };
     const TASK_SECTIONS = ['tools', 'services', 'foundation'];
-    const SECTION_LABELS = {
-      journey: '客户旅程',
-      roles: '服务角色',
-      tools: '业务工具',
-      services: '后端服务',
-      foundation: '后端底座'
-    };
+    const appMarkStrong = document.querySelector('.app-mark strong');
+    const appMarkSpan = document.querySelector('.app-mark span');
+    const ownerFilterTrigger = document.getElementById('ownerFilterTrigger');
+    const ownerFilterMenu = document.getElementById('ownerFilterMenu');
+    const ownerFilterDot = document.getElementById('ownerFilterDot');
+    const ownerFilterCurrent = document.getElementById('ownerFilterCurrent');
     const STATUS_PROGRESS = {
       '萌芽想法': 8,
       '待启动': 18,
@@ -2855,23 +3166,44 @@
       };
       return Object.assign({}, schemes[scheme] || schemes.paper);
     }
+    function ownerList() {
+      // 用 try/catch 兼容初始化阶段（normalizeState 期间 state 尚处于 TDZ）
+      try {
+        return (state && state.config && Array.isArray(state.config.owners)) ? state.config.owners : [];
+      } catch (error) {
+        return [];
+      }
+    }
+    function ownerNames() {
+      const names = ownerList().map(function (entry) { return entry.name; }).filter(Boolean);
+      return names.length ? names : DEFAULT_OWNER_NAMES.slice();
+    }
+    function defaultOwner() {
+      return ownerNames()[0] || DEFAULT_OWNER_NAMES[0];
+    }
     function ownerColors(owner) {
-      const colors = {
-        '图灵精修': { bg: '#F3E4E8', fg: '#6F2F41', border: '#BA7D8C' },
-        '新公司': { bg: '#E5EEF2', fg: '#2F5870', border: '#7E9CAB' },
-        '海南人像': { bg: '#F3E5D1', fg: '#744B22', border: '#B98A55' }
-      };
-      return Object.assign({}, colors[owner] || colors[OWNER_OPTIONS[0]]);
+      const entry = ownerList().find(function (item) { return item.name === owner; });
+      if (entry) return { bg: entry.bg, fg: entry.fg, border: entry.border };
+      const first = ownerList()[0];
+      if (first) return { bg: first.bg, fg: first.fg, border: first.border };
+      return Object.assign({}, OWNER_COLOR_PALETTE[0]);
     }
     function ownerFilterChoices() {
-      return ['all'].concat(OWNER_OPTIONS);
+      return ['all'].concat(ownerNames());
+    }
+    function sectionConfig(section) {
+      const sections = state && state.config && state.config.sections;
+      return (sections && sections[section]) || DEFAULT_SECTION_LABELS[section] || { cn: section, en: '' };
+    }
+    function brandConfig() {
+      return (state && state.config && state.config.brand) || DEFAULT_BRAND;
     }
     function ownerFilterLabel() {
       return activeOwnerFilter === 'all' ? '全部负责人' : activeOwnerFilter;
     }
     function taskOwnerForNewItem(section) {
-      if (!isOwnerSection(section)) return DEFAULTS[section] && DEFAULTS[section].owner;
-      return activeOwnerFilter === 'all' ? DEFAULTS[section].owner : activeOwnerFilter;
+      if (!isOwnerSection(section)) return '';
+      return activeOwnerFilter === 'all' ? defaultOwner() : activeOwnerFilter;
     }
     function ownerMatchesFilter(section, item) {
       if (activeOwnerFilter === 'all' || !isOwnerSection(section)) return true;
@@ -2902,8 +3234,8 @@
     function normalizeOwner(section, value) {
       const text = String(value || '').trim();
       if (!isOwnerSection(section)) return '';
-      if (text === '海南陵江') return '海南人像';
-      return OWNER_OPTIONS.includes(text) ? text : DEFAULTS[section].owner || OWNER_OPTIONS[0];
+      // 保留任意已存在的负责人名称（即便不在当前配置列表中，也不丢数据）；为空则回退到默认负责人
+      return text || defaultOwner();
     }
     function normalizeMonth(value) {
       const text = String(value || '').trim();
@@ -2959,7 +3291,8 @@
       });
     }
     function setActiveOwner(owner) {
-      activeOwner = OWNER_OPTIONS.includes(owner) ? owner : OWNER_OPTIONS[0];
+      const names = ownerNames();
+      activeOwner = names.includes(owner) ? owner : names[0];
       editOwnerButtons.querySelectorAll('.owner-choice').forEach(function (button) {
         button.classList.toggle('is-active', button.dataset.owner === activeOwner);
         button.setAttribute('aria-checked', button.dataset.owner === activeOwner ? 'true' : 'false');
@@ -2976,7 +3309,7 @@
       setActiveStatus(status);
     }
     function renderOwnerButtons(owner) {
-      editOwnerButtons.innerHTML = OWNER_OPTIONS.map(function (option) {
+      editOwnerButtons.innerHTML = ownerNames().map(function (option) {
         const colors = ownerColors(option);
         return '<button type="button" class="owner-choice" role="radio" data-owner="' + option + '" ' +
           'style="--owner-bg:' + colors.bg + ';--owner-fg:' + colors.fg + ';--owner-border:' + colors.border + ';">' +
@@ -3096,7 +3429,7 @@
       return STATUS_PROGRESS[status] || 0;
     }
     function sectionLabel(section) {
-      return SECTION_LABELS[section] || section;
+      return sectionConfig(section).cn || section;
     }
     function journeyLabelForColumn(section, item) {
       if (section === 'foundation') return '底座能力';
@@ -3243,7 +3576,7 @@
     }
     function renderInsightHeader(title, lightTitle, subtitle, total, progress) {
       return '<header class="insight-header">' +
-        '<div class="insight-title"><div class="insight-kicker">Business Landscape · Smart Studio</div>' +
+        '<div class="insight-title"><div class="insight-kicker">' + escapeHtml(brandConfig().kicker) + '</div>' +
         '<h2>' + escapeHtml(title) + '<span>' + escapeHtml(lightTitle) + '</span></h2>' +
         '<p>' + escapeHtml(subtitle) + '</p></div>' +
         '<div class="insight-side"><div class="insight-meta"><div class="cell"><span class="lab">Tasks</span><span class="val">' + total + '</span></div>' +
@@ -3290,7 +3623,7 @@
     function renderOwnerView(tasks) {
       const total = tasks.length;
       const progress = total ? Math.round(tasks.reduce(function (sum, task) { return sum + task.progress; }, 0) / total) : 0;
-      const owners = activeOwnerFilter === 'all' ? OWNER_OPTIONS : [activeOwnerFilter];
+      const owners = activeOwnerFilter === 'all' ? ownerNames() : [activeOwnerFilter];
       const ownerPanels = owners.map(function (owner) {
         const list = tasks.filter(function (task) { return task.owner === owner; }).sort(compareTasksByRank);
         const avg = list.length ? Math.round(list.reduce(function (sum, task) { return sum + task.progress; }, 0) / list.length) : 0;
@@ -3575,12 +3908,66 @@
       }
       return normalized;
     }
+    function normalizeOwnerEntry(name, entry, index) {
+      const src = entry && typeof entry === 'object' ? entry : {};
+      const fallback = OWNER_COLOR_PALETTE[index % OWNER_COLOR_PALETTE.length];
+      return {
+        name: name,
+        bg: isHexColor(src.bg) ? src.bg : fallback.bg,
+        fg: isHexColor(src.fg) ? src.fg : fallback.fg,
+        border: isHexColor(src.border) ? src.border : fallback.border
+      };
+    }
+    function normalizeConfig(rawConfig, items) {
+      const source = rawConfig && typeof rawConfig === 'object' ? rawConfig : {};
+      const rawBrand = source.brand && typeof source.brand === 'object' ? source.brand : {};
+      const brand = {
+        title: String(rawBrand.title || '').trim() || DEFAULT_BRAND.title,
+        subtitle: String(rawBrand.subtitle || '').trim() || DEFAULT_BRAND.subtitle,
+        kicker: String(rawBrand.kicker || '').trim() || DEFAULT_BRAND.kicker,
+        version: String(rawBrand.version || '').trim() || DEFAULT_BRAND.version
+      };
+      const rawSections = source.sections && typeof source.sections === 'object' ? source.sections : {};
+      const sections = {};
+      SECTIONS.forEach(function (section) {
+        const def = DEFAULT_SECTION_LABELS[section];
+        const rs = rawSections[section] && typeof rawSections[section] === 'object' ? rawSections[section] : {};
+        sections[section] = {
+          cn: String(rs.cn || '').trim() || def.cn,
+          en: String(rs.en || '').trim() || def.en
+        };
+      });
+      const owners = [];
+      if (Array.isArray(source.owners)) {
+        source.owners.forEach(function (entry) {
+          const name = entry && String(entry.name || '').trim();
+          if (!name || owners.some(function (o) { return o.name === name; })) return;
+          owners.push(normalizeOwnerEntry(name, entry, owners.length));
+        });
+      }
+      if (!owners.length) {
+        // 无显式配置时：从既有任务的负责人中自动播种，保证历史数据不丢失
+        const seen = [];
+        OWNER_SECTIONS.forEach(function (section) {
+          (items && items[section] ? items[section] : []).forEach(function (item) {
+            const name = String(item.owner || '').trim();
+            if (name && seen.indexOf(name) < 0) seen.push(name);
+          });
+        });
+        const seedNames = seen.length ? seen : DEFAULT_OWNER_NAMES.slice();
+        seedNames.forEach(function (name, index) {
+          owners.push(normalizeOwnerEntry(name, null, index));
+        });
+      }
+      return { brand: brand, sections: sections, owners: owners };
+    }
     function normalizeState(raw) {
       const next = { version: 4, updatedAt: raw && raw.updatedAt ? raw.updatedAt : new Date().toISOString(), items: {} };
       SECTIONS.forEach(function (section) {
         const source = raw && raw.items && Array.isArray(raw.items[section]) ? raw.items[section] : [];
         next.items[section] = source.map(function (item) { return normalizeItem(section, item); });
       });
+      next.config = normalizeConfig(raw && raw.config, next.items);
       const lastJourney = next.items.journey[next.items.journey.length - 1];
       if (lastJourney && lastJourney.title === '传播') {
         lastJourney.title = '传播和复购';
@@ -3775,15 +4162,49 @@
       if (writeWindowNameState(snapshot)) saved = true;
       return saved;
     }
+    let suppressServerSave = false;
+    let serverSaveTimer = null;
+    let serverSaveInFlight = false;
+    let serverSavePending = false;
+    function scheduleServerSave() {
+      if (suppressServerSave) return;
+      if (location.protocol === 'file:') return;
+      clearTimeout(serverSaveTimer);
+      serverSaveTimer = setTimeout(serverSave, 700);
+    }
+    async function serverSave() {
+      clearTimeout(serverSaveTimer);
+      serverSaveTimer = null;
+      if (location.protocol === 'file:') return;
+      if (serverSaveInFlight) { serverSavePending = true; return; }
+      serverSaveInFlight = true;
+      try {
+        const response = await fetch('/api/state', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ state: statePayload() })
+        });
+        if (response.status === 401) { location.href = '/login.html'; return; }
+        if (!response.ok) throw new Error('save failed');
+      } catch (error) {
+        console.warn('Server save failed', error);
+        showToast('保存到服务器失败');
+      } finally {
+        serverSaveInFlight = false;
+        if (serverSavePending) { serverSavePending = false; scheduleServerSave(); }
+      }
+    }
     function persist(text) {
       if (storeState()) {
         showToast(text || '已保存');
       } else {
         showToast('保存失败');
       }
+      scheduleServerSave();
     }
     function persistSilent() {
       storeState();
+      scheduleServerSave();
     }
     function statePayload() {
       return Object.assign({}, normalizeState(state), {
@@ -3792,56 +4213,27 @@
       });
     }
     function applyLoadedState(imported, text) {
+      suppressServerSave = true;
       state = normalizeState(imported);
       normalizeJourneyLayout();
       selected = null;
       persistSilent();
       render();
+      suppressServerSave = false;
       if (text) showToast(text);
     }
-    async function loadCloudData() {
+    async function loadServerState() {
+      // 从自托管服务读取全景图数据（服务端 SQLite 为准）
       if (location.protocol === 'file:') return;
       try {
-        const response = await fetch('data.json?ts=' + Date.now(), { cache: 'no-store' });
+        const response = await fetch('/api/state?ts=' + Date.now(), { cache: 'no-store' });
+        if (response.status === 401) { location.href = '/login.html'; return; }
         if (!response.ok) return;
         const imported = resolveImportedState(await response.json());
         if (!imported) return;
-        const cloudState = normalizeState(imported);
-        if (!startupState || stateTimestamp(cloudState) >= stateTimestamp(state)) {
-          applyLoadedState(cloudState, '已读取云端数据');
-        }
+        applyLoadedState(normalizeState(imported), '');
       } catch (error) {
-        console.warn('Cloud data load failed', error);
-      }
-    }
-    async function saveCloudData() {
-      if (location.protocol === 'file:') {
-        showToast('云保存需在 Netlify 页面使用');
-        return;
-      }
-      if (selected) saveEditorDraft();
-      const secret = window.prompt('输入云端保存口令');
-      if (!secret) {
-        showToast('已取消');
-        return;
-      }
-      const button = document.getElementById('globalSaveCloudBtn');
-      if (button) button.disabled = true;
-      showToast('正在保存云端');
-      try {
-        const response = await fetch('/.netlify/functions/save-data', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ secret, state: statePayload() })
-        });
-        const result = await response.json().catch(function () { return {}; });
-        if (!response.ok) throw new Error(result.error || 'Cloud save failed');
-        showToast('已保存到云端');
-      } catch (error) {
-        console.warn('Cloud save failed', error);
-        showToast('云保存失败');
-      } finally {
-        if (button) button.disabled = false;
+        console.warn('Server state load failed', error);
       }
     }
     function findItem(section, id) {
@@ -3853,8 +4245,7 @@
         document.querySelector('[data-section="' + selected.section + '"][data-summary-item="' + selected.id + '"]');
     }
     function fillEditor(section, item) {
-      const sectionNames = { journey: '客户旅程', roles: '服务角色', tools: '业务工具', services: '后端服务', foundation: '后端底座' };
-      popoverTitle.textContent = sectionNames[section] || '编辑项目';
+      popoverTitle.textContent = sectionLabel(section) || '编辑项目';
       editInputs.title.value = item.title || '';
       editInputs.meta.value = item.meta || '';
       editInputs.desc.value = item.desc || '';
@@ -4393,7 +4784,43 @@
         neededCanvasHeight()
       ));
     }
+    function setText(id, value) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = value;
+    }
+    function applyConfigToDom() {
+      const brand = brandConfig();
+      document.title = brand.title + ' · ' + brand.subtitle;
+      if (appMarkStrong) appMarkStrong.textContent = brand.title;
+      if (appMarkSpan) appMarkSpan.textContent = brand.subtitle;
+      const kicker = document.getElementById('appKicker');
+      if (kicker) kicker.innerHTML = '<span class="dot"></span><span>' + escapeHtml(brand.kicker) + '</span>';
+      const titleEl = document.getElementById('appTitle');
+      if (titleEl) {
+        titleEl.innerHTML = escapeHtml(brand.title) +
+          '<span class="thin">' + escapeHtml(brand.subtitle) + '</span>' +
+          '<span class="v">' + escapeHtml(brand.version) + '</span>';
+      }
+      SECTIONS.forEach(function (section) {
+        const label = rowLabels[section];
+        if (!label) return;
+        const conf = sectionConfig(section);
+        const cn = label.querySelector('.cn');
+        const en = label.querySelector('.en');
+        if (cn) cn.textContent = conf.cn;
+        if (en) en.textContent = conf.en;
+      });
+      setText('legendJourney', sectionConfig('journey').cn + ' / ' + sectionConfig('journey').en);
+      setText('legendRoles', sectionConfig('roles').cn + ' / ' + sectionConfig('roles').en);
+      setText('footerFlow', SECTIONS.map(function (section) { return sectionConfig(section).cn; }).join(' → '));
+      setText('footerTag', brand.title + ' · landscape · ' + brand.version);
+      setText('stampVersion', brand.version + ' · 2026');
+      const ring = document.getElementById('stampRing');
+      if (ring) ring.textContent = brand.title;
+    }
     function render() {
+      applyConfigToDom();
+      renderOwnerFilterBar();
       normalizeJourneyLayout();
       SECTIONS.forEach(function (section) {
         const selector = section === 'foundation' ? '.domain' : '[data-landscape-item], .j-card, .role, .tool, .svc';
@@ -4519,7 +4946,7 @@
     }
     function addTaskFromInsight(options) {
       const status = STATUS_TAGS.includes(options && options.status) ? options.status : DEFAULTS.tools.tag;
-      const owner = OWNER_OPTIONS.includes(options && options.owner) ? options.owner : DEFAULTS.tools.owner;
+      const owner = ownerNames().includes(options && options.owner) ? options.owner : defaultOwner();
       const version = PLAN_VERSIONS.includes(options && options.version) ? options.version : '';
       const item = normalizeItem('tools', Object.assign({}, nextPosition('tools'), {
         id: uid(),
@@ -4642,7 +5069,7 @@
       doc.querySelector('head').appendChild(script);
       const html = '<!DOCTYPE html>\n' + doc.outerHTML;
       const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
-      await saveBlob(blob, '智慧影楼业务全景图_动态版.html', { 'text/html': ['.html'] }, '已导出 HTML');
+      await saveBlob(blob, (brandConfig().title + '_动态版.html'), { 'text/html': ['.html'] }, '已导出 HTML');
     }
     function resolveImportedState(raw) {
       const candidates = [
@@ -4661,7 +5088,7 @@
     async function exportJson() {
       const payload = statePayload();
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
-      await saveBlob(blob, '智慧影楼业务全景图_数据.json', { 'application/json': ['.json'] }, '已导出 JSON');
+      await saveBlob(blob, (brandConfig().title + '_数据.json'), { 'application/json': ['.json'] }, '已导出 JSON');
     }
     async function importJsonFile(file) {
       if (!file) return;
@@ -4744,7 +5171,7 @@
           output.toBlob(resolve, 'image/png');
         });
         if (!blob) return false;
-        await saveBlob(blob, '智慧影楼业务全景图.png', { 'image/png': ['.png'] }, '已导出 PNG');
+        await saveBlob(blob, (brandConfig().title + '.png'), { 'image/png': ['.png'] }, '已导出 PNG');
         return true;
       } catch (error) {
         console.warn('html2canvas PNG export failed', error);
@@ -4789,7 +5216,7 @@
             resolve(false);
             return;
           }
-          await saveBlob(blob, '智慧影楼业务全景图.png', { 'image/png': ['.png'] }, '已导出 PNG');
+          await saveBlob(blob, (brandConfig().title + '.png'), { 'image/png': ['.png'] }, '已导出 PNG');
           resolve(true);
         }, 'image/png');
       };
@@ -4857,29 +5284,54 @@
         setActiveView(button.dataset.viewTab);
       });
     });
-    function syncOwnerFilterButtons() {
-      ownerFilterButtons.forEach(function (button) {
-        const value = button.dataset.ownerFilter;
-        const active = value === activeOwnerFilter;
-        button.classList.toggle('is-active', active);
-        button.setAttribute('aria-pressed', active ? 'true' : 'false');
-        if (active && value !== 'all') {
+    function setOwnerFilterMenuOpen(open) {
+      if (!ownerFilterMenu || !ownerFilterTrigger) return;
+      ownerFilterMenu.hidden = !open;
+      ownerFilterTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    function renderOwnerFilterBar() {
+      if (!ownerNames().includes(activeOwnerFilter)) activeOwnerFilter = 'all';
+      if (ownerFilterMenu) {
+        ownerFilterMenu.innerHTML = ownerFilterChoices().map(function (value) {
+          const active = value === activeOwnerFilter;
+          if (value === 'all') {
+            return '<button type="button" class="owner-menu-item' + (active ? ' is-active' : '') + '" role="option" data-owner-filter="all">' +
+              '<span class="owner-menu-all"></span><span>全部</span><span class="check">✓</span></button>';
+          }
           const colors = ownerColors(value);
-          button.style.setProperty('--owner-bg', colors.bg);
-          button.style.setProperty('--owner-fg', colors.fg);
-          button.style.setProperty('--owner-border', colors.border);
+          return '<button type="button" class="owner-menu-item' + (active ? ' is-active' : '') + '" role="option" data-owner-filter="' + escapeHtml(value) + '" ' +
+            'style="--c-bg:' + colors.bg + ';--c-border:' + colors.border + ';">' +
+            '<span class="owner-dot"></span><span>' + escapeHtml(value) + '</span><span class="check">✓</span></button>';
+        }).join('');
+      }
+      syncOwnerFilterTrigger();
+    }
+    function syncOwnerFilterTrigger() {
+      if (!ownerFilterCurrent) return;
+      const isAll = activeOwnerFilter === 'all';
+      ownerFilterCurrent.textContent = isAll ? '全部' : activeOwnerFilter;
+      if (ownerFilterDot) {
+        if (isAll) {
+          ownerFilterDot.hidden = true;
         } else {
-          button.style.removeProperty('--owner-bg');
-          button.style.removeProperty('--owner-fg');
-          button.style.removeProperty('--owner-border');
+          const colors = ownerColors(activeOwnerFilter);
+          ownerFilterDot.hidden = false;
+          ownerFilterDot.style.setProperty('--owner-bg', colors.bg);
+          ownerFilterDot.style.setProperty('--owner-border', colors.border);
         }
-      });
+      }
+      if (ownerFilterMenu) {
+        ownerFilterMenu.querySelectorAll('.owner-menu-item').forEach(function (item) {
+          item.classList.toggle('is-active', item.dataset.ownerFilter === activeOwnerFilter);
+        });
+      }
     }
     function setOwnerFilter(value) {
-      const next = value === 'all' || OWNER_OPTIONS.includes(value) ? value : 'all';
+      const next = value === 'all' || ownerNames().includes(value) ? value : 'all';
+      setOwnerFilterMenuOpen(false);
       if (next === activeOwnerFilter) return;
       activeOwnerFilter = next;
-      syncOwnerFilterButtons();
+      syncOwnerFilterTrigger();
       if (selected && isOwnerSection(selected.section)) {
         const current = findItem(selected.section, selected.id);
         if (current && !ownerMatchesFilter(selected.section, current)) {
@@ -4890,12 +5342,25 @@
       applyOwnerFilterToLandscape();
       updateSelectionState();
     }
-    ownerFilterButtons.forEach(function (button) {
-      button.addEventListener('click', function () {
+    if (ownerFilterTrigger) {
+      ownerFilterTrigger.addEventListener('click', function (event) {
+        event.stopPropagation();
+        setOwnerFilterMenuOpen(ownerFilterMenu.hidden);
+      });
+    }
+    if (ownerFilterMenu) {
+      ownerFilterMenu.addEventListener('click', function (event) {
+        const button = event.target.closest('[data-owner-filter]');
+        if (!button) return;
         setOwnerFilter(button.dataset.ownerFilter);
       });
+    }
+    document.addEventListener('click', function (event) {
+      if (ownerFilterMenu && !ownerFilterMenu.hidden && !event.target.closest('#ownerFilter')) {
+        setOwnerFilterMenuOpen(false);
+      }
     });
-    syncOwnerFilterButtons();
+    renderOwnerFilterBar();
     document.getElementById('editAddBtn').addEventListener('click', function () {
       if (!selected) return;
       addItem(selected.section, selected.id);
@@ -4904,13 +5369,12 @@
     document.getElementById('globalExportHtmlBtn').addEventListener('click', exportHtml);
     document.getElementById('globalExportPngBtn').addEventListener('click', exportPng);
     document.getElementById('globalExportJsonBtn').addEventListener('click', exportJson);
-    document.getElementById('globalSaveCloudBtn').addEventListener('click', saveCloudData);
     const logoutButton = document.getElementById('globalLogoutBtn');
     if (logoutButton) {
       logoutButton.hidden = location.protocol === 'file:';
       logoutButton.addEventListener('click', async function () {
         try {
-          await fetch('/.netlify/functions/auth-logout', { method: 'POST' });
+          await fetch('/api/logout', { method: 'POST' });
         } finally {
           location.href = '/login.html';
         }
@@ -4996,8 +5460,289 @@
     window.addEventListener('scroll', positionPopover, true);
     window.__getLandscapeState = statePayload;
 
+    // ───────── 后台设置面板 ─────────
+    const settingsOverlay = document.getElementById('settingsOverlay');
+    const setOwnerRows = document.getElementById('setOwnerRows');
+    const setSectionRows = document.getElementById('setSectionRows');
+    function buildOwnerRow(entry, index) {
+      const colors = entry || OWNER_COLOR_PALETTE[index % OWNER_COLOR_PALETTE.length];
+      const row = document.createElement('div');
+      row.className = 'settings-owner-row';
+      row.dataset.orig = entry ? entry.name : '';
+      const name = entry ? entry.name : '';
+      row.innerHTML =
+        '<span class="settings-owner-chip"></span>' +
+        '<div class="settings-owner-fields">' +
+          '<label><span>名称</span><input type="text" data-owner-field="name" value="' + escapeHtml(name) + '" autocomplete="off"></label>' +
+          '<label><span>底色</span><input type="color" data-owner-field="bg" value="' + (colors.bg || '#E5EEF2') + '"></label>' +
+          '<label><span>文字</span><input type="color" data-owner-field="fg" value="' + (colors.fg || '#2F5870') + '"></label>' +
+          '<label><span>描边</span><input type="color" data-owner-field="border" value="' + (colors.border || '#7E9CAB') + '"></label>' +
+        '</div>' +
+        '<button type="button" class="settings-owner-remove" aria-label="删除该负责人">×</button>';
+      paintOwnerRowChip(row);
+      return row;
+    }
+    function paintOwnerRowChip(row) {
+      const chip = row.querySelector('.settings-owner-chip');
+      const name = row.querySelector('[data-owner-field="name"]').value.trim();
+      const bg = row.querySelector('[data-owner-field="bg"]').value;
+      const fg = row.querySelector('[data-owner-field="fg"]').value;
+      const border = row.querySelector('[data-owner-field="border"]').value;
+      chip.textContent = name || '负责人';
+      chip.style.background = bg;
+      chip.style.color = fg;
+      chip.style.borderColor = border;
+    }
+    function renderSettingsOwnerRows(owners) {
+      setOwnerRows.innerHTML = '';
+      (owners.length ? owners : DEFAULT_OWNER_NAMES.map(function (n, i) {
+        return normalizeOwnerEntry(n, null, i);
+      })).forEach(function (entry, index) {
+        setOwnerRows.appendChild(buildOwnerRow(entry, index));
+      });
+    }
+    function renderSettingsSectionRows(sections) {
+      setSectionRows.innerHTML = '';
+      SECTIONS.forEach(function (section) {
+        const conf = sections[section] || DEFAULT_SECTION_LABELS[section];
+        const row = document.createElement('div');
+        row.className = 'settings-section-row';
+        row.dataset.section = section;
+        row.innerHTML =
+          '<span class="row-tag">' + escapeHtml(DEFAULT_SECTION_LABELS[section].cn) + '</span>' +
+          '<label><span>中文名称</span><input type="text" data-section-field="cn" value="' + escapeHtml(conf.cn) + '" autocomplete="off"></label>' +
+          '<label><span>英文名称</span><input type="text" data-section-field="en" value="' + escapeHtml(conf.en) + '" autocomplete="off"></label>';
+        setSectionRows.appendChild(row);
+      });
+    }
+    function openSettings() {
+      const config = state.config || normalizeConfig(null, state.items);
+      document.getElementById('setBrandTitle').value = config.brand.title;
+      document.getElementById('setBrandSubtitle').value = config.brand.subtitle;
+      document.getElementById('setBrandKicker').value = config.brand.kicker;
+      document.getElementById('setBrandVersion').value = config.brand.version;
+      renderSettingsSectionRows(config.sections);
+      renderSettingsOwnerRows(config.owners.slice());
+      const accountSection = document.getElementById('setAccountSection');
+      const isAdmin = currentUser && currentUser.is_admin && location.protocol !== 'file:';
+      accountSection.hidden = !isAdmin;
+      if (isAdmin) loadUsers();
+      settingsOverlay.hidden = false;
+    }
+    // ───────── 账户管理 ─────────
+    let currentUser = null;
+    async function loadCurrentUser() {
+      if (location.protocol === 'file:') return;
+      try {
+        const response = await fetch('/api/me', { cache: 'no-store' });
+        if (!response.ok) return;
+        const result = await response.json();
+        currentUser = result.user || null;
+      } catch (error) { /* ignore */ }
+    }
+    async function loadUsers() {
+      const wrap = document.getElementById('setUserRows');
+      wrap.innerHTML = '<div class="settings-hint">加载中…</div>';
+      try {
+        const response = await fetch('/api/users', { cache: 'no-store' });
+        if (!response.ok) throw new Error('failed');
+        const result = await response.json();
+        renderUserRows(result.users || []);
+      } catch (error) {
+        wrap.innerHTML = '<div class="settings-hint">账户列表加载失败。</div>';
+      }
+    }
+    function renderUserRows(users) {
+      const wrap = document.getElementById('setUserRows');
+      wrap.innerHTML = users.map(function (u) {
+        const self = currentUser && currentUser.username === u.username;
+        return '<div class="settings-user-row" data-user-id="' + u.id + '" data-username="' + escapeHtml(u.username) + '">' +
+          '<span class="u-name">' + escapeHtml(u.username) + '</span>' +
+          (u.is_admin ? '<span class="u-tag">管理员</span>' : '') +
+          (self ? '<span class="u-tag" style="background:rgba(94,106,79,.16);color:#5E6A4F;">当前</span>' : '') +
+          '<span class="u-spacer"></span>' +
+          '<label class="u-admin"><input type="checkbox" data-user-action="admin"' + (u.is_admin ? ' checked' : '') + (self ? ' disabled' : '') + '> 管理员</label>' +
+          '<button type="button" class="u-btn" data-user-action="password">改密码</button>' +
+          (self ? '' : '<button type="button" class="u-btn danger" data-user-action="delete">删除</button>') +
+        '</div>';
+      }).join('') || '<div class="settings-hint">暂无账户。</div>';
+    }
+    async function userApi(id, action, payload) {
+      const url = action === 'delete' ? '/api/users/' + id + '/delete' : '/api/users/' + id + '/update';
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload || {})
+      });
+      const result = await response.json().catch(function () { return {}; });
+      if (!response.ok) throw new Error(result.error || '操作失败');
+      return result;
+    }
+    function closeSettings() {
+      settingsOverlay.hidden = true;
+    }
+    function collectSettingsConfig() {
+      const brand = {
+        title: document.getElementById('setBrandTitle').value,
+        subtitle: document.getElementById('setBrandSubtitle').value,
+        kicker: document.getElementById('setBrandKicker').value,
+        version: document.getElementById('setBrandVersion').value
+      };
+      const sections = {};
+      Array.from(setSectionRows.querySelectorAll('.settings-section-row')).forEach(function (row) {
+        sections[row.dataset.section] = {
+          cn: row.querySelector('[data-section-field="cn"]').value,
+          en: row.querySelector('[data-section-field="en"]').value
+        };
+      });
+      const owners = [];
+      const renameMap = {};
+      Array.from(setOwnerRows.querySelectorAll('.settings-owner-row')).forEach(function (row) {
+        const name = row.querySelector('[data-owner-field="name"]').value.trim();
+        if (!name) return;
+        owners.push({
+          name: name,
+          bg: row.querySelector('[data-owner-field="bg"]').value,
+          fg: row.querySelector('[data-owner-field="fg"]').value,
+          border: row.querySelector('[data-owner-field="border"]').value
+        });
+        const orig = row.dataset.orig;
+        if (orig && orig !== name) renameMap[orig] = name;
+      });
+      return { config: { brand: brand, sections: sections, owners: owners }, renameMap: renameMap };
+    }
+    function applySettings() {
+      const collected = collectSettingsConfig();
+      if (!collected.config.owners.length) {
+        showToast('请至少保留一位负责人');
+        return;
+      }
+      state.config = normalizeConfig(collected.config, state.items);
+      const validNames = ownerNames();
+      const renameMap = collected.renameMap;
+      OWNER_SECTIONS.forEach(function (section) {
+        state.items[section].forEach(function (item) {
+          let owner = String(item.owner || '').trim();
+          if (renameMap[owner]) owner = renameMap[owner];
+          if (!validNames.includes(owner)) owner = validNames[0];
+          item.owner = owner;
+        });
+      });
+      if (selected && isOwnerSection(selected.section)) {
+        const current = findItem(selected.section, selected.id);
+        if (current && !ownerMatchesFilter(selected.section, current)) selected = null;
+      }
+      closeSettings();
+      persistSilent();
+      render();
+      showToast('已保存设置');
+    }
+    const openSettingsBtn = document.getElementById('openSettingsBtn');
+    if (openSettingsBtn) openSettingsBtn.addEventListener('click', openSettings);
+    document.getElementById('settingsCloseBtn').addEventListener('click', closeSettings);
+    document.getElementById('settingsCancelBtn').addEventListener('click', closeSettings);
+    document.getElementById('settingsSaveBtn').addEventListener('click', function () { applySettings(); });
+    document.getElementById('setOwnerAddBtn').addEventListener('click', function () {
+      const index = setOwnerRows.querySelectorAll('.settings-owner-row').length;
+      setOwnerRows.appendChild(buildOwnerRow(null, index));
+    });
+    setOwnerRows.addEventListener('click', function (event) {
+      const remove = event.target.closest('.settings-owner-remove');
+      if (!remove) return;
+      const rows = setOwnerRows.querySelectorAll('.settings-owner-row');
+      if (rows.length <= 1) {
+        showToast('至少保留一位负责人');
+        return;
+      }
+      remove.closest('.settings-owner-row').remove();
+    });
+    setOwnerRows.addEventListener('input', function (event) {
+      const row = event.target.closest('.settings-owner-row');
+      if (row) paintOwnerRowChip(row);
+    });
+    const setUserRows = document.getElementById('setUserRows');
+    setUserRows.addEventListener('click', async function (event) {
+      const button = event.target.closest('[data-user-action]');
+      if (!button || button.tagName === 'INPUT') return;
+      const row = button.closest('.settings-user-row');
+      const id = row.dataset.userId;
+      const username = row.dataset.username;
+      const action = button.dataset.userAction;
+      try {
+        if (action === 'password') {
+          const pass = window.prompt('为账号「' + username + '」设置新密码：');
+          if (!pass) return;
+          await userApi(id, 'update', { password: pass });
+          showToast('密码已更新');
+        } else if (action === 'delete') {
+          if (!window.confirm('确定删除账号「' + username + '」？')) return;
+          await userApi(id, 'delete', {});
+          showToast('账号已删除');
+          loadUsers();
+        }
+      } catch (error) {
+        showToast(error.message || '操作失败');
+      }
+    });
+    setUserRows.addEventListener('change', async function (event) {
+      const checkbox = event.target.closest('input[data-user-action="admin"]');
+      if (!checkbox) return;
+      const row = checkbox.closest('.settings-user-row');
+      try {
+        await userApi(row.dataset.userId, 'update', { is_admin: checkbox.checked });
+        showToast('已更新管理员权限');
+        loadUsers();
+      } catch (error) {
+        showToast(error.message || '操作失败');
+        checkbox.checked = !checkbox.checked;
+      }
+    });
+    document.getElementById('addUserBtn').addEventListener('click', async function () {
+      const nameInput = document.getElementById('newUserName');
+      const passInput = document.getElementById('newUserPass');
+      const adminInput = document.getElementById('newUserAdmin');
+      const username = nameInput.value.trim();
+      const password = passInput.value;
+      if (!username || !password) { showToast('请填写用户名和密码'); return; }
+      try {
+        const response = await fetch('/api/users', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: username, password: password, is_admin: adminInput.checked })
+        });
+        const result = await response.json().catch(function () { return {}; });
+        if (!response.ok) throw new Error(result.error || '创建失败');
+        nameInput.value = '';
+        passInput.value = '';
+        adminInput.checked = false;
+        showToast('账号已创建');
+        loadUsers();
+      } catch (error) {
+        showToast(error.message || '创建失败');
+      }
+    });
+    settingsOverlay.addEventListener('click', function (event) {
+      if (event.target === settingsOverlay) closeSettings();
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !settingsOverlay.hidden) {
+        event.stopPropagation();
+        closeSettings();
+      }
+    }, true);
+
+    window.addEventListener('beforeunload', function () {
+      if (location.protocol === 'file:') return;
+      if (serverSaveTimer || serverSavePending || serverSaveInFlight) {
+        try {
+          navigator.sendBeacon('/api/state', new Blob([JSON.stringify({ state: statePayload() })], { type: 'application/json' }));
+        } catch (error) { /* best effort */ }
+      }
+    });
+
     render();
-    loadCloudData();
+    loadServerState();
+    loadCurrentUser();
   })();
 </script>
 </body>

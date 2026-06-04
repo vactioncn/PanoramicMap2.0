@@ -1,0 +1,7 @@
+# SQLite 数据库（运行时生成，包含账户与全景图数据，请勿提交）
+data.db
+data.db-wal
+data.db-shm
+
+# 本地编辑器/工具配置
+.claude/settings.local.json

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>登录 · 智慧影楼业务全景图</title>
+  <title>登录 · 任务全景图</title>
   <style>
     :root {
       --bg: #EFE8DA;
@@ -116,35 +116,30 @@
   </style>
 </head>
 <body>
-  <main class="login-card" aria-label="登录智慧影楼业务全景图">
+  <main class="login-card" aria-label="登录任务全景图">
     <p class="kicker">Secure Entrance</p>
     <h1>访问验证</h1>
-    <p class="hint">请输入白名单手机号和密码。</p>
+    <p class="hint">请输入账号和密码登录。</p>
     <form id="loginForm">
       <label>
-        手机号
-        <input id="phone" name="phone" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="请输入手机号" required />
+        账号
+        <input id="username" name="username" autocomplete="username" placeholder="请输入用户名" required />
       </label>
       <label>
         密码
-        <input id="passcode" name="passcode" type="password" inputmode="numeric" autocomplete="current-password" maxlength="4" placeholder="请输入密码" required />
+        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="请输入密码" required />
       </label>
       <button id="submitBtn" type="submit">进入全景图</button>
       <p class="message" id="message" role="alert"></p>
     </form>
-    <p class="foot">手机号白名单在 Netlify 环境变量中维护，不会暴露在页面代码里。</p>
+    <p class="foot">账号由管理员在「设置 → 账户管理」中维护。首次部署默认管理员为 admin / admin，请尽快修改。</p>
   </main>
   <script>
     const form = document.getElementById('loginForm');
-    const phoneInput = document.getElementById('phone');
-    const passcodeInput = document.getElementById('passcode');
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
     const button = document.getElementById('submitBtn');
     const message = document.getElementById('message');
-    const isLocalFile = window.location.protocol === 'file:';
-
-    function cleanDigits(value) {
-      return String(value || '').replace(/\D/g, '');
-    }
 
     function nextUrl() {
       const params = new URLSearchParams(window.location.search);
@@ -152,45 +147,22 @@
       return value.startsWith('/') && !value.startsWith('//') ? value : '/';
     }
 
-    function localPreviewUrl() {
-      return new URL('index.html', window.location.href).href;
-    }
-
-    if (isLocalFile) {
-      phoneInput.required = false;
-      passcodeInput.required = false;
-      phoneInput.disabled = true;
-      passcodeInput.disabled = true;
-      button.textContent = '进入本地预览';
-      message.textContent = '本地文件模式不会运行 Netlify 登录接口；线上部署地址才会校验白名单和密码。';
-    }
-
-    phoneInput.addEventListener('input', function () {
-      this.value = cleanDigits(this.value).slice(0, 11);
-    });
-    passcodeInput.addEventListener('input', function () {
-      this.value = cleanDigits(this.value).slice(0, 4);
-    });
     form.addEventListener('submit', async function (event) {
       event.preventDefault();
       message.textContent = '';
-      if (isLocalFile) {
-        window.location.href = localPreviewUrl();
-        return;
-      }
-      const phone = cleanDigits(phoneInput.value);
-      const passcode = cleanDigits(passcodeInput.value);
-      if (!/^1\d{10}$/.test(phone) || !/^\d{4}$/.test(passcode)) {
-        message.textContent = '请填写 11 位手机号和 4 位密码。';
+      const username = usernameInput.value.trim();
+      const password = passwordInput.value;
+      if (!username || !password) {
+        message.textContent = '请输入账号和密码。';
         return;
       }
       button.disabled = true;
       button.textContent = '验证中';
       try {
-        const response = await fetch('/.netlify/functions/auth-login', {
+        const response = await fetch('/api/login', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ phone, passcode })
+          body: JSON.stringify({ username, password })
         });
         const result = await response.json().catch(function () { return {}; });
         if (!response.ok || !result.ok) {
@@ -198,7 +170,7 @@
         }
         window.location.href = nextUrl();
       } catch (error) {
-        message.textContent = '手机号不在白名单内，或密码不正确。';
+        message.textContent = '账号或密码不正确。';
       } finally {
         button.disabled = false;
         button.textContent = '进入全景图';
